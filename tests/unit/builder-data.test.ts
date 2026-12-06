@@ -306,7 +306,8 @@ describe("worked sample in DATA-PLAN §8 matches the built data exactly", () => 
   const fx = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/builder-sample.json"), "utf8"));
   it("Guardian class", () => expect(classes.find((c) => c.id === "guardian")).toEqual(fx.classes[0]));
   it("Stalwart and Vengeance", () => {
-    for (const s of fx.subclasses) expect(subclasses.find((x) => x.id === s.id), s.id).toEqual(s);
+    // the card refs (alsoSrc) were added in run A1 and are pinned in builder-art.test.ts
+    for (const s of fx.subclasses) { const row = { ...subclasses.find((x) => x.id === s.id)! }; delete row.alsoSrc; expect(row, s.id).toEqual(s); }
   });
   it("Giant ancestry", () => expect(ancestries.find((a) => a.id === "giant")).toEqual(fx.ancestries[0]));
 });

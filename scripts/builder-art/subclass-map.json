@@ -1,0 +1,159 @@
+{
+ "_note": "Card number of each subclass Foundation / Specialization / Mastery card (DH Core n/270, DH HF n/063). Checked by both passes in manifest.mjs and by eye on the contact sheets.",
+ "troubadour": {
+  "book": "core",
+  "foundation": 1,
+  "specialization": 2,
+  "mastery": 3
+ },
+ "wordsmith": {
+  "book": "core",
+  "foundation": 4,
+  "specialization": 5,
+  "mastery": 6
+ },
+ "warden-of-the-elements": {
+  "book": "core",
+  "foundation": 7,
+  "specialization": 8,
+  "mastery": 9
+ },
+ "warden-of-renewal": {
+  "book": "core",
+  "foundation": 10,
+  "specialization": 11,
+  "mastery": 12
+ },
+ "stalwart": {
+  "book": "core",
+  "foundation": 13,
+  "specialization": 14,
+  "mastery": 15
+ },
+ "vengeance": {
+  "book": "core",
+  "foundation": 16,
+  "specialization": 17,
+  "mastery": 18
+ },
+ "beastbound": {
+  "book": "core",
+  "foundation": 19,
+  "specialization": 20,
+  "mastery": 21
+ },
+ "wayfinder": {
+  "book": "core",
+  "foundation": 22,
+  "specialization": 23,
+  "mastery": 24
+ },
+ "nightwalker": {
+  "book": "core",
+  "foundation": 25,
+  "specialization": 26,
+  "mastery": 27
+ },
+ "syndicate": {
+  "book": "core",
+  "foundation": 28,
+  "specialization": 29,
+  "mastery": 30
+ },
+ "divine-wielder": {
+  "book": "core",
+  "foundation": 31,
+  "specialization": 32,
+  "mastery": 33
+ },
+ "winged-sentinel": {
+  "book": "core",
+  "foundation": 34,
+  "specialization": 35,
+  "mastery": 36
+ },
+ "elemental-origin": {
+  "book": "core",
+  "foundation": 37,
+  "specialization": 38,
+  "mastery": 39
+ },
+ "primal-origin": {
+  "book": "core",
+  "foundation": 40,
+  "specialization": 41,
+  "mastery": 42
+ },
+ "call-of-the-brave": {
+  "book": "core",
+  "foundation": 43,
+  "specialization": 44,
+  "mastery": 45
+ },
+ "call-of-the-slayer": {
+  "book": "core",
+  "foundation": 46,
+  "specialization": 47,
+  "mastery": 48
+ },
+ "school-of-knowledge": {
+  "book": "core",
+  "foundation": 49,
+  "specialization": 50,
+  "mastery": 51
+ },
+ "school-of-war": {
+  "book": "core",
+  "foundation": 52,
+  "specialization": 53,
+  "mastery": 54
+ },
+ "executioners-guild": {
+  "book": "hope-and-fear",
+  "foundation": 1,
+  "specialization": 2,
+  "mastery": 3
+ },
+ "poisoners-guild": {
+  "book": "hope-and-fear",
+  "foundation": 4,
+  "specialization": 5,
+  "mastery": 6
+ },
+ "juggernaut": {
+  "book": "hope-and-fear",
+  "foundation": 7,
+  "specialization": 8,
+  "mastery": 9
+ },
+ "martial-artist": {
+  "book": "hope-and-fear",
+  "foundation": 10,
+  "specialization": 11,
+  "mastery": 12
+ },
+ "pact-of-the-endless": {
+  "book": "hope-and-fear",
+  "foundation": 13,
+  "specialization": 14,
+  "mastery": 15
+ },
+ "pact-of-the-wrathful": {
+  "book": "hope-and-fear",
+  "foundation": 16,
+  "specialization": 17,
+  "mastery": 18
+ },
+ "hedge": {
+  "book": "hope-and-fear",
+  "foundation": 19,
+  "specialization": 20,
+  "mastery": 21
+ },
+ "moon": {
+  "book": "hope-and-fear",
+  "foundation": 22,
+  "specialization": 23,
+  "mastery": 24
+ }
+}

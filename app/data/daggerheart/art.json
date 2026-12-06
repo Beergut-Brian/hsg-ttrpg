@@ -1,0 +1,4097 @@
+{
+  "version": "v1",
+  "made": "2026-12-06",
+  "counts": {
+    "cards": 153,
+    "classArt": 13,
+    "files": 485,
+    "totalBytes": 15444644
+  },
+  "items": {
+    "ancestry:aetheris": {
+      "kind": "card",
+      "card": "DH HF 025/063",
+      "file": "hf-025.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 61444,
+      "thumb": {
+        "file": "hf-025-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 29064
+      },
+      "mini": {
+        "file": "hf-025-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4546
+      },
+      "alt": "Aetheris ancestry card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "ancestry:clank": {
+      "kind": "card",
+      "card": "DH Core 056/270",
+      "file": "core-056.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 75976,
+      "thumb": {
+        "file": "core-056-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 30018
+      },
+      "mini": {
+        "file": "core-056-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4428
+      },
+      "alt": "Clank ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:drakona": {
+      "kind": "card",
+      "card": "DH Core 057/270",
+      "file": "core-057.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 83634,
+      "thumb": {
+        "file": "core-057-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33220
+      },
+      "mini": {
+        "file": "core-057-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4758
+      },
+      "alt": "Drakona ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:dwarf": {
+      "kind": "card",
+      "card": "DH Core 058/270",
+      "file": "core-058.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 56528,
+      "thumb": {
+        "file": "core-058-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 22464
+      },
+      "mini": {
+        "file": "core-058-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3660
+      },
+      "alt": "Dwarf ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:earthkin": {
+      "kind": "card",
+      "card": "DH HF 026/063",
+      "file": "hf-026.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 48658,
+      "thumb": {
+        "file": "hf-026-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 23678
+      },
+      "mini": {
+        "file": "hf-026-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3794
+      },
+      "alt": "Earthkin ancestry card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "ancestry:elf": {
+      "kind": "card",
+      "card": "DH Core 059/270",
+      "file": "core-059.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 72450,
+      "thumb": {
+        "file": "core-059-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28104
+      },
+      "mini": {
+        "file": "core-059-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4346
+      },
+      "alt": "Elf ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:emberkin": {
+      "kind": "card",
+      "card": "DH HF 027/063",
+      "file": "hf-027.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 54154,
+      "thumb": {
+        "file": "hf-027-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 25540
+      },
+      "mini": {
+        "file": "hf-027-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4178
+      },
+      "alt": "Emberkin ancestry card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "ancestry:faerie": {
+      "kind": "card",
+      "card": "DH Core 060/270",
+      "file": "core-060.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 81206,
+      "thumb": {
+        "file": "core-060-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31752
+      },
+      "mini": {
+        "file": "core-060-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4994
+      },
+      "alt": "Faerie ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:faun": {
+      "kind": "card",
+      "card": "DH Core 063/270",
+      "file": "core-063.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 81926,
+      "thumb": {
+        "file": "core-063-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32524
+      },
+      "mini": {
+        "file": "core-063-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4818
+      },
+      "alt": "Faun ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:firbolg": {
+      "kind": "card",
+      "card": "DH Core 061/270",
+      "file": "core-061.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65654,
+      "thumb": {
+        "file": "core-061-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26364
+      },
+      "mini": {
+        "file": "core-061-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3810
+      },
+      "alt": "Firbolg ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:fungril": {
+      "kind": "card",
+      "card": "DH Core 062/270",
+      "file": "core-062.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 78530,
+      "thumb": {
+        "file": "core-062-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31270
+      },
+      "mini": {
+        "file": "core-062-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4538
+      },
+      "alt": "Fungril ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:galapa": {
+      "kind": "card",
+      "card": "DH Core 064/270",
+      "file": "core-064.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 69628,
+      "thumb": {
+        "file": "core-064-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26626
+      },
+      "mini": {
+        "file": "core-064-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3910
+      },
+      "alt": "Galapa ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 396
+      }
+    },
+    "ancestry:giant": {
+      "kind": "card",
+      "card": "DH Core 065/270",
+      "file": "core-065.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 58602,
+      "thumb": {
+        "file": "core-065-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 23642
+      },
+      "mini": {
+        "file": "core-065-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3802
+      },
+      "alt": "Giant ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:gnome": {
+      "kind": "card",
+      "card": "DH HF 028/063",
+      "file": "hf-028.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 48614,
+      "thumb": {
+        "file": "hf-028-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 23298
+      },
+      "mini": {
+        "file": "hf-028-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4096
+      },
+      "alt": "Gnome ancestry card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "ancestry:goblin": {
+      "kind": "card",
+      "card": "DH Core 066/270",
+      "file": "core-066.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 72852,
+      "thumb": {
+        "file": "core-066-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28384
+      },
+      "mini": {
+        "file": "core-066-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4516
+      },
+      "alt": "Goblin ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:halfling": {
+      "kind": "card",
+      "card": "DH Core 067/270",
+      "file": "core-067.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 66204,
+      "thumb": {
+        "file": "core-067-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26322
+      },
+      "mini": {
+        "file": "core-067-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4360
+      },
+      "alt": "Halfling ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:human": {
+      "kind": "card",
+      "card": "DH Core 068/270",
+      "file": "core-068.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 72066,
+      "thumb": {
+        "file": "core-068-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28292
+      },
+      "mini": {
+        "file": "core-068-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4654
+      },
+      "alt": "Human ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:infernis": {
+      "kind": "card",
+      "card": "DH Core 069/270",
+      "file": "core-069.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 67022,
+      "thumb": {
+        "file": "core-069-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26470
+      },
+      "mini": {
+        "file": "core-069-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4128
+      },
+      "alt": "Infernis ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:katari": {
+      "kind": "card",
+      "card": "DH Core 070/270",
+      "file": "core-070.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 64664,
+      "thumb": {
+        "file": "core-070-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25972
+      },
+      "mini": {
+        "file": "core-070-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4176
+      },
+      "alt": "Katari ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:orc": {
+      "kind": "card",
+      "card": "DH Core 071/270",
+      "file": "core-071.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 74130,
+      "thumb": {
+        "file": "core-071-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28758
+      },
+      "mini": {
+        "file": "core-071-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4292
+      },
+      "alt": "Orc ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:ribbet": {
+      "kind": "card",
+      "card": "DH Core 072/270",
+      "file": "core-072.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 80074,
+      "thumb": {
+        "file": "core-072-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31698
+      },
+      "mini": {
+        "file": "core-072-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4948
+      },
+      "alt": "Ribbet ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:simiah": {
+      "kind": "card",
+      "card": "DH Core 055/270",
+      "file": "core-055.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 74654,
+      "thumb": {
+        "file": "core-055-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27684
+      },
+      "mini": {
+        "file": "core-055-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4196
+      },
+      "alt": "Simiah ancestry card",
+      "cite": {
+        "book": "core",
+        "pdf": 397
+      }
+    },
+    "ancestry:skykin": {
+      "kind": "card",
+      "card": "DH HF 029/063",
+      "file": "hf-029.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 62164,
+      "thumb": {
+        "file": "hf-029-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30000
+      },
+      "mini": {
+        "file": "hf-029-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5104
+      },
+      "alt": "Skykin ancestry card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "ancestry:tidekin": {
+      "kind": "card",
+      "card": "DH HF 030/063",
+      "file": "hf-030.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 60466,
+      "thumb": {
+        "file": "hf-030-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 28196
+      },
+      "mini": {
+        "file": "hf-030-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5122
+      },
+      "alt": "Tidekin ancestry card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "class:assassin": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-assassin.webp",
+        "w": 480,
+        "h": 691,
+        "bytes": 27440
+      },
+      "tile": {
+        "file": "class-assassin-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 15684
+      },
+      "alt": "",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 9
+      }
+    },
+    "class:bard": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-bard.webp",
+        "w": 480,
+        "h": 315,
+        "bytes": 19704
+      },
+      "tile": {
+        "file": "class-bard-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 19058
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 29
+      }
+    },
+    "class:brawler": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-brawler.webp",
+        "w": 480,
+        "h": 466,
+        "bytes": 18508
+      },
+      "tile": {
+        "file": "class-brawler-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 13566
+      },
+      "alt": "",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 11
+      }
+    },
+    "class:druid": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-druid.webp",
+        "w": 480,
+        "h": 337,
+        "bytes": 21172
+      },
+      "tile": {
+        "file": "class-druid-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 23674
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 32
+      }
+    },
+    "class:guardian": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-guardian.webp",
+        "w": 480,
+        "h": 345,
+        "bytes": 12812
+      },
+      "tile": {
+        "file": "class-guardian-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 12442
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 38
+      }
+    },
+    "class:ranger": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-ranger.webp",
+        "w": 480,
+        "h": 240,
+        "bytes": 10374
+      },
+      "tile": {
+        "file": "class-ranger-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 16190
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 39
+      }
+    },
+    "class:rogue": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-rogue.webp",
+        "w": 480,
+        "h": 470,
+        "bytes": 12282
+      },
+      "tile": {
+        "file": "class-rogue-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 10182
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 43
+      }
+    },
+    "class:seraph": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-seraph.webp",
+        "w": 480,
+        "h": 604,
+        "bytes": 17832
+      },
+      "tile": {
+        "file": "class-seraph-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 11820
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 45
+      }
+    },
+    "class:sorcerer": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-sorcerer.webp",
+        "w": 480,
+        "h": 323,
+        "bytes": 6906
+      },
+      "tile": {
+        "file": "class-sorcerer-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 8020
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 47
+      }
+    },
+    "class:warlock": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-warlock.webp",
+        "w": 480,
+        "h": 251,
+        "bytes": 17086
+      },
+      "tile": {
+        "file": "class-warlock-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 17110
+      },
+      "alt": "",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 16
+      }
+    },
+    "class:warrior": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-warrior.webp",
+        "w": 480,
+        "h": 392,
+        "bytes": 10850
+      },
+      "tile": {
+        "file": "class-warrior-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 9010
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 49
+      }
+    },
+    "class:witch": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-witch.webp",
+        "w": 480,
+        "h": 330,
+        "bytes": 22230
+      },
+      "tile": {
+        "file": "class-witch-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 21616
+      },
+      "alt": "",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 17
+      }
+    },
+    "class:wizard": {
+      "kind": "class-art",
+      "hero": {
+        "file": "class-wizard.webp",
+        "w": 480,
+        "h": 325,
+        "bytes": 21080
+      },
+      "tile": {
+        "file": "class-wizard-tile.webp",
+        "w": 360,
+        "h": 450,
+        "bytes": 16554
+      },
+      "alt": "",
+      "cite": {
+        "book": "core",
+        "pdf": 52
+      }
+    },
+    "community:duneborne": {
+      "kind": "card",
+      "card": "DH HF 031/063",
+      "file": "hf-031.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 42856,
+      "thumb": {
+        "file": "hf-031-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 19704
+      },
+      "mini": {
+        "file": "hf-031-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3528
+      },
+      "alt": "Duneborne community card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "community:freeborne": {
+      "kind": "card",
+      "card": "DH HF 032/063",
+      "file": "hf-032.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 43660,
+      "thumb": {
+        "file": "hf-032-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 20432
+      },
+      "mini": {
+        "file": "hf-032-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3852
+      },
+      "alt": "Freeborne community card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "community:frostborne": {
+      "kind": "card",
+      "card": "DH HF 033/063",
+      "file": "hf-033.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 44952,
+      "thumb": {
+        "file": "hf-033-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 21006
+      },
+      "mini": {
+        "file": "hf-033-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3850
+      },
+      "alt": "Frostborne community card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 203
+      }
+    },
+    "community:hearthborne": {
+      "kind": "card",
+      "card": "DH HF 034/063",
+      "file": "hf-034.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 54536,
+      "thumb": {
+        "file": "hf-034-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 26074
+      },
+      "mini": {
+        "file": "hf-034-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4294
+      },
+      "alt": "Hearthborne community card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "community:highborne": {
+      "kind": "card",
+      "card": "DH Core 073/270",
+      "file": "core-073.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 88162,
+      "thumb": {
+        "file": "core-073-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32632
+      },
+      "mini": {
+        "file": "core-073-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4898
+      },
+      "alt": "Highborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:loreborne": {
+      "kind": "card",
+      "card": "DH Core 074/270",
+      "file": "core-074.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 54932,
+      "thumb": {
+        "file": "core-074-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 21588
+      },
+      "mini": {
+        "file": "core-074-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3690
+      },
+      "alt": "Loreborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:orderborne": {
+      "kind": "card",
+      "card": "DH Core 075/270",
+      "file": "core-075.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 75296,
+      "thumb": {
+        "file": "core-075-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 30062
+      },
+      "mini": {
+        "file": "core-075-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4754
+      },
+      "alt": "Orderborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:reborne": {
+      "kind": "card",
+      "card": "DH HF 035/063",
+      "file": "hf-035.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 54368,
+      "thumb": {
+        "file": "hf-035-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 26394
+      },
+      "mini": {
+        "file": "hf-035-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4276
+      },
+      "alt": "Reborne community card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "community:ridgeborne": {
+      "kind": "card",
+      "card": "DH Core 076/270",
+      "file": "core-076.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 56584,
+      "thumb": {
+        "file": "core-076-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 22224
+      },
+      "mini": {
+        "file": "core-076-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3506
+      },
+      "alt": "Ridgeborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:seaborne": {
+      "kind": "card",
+      "card": "DH Core 077/270",
+      "file": "core-077.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 82238,
+      "thumb": {
+        "file": "core-077-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31356
+      },
+      "mini": {
+        "file": "core-077-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4706
+      },
+      "alt": "Seaborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:slyborne": {
+      "kind": "card",
+      "card": "DH Core 078/270",
+      "file": "core-078.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 62850,
+      "thumb": {
+        "file": "core-078-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25000
+      },
+      "mini": {
+        "file": "core-078-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4042
+      },
+      "alt": "Slyborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:underborne": {
+      "kind": "card",
+      "card": "DH Core 079/270",
+      "file": "core-079.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 53118,
+      "thumb": {
+        "file": "core-079-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 21140
+      },
+      "mini": {
+        "file": "core-079-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3484
+      },
+      "alt": "Underborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:wanderborne": {
+      "kind": "card",
+      "card": "DH Core 080/270",
+      "file": "core-080.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 70354,
+      "thumb": {
+        "file": "core-080-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27340
+      },
+      "mini": {
+        "file": "core-080-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4218
+      },
+      "alt": "Wanderborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "community:warborne": {
+      "kind": "card",
+      "card": "DH HF 036/063",
+      "file": "hf-036.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 42362,
+      "thumb": {
+        "file": "hf-036-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 19864
+      },
+      "mini": {
+        "file": "hf-036-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3412
+      },
+      "alt": "Warborne community card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "community:wildborne": {
+      "kind": "card",
+      "card": "DH Core 081/270",
+      "file": "core-081.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 66230,
+      "thumb": {
+        "file": "core-081-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 24444
+      },
+      "mini": {
+        "file": "core-081-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3882
+      },
+      "alt": "Wildborne community card",
+      "cite": {
+        "book": "core",
+        "pdf": 395
+      }
+    },
+    "domain-card:bare-bones": {
+      "kind": "card",
+      "card": "DH Core 250/270",
+      "file": "core-250.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 60116,
+      "thumb": {
+        "file": "core-250-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 23514
+      },
+      "mini": {
+        "file": "core-250-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3994
+      },
+      "alt": "Bare Bones, ability card, Valor level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:blighting-strike": {
+      "kind": "card",
+      "card": "DH HF 043/063",
+      "file": "hf-043.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 57140,
+      "thumb": {
+        "file": "hf-043-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 27662
+      },
+      "mini": {
+        "file": "hf-043-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4516
+      },
+      "alt": "Blighting Strike, spell card, Dread level 1",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 198
+      }
+    },
+    "domain-card:bolt-beacon": {
+      "kind": "card",
+      "card": "DH Core 229/270",
+      "file": "core-229.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 53144,
+      "thumb": {
+        "file": "core-229-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 20940
+      },
+      "mini": {
+        "file": "core-229-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3490
+      },
+      "alt": "Bolt Beacon, spell card, Splendor level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:book-of-ava": {
+      "kind": "card",
+      "card": "DH Core 145/270",
+      "file": "core-145.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 84612,
+      "thumb": {
+        "file": "core-145-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 34254
+      },
+      "mini": {
+        "file": "core-145-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5182
+      },
+      "alt": "Book of Ava, grimoire card, Codex level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:book-of-illiat": {
+      "kind": "card",
+      "card": "DH Core 146/270",
+      "file": "core-146.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 90348,
+      "thumb": {
+        "file": "core-146-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 35180
+      },
+      "mini": {
+        "file": "core-146-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5298
+      },
+      "alt": "Book of Illiat, grimoire card, Codex level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:book-of-tyfar": {
+      "kind": "card",
+      "card": "DH Core 147/270",
+      "file": "core-147.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 87172,
+      "thumb": {
+        "file": "core-147-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 34808
+      },
+      "mini": {
+        "file": "core-147-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5194
+      },
+      "alt": "Book of Tyfar, grimoire card, Codex level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:deft-deceiver": {
+      "kind": "card",
+      "card": "DH Core 166/270",
+      "file": "core-166.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 53628,
+      "thumb": {
+        "file": "core-166-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 19848
+      },
+      "mini": {
+        "file": "core-166-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3456
+      },
+      "alt": "Deft Deceiver, ability card, Grace level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:deft-maneuvers": {
+      "kind": "card",
+      "card": "DH Core 124/270",
+      "file": "core-124.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 68080,
+      "thumb": {
+        "file": "core-124-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26974
+      },
+      "mini": {
+        "file": "core-124-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4196
+      },
+      "alt": "Deft Maneuvers, ability card, Bone level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:enrapture": {
+      "kind": "card",
+      "card": "DH Core 167/270",
+      "file": "core-167.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 68264,
+      "thumb": {
+        "file": "core-167-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26948
+      },
+      "mini": {
+        "file": "core-167-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4196
+      },
+      "alt": "Enrapture, spell card, Grace level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:forceful-push": {
+      "kind": "card",
+      "card": "DH Core 251/270",
+      "file": "core-251.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65870,
+      "thumb": {
+        "file": "core-251-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25476
+      },
+      "mini": {
+        "file": "core-251-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4004
+      },
+      "alt": "Forceful Push, ability card, Valor level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:get-back-up": {
+      "kind": "card",
+      "card": "DH Core 103/270",
+      "file": "core-103.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 41088,
+      "thumb": {
+        "file": "core-103-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 16124
+      },
+      "mini": {
+        "file": "core-103-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 2976
+      },
+      "alt": "Get Back Up, ability card, Blade level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:gifted-tracker": {
+      "kind": "card",
+      "card": "DH Core 208/270",
+      "file": "core-208.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 86182,
+      "thumb": {
+        "file": "core-208-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32640
+      },
+      "mini": {
+        "file": "core-208-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4816
+      },
+      "alt": "Gifted Tracker, ability card, Sage level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:i-am-your-shield": {
+      "kind": "card",
+      "card": "DH Core 252/270",
+      "file": "core-252.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 63516,
+      "thumb": {
+        "file": "core-252-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 24404
+      },
+      "mini": {
+        "file": "core-252-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4044
+      },
+      "alt": "I Am Your Shield, ability card, Valor level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:i-see-it-coming": {
+      "kind": "card",
+      "card": "DH Core 125/270",
+      "file": "core-125.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 54404,
+      "thumb": {
+        "file": "core-125-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 21554
+      },
+      "mini": {
+        "file": "core-125-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3642
+      },
+      "alt": "I See It Coming, ability card, Bone level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:inspirational-words": {
+      "kind": "card",
+      "card": "DH Core 168/270",
+      "file": "core-168.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 72398,
+      "thumb": {
+        "file": "core-168-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 29440
+      },
+      "mini": {
+        "file": "core-168-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4898
+      },
+      "alt": "Inspirational Words, ability card, Grace level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:mending-touch": {
+      "kind": "card",
+      "card": "DH Core 230/270",
+      "file": "core-230.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 80340,
+      "thumb": {
+        "file": "core-230-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32554
+      },
+      "mini": {
+        "file": "core-230-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5030
+      },
+      "alt": "Mending Touch, spell card, Splendor level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:natures-tongue": {
+      "kind": "card",
+      "card": "DH Core 209/270",
+      "file": "core-209.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 87012,
+      "thumb": {
+        "file": "core-209-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 34478
+      },
+      "mini": {
+        "file": "core-209-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5426
+      },
+      "alt": "Nature’s Tongue, ability card, Sage level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:not-good-enough": {
+      "kind": "card",
+      "card": "DH Core 104/270",
+      "file": "core-104.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 48588,
+      "thumb": {
+        "file": "core-104-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 19072
+      },
+      "mini": {
+        "file": "core-104-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3280
+      },
+      "alt": "Not Good Enough, ability card, Blade level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:pick-and-pull": {
+      "kind": "card",
+      "card": "DH Core 187/270",
+      "file": "core-187.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 52230,
+      "thumb": {
+        "file": "core-187-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 20644
+      },
+      "mini": {
+        "file": "core-187-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3468
+      },
+      "alt": "Pick and Pull, ability card, Midnight level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:rain-of-blades": {
+      "kind": "card",
+      "card": "DH Core 188/270",
+      "file": "core-188.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65664,
+      "thumb": {
+        "file": "core-188-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25888
+      },
+      "mini": {
+        "file": "core-188-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4144
+      },
+      "alt": "Rain of Blades, spell card, Midnight level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:reassurance": {
+      "kind": "card",
+      "card": "DH Core 231/270",
+      "file": "core-231.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 47044,
+      "thumb": {
+        "file": "core-231-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 18816
+      },
+      "mini": {
+        "file": "core-231-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3496
+      },
+      "alt": "Reassurance, ability card, Splendor level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:rune-ward": {
+      "kind": "card",
+      "card": "DH Core 082/270",
+      "file": "core-082.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65722,
+      "thumb": {
+        "file": "core-082-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26506
+      },
+      "mini": {
+        "file": "core-082-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4290
+      },
+      "alt": "Rune Ward, spell card, Arcana level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:umbral-veil": {
+      "kind": "card",
+      "card": "DH HF 044/063",
+      "file": "hf-044.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 61580,
+      "thumb": {
+        "file": "hf-044-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30442
+      },
+      "mini": {
+        "file": "hf-044-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5006
+      },
+      "alt": "Umbral Veil, spell card, Dread level 1",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 198
+      }
+    },
+    "domain-card:uncanny-disguise": {
+      "kind": "card",
+      "card": "DH Core 189/270",
+      "file": "core-189.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 87818,
+      "thumb": {
+        "file": "core-189-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33870
+      },
+      "mini": {
+        "file": "core-189-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5036
+      },
+      "alt": "Uncanny Disguise, spell card, Midnight level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 369
+      }
+    },
+    "domain-card:unleash-chaos": {
+      "kind": "card",
+      "card": "DH Core 083/270",
+      "file": "core-083.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 83384,
+      "thumb": {
+        "file": "core-083-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 34010
+      },
+      "mini": {
+        "file": "core-083-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4946
+      },
+      "alt": "Unleash Chaos, spell card, Arcana level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:untouchable": {
+      "kind": "card",
+      "card": "DH Core 126/270",
+      "file": "core-126.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 49050,
+      "thumb": {
+        "file": "core-126-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 18962
+      },
+      "mini": {
+        "file": "core-126-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3258
+      },
+      "alt": "Untouchable, ability card, Bone level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:vicious-entangle": {
+      "kind": "card",
+      "card": "DH Core 210/270",
+      "file": "core-210.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 79252,
+      "thumb": {
+        "file": "core-210-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32412
+      },
+      "mini": {
+        "file": "core-210-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5232
+      },
+      "alt": "Vicious Entangle, spell card, Sage level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 370
+      }
+    },
+    "domain-card:voice-of-dread": {
+      "kind": "card",
+      "card": "DH HF 045/063",
+      "file": "hf-045.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 42160,
+      "thumb": {
+        "file": "hf-045-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 20754
+      },
+      "mini": {
+        "file": "hf-045-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3624
+      },
+      "alt": "Voice of Dread, spell card, Dread level 1",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 198
+      }
+    },
+    "domain-card:wall-walk": {
+      "kind": "card",
+      "card": "DH Core 084/270",
+      "file": "core-084.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 49338,
+      "thumb": {
+        "file": "core-084-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 18992
+      },
+      "mini": {
+        "file": "core-084-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3034
+      },
+      "alt": "Wall Walk, spell card, Arcana level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "domain-card:whirlwind": {
+      "kind": "card",
+      "card": "DH Core 105/270",
+      "file": "core-105.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 75374,
+      "thumb": {
+        "file": "core-105-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28530
+      },
+      "mini": {
+        "file": "core-105-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4442
+      },
+      "alt": "Whirlwind, ability card, Blade level 1",
+      "cite": {
+        "book": "core",
+        "pdf": 368
+      }
+    },
+    "subclass:beastbound:foundation": {
+      "kind": "card",
+      "card": "DH Core 019/270",
+      "file": "core-019.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 78790,
+      "thumb": {
+        "file": "core-019-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31672
+      },
+      "mini": {
+        "file": "core-019-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4790
+      },
+      "alt": "Beastbound subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:beastbound:mastery": {
+      "kind": "card",
+      "card": "DH Core 021/270",
+      "file": "core-021.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 80960,
+      "thumb": {
+        "file": "core-021-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32632
+      },
+      "mini": {
+        "file": "core-021-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4924
+      },
+      "alt": "Beastbound subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:beastbound:specialization": {
+      "kind": "card",
+      "card": "DH Core 020/270",
+      "file": "core-020.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 71874,
+      "thumb": {
+        "file": "core-020-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28168
+      },
+      "mini": {
+        "file": "core-020-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4440
+      },
+      "alt": "Beastbound subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:call-of-the-brave:foundation": {
+      "kind": "card",
+      "card": "DH Core 043/270",
+      "file": "core-043.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65906,
+      "thumb": {
+        "file": "core-043-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26678
+      },
+      "mini": {
+        "file": "core-043-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4254
+      },
+      "alt": "Call of the Brave subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:call-of-the-brave:mastery": {
+      "kind": "card",
+      "card": "DH Core 045/270",
+      "file": "core-045.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 59638,
+      "thumb": {
+        "file": "core-045-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 23774
+      },
+      "mini": {
+        "file": "core-045-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3820
+      },
+      "alt": "Call of the Brave subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:call-of-the-brave:specialization": {
+      "kind": "card",
+      "card": "DH Core 044/270",
+      "file": "core-044.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 52456,
+      "thumb": {
+        "file": "core-044-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 21108
+      },
+      "mini": {
+        "file": "core-044-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3456
+      },
+      "alt": "Call of the Brave subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:call-of-the-slayer:foundation": {
+      "kind": "card",
+      "card": "DH Core 046/270",
+      "file": "core-046.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 82624,
+      "thumb": {
+        "file": "core-046-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33300
+      },
+      "mini": {
+        "file": "core-046-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5194
+      },
+      "alt": "Call of the Slayer subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:call-of-the-slayer:mastery": {
+      "kind": "card",
+      "card": "DH Core 048/270",
+      "file": "core-048.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 78738,
+      "thumb": {
+        "file": "core-048-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31540
+      },
+      "mini": {
+        "file": "core-048-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4936
+      },
+      "alt": "Call of the Slayer subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:call-of-the-slayer:specialization": {
+      "kind": "card",
+      "card": "DH Core 047/270",
+      "file": "core-047.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 69146,
+      "thumb": {
+        "file": "core-047-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27162
+      },
+      "mini": {
+        "file": "core-047-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4322
+      },
+      "alt": "Call of the Slayer subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:divine-wielder:foundation": {
+      "kind": "card",
+      "card": "DH Core 031/270",
+      "file": "core-031.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 74098,
+      "thumb": {
+        "file": "core-031-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31228
+      },
+      "mini": {
+        "file": "core-031-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4836
+      },
+      "alt": "Divine Wielder subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:divine-wielder:mastery": {
+      "kind": "card",
+      "card": "DH Core 033/270",
+      "file": "core-033.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 56692,
+      "thumb": {
+        "file": "core-033-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 23058
+      },
+      "mini": {
+        "file": "core-033-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3732
+      },
+      "alt": "Divine Wielder subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:divine-wielder:specialization": {
+      "kind": "card",
+      "card": "DH Core 032/270",
+      "file": "core-032.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 56124,
+      "thumb": {
+        "file": "core-032-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 22888
+      },
+      "mini": {
+        "file": "core-032-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3680
+      },
+      "alt": "Divine Wielder subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:elemental-origin:foundation": {
+      "kind": "card",
+      "card": "DH Core 037/270",
+      "file": "core-037.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 82964,
+      "thumb": {
+        "file": "core-037-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33408
+      },
+      "mini": {
+        "file": "core-037-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5048
+      },
+      "alt": "Elemental Origin subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:elemental-origin:mastery": {
+      "kind": "card",
+      "card": "DH Core 039/270",
+      "file": "core-039.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 80286,
+      "thumb": {
+        "file": "core-039-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 32412
+      },
+      "mini": {
+        "file": "core-039-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4806
+      },
+      "alt": "Elemental Origin subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:elemental-origin:specialization": {
+      "kind": "card",
+      "card": "DH Core 038/270",
+      "file": "core-038.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 76138,
+      "thumb": {
+        "file": "core-038-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 29916
+      },
+      "mini": {
+        "file": "core-038-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4540
+      },
+      "alt": "Elemental Origin subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:executioners-guild:foundation": {
+      "kind": "card",
+      "card": "DH HF 001/063",
+      "file": "hf-001.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 49856,
+      "thumb": {
+        "file": "hf-001-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 24440
+      },
+      "mini": {
+        "file": "hf-001-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4276
+      },
+      "alt": "Executioners Guild subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 200
+      }
+    },
+    "subclass:executioners-guild:mastery": {
+      "kind": "card",
+      "card": "DH HF 003/063",
+      "file": "hf-003.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 49000,
+      "thumb": {
+        "file": "hf-003-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 24110
+      },
+      "mini": {
+        "file": "hf-003-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4086
+      },
+      "alt": "Executioners Guild subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 200
+      }
+    },
+    "subclass:executioners-guild:specialization": {
+      "kind": "card",
+      "card": "DH HF 002/063",
+      "file": "hf-002.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 55690,
+      "thumb": {
+        "file": "hf-002-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 27140
+      },
+      "mini": {
+        "file": "hf-002-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4516
+      },
+      "alt": "Executioners Guild subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 200
+      }
+    },
+    "subclass:hedge:foundation": {
+      "kind": "card",
+      "card": "DH HF 019/063",
+      "file": "hf-019.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 68064,
+      "thumb": {
+        "file": "hf-019-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 33514
+      },
+      "mini": {
+        "file": "hf-019-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5120
+      },
+      "alt": "Hedge subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:hedge:mastery": {
+      "kind": "card",
+      "card": "DH HF 021/063",
+      "file": "hf-021.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 62722,
+      "thumb": {
+        "file": "hf-021-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30208
+      },
+      "mini": {
+        "file": "hf-021-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4672
+      },
+      "alt": "Hedge subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:hedge:specialization": {
+      "kind": "card",
+      "card": "DH HF 020/063",
+      "file": "hf-020.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 68196,
+      "thumb": {
+        "file": "hf-020-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 32842
+      },
+      "mini": {
+        "file": "hf-020-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5002
+      },
+      "alt": "Hedge subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:juggernaut:foundation": {
+      "kind": "card",
+      "card": "DH HF 007/063",
+      "file": "hf-007.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 45802,
+      "thumb": {
+        "file": "hf-007-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 22204
+      },
+      "mini": {
+        "file": "hf-007-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3936
+      },
+      "alt": "Juggernaut subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:juggernaut:mastery": {
+      "kind": "card",
+      "card": "DH HF 009/063",
+      "file": "hf-009.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 47670,
+      "thumb": {
+        "file": "hf-009-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 23236
+      },
+      "mini": {
+        "file": "hf-009-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4138
+      },
+      "alt": "Juggernaut subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:juggernaut:specialization": {
+      "kind": "card",
+      "card": "DH HF 008/063",
+      "file": "hf-008.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 54770,
+      "thumb": {
+        "file": "hf-008-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 27042
+      },
+      "mini": {
+        "file": "hf-008-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4654
+      },
+      "alt": "Juggernaut subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:martial-artist:foundation": {
+      "kind": "card",
+      "card": "DH HF 010/063",
+      "file": "hf-010.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 61960,
+      "thumb": {
+        "file": "hf-010-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 29662
+      },
+      "mini": {
+        "file": "hf-010-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4842
+      },
+      "alt": "Martial Artist subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:martial-artist:mastery": {
+      "kind": "card",
+      "card": "DH HF 012/063",
+      "file": "hf-012.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 72438,
+      "thumb": {
+        "file": "hf-012-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 35746
+      },
+      "mini": {
+        "file": "hf-012-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5494
+      },
+      "alt": "Martial Artist subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:martial-artist:specialization": {
+      "kind": "card",
+      "card": "DH HF 011/063",
+      "file": "hf-011.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 63644,
+      "thumb": {
+        "file": "hf-011-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30576
+      },
+      "mini": {
+        "file": "hf-011-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4996
+      },
+      "alt": "Martial Artist subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:moon:foundation": {
+      "kind": "card",
+      "card": "DH HF 022/063",
+      "file": "hf-022.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 65180,
+      "thumb": {
+        "file": "hf-022-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 31444
+      },
+      "mini": {
+        "file": "hf-022-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4944
+      },
+      "alt": "Moon subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:moon:mastery": {
+      "kind": "card",
+      "card": "DH HF 024/063",
+      "file": "hf-024.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 63564,
+      "thumb": {
+        "file": "hf-024-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30934
+      },
+      "mini": {
+        "file": "hf-024-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5160
+      },
+      "alt": "Moon subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:moon:specialization": {
+      "kind": "card",
+      "card": "DH HF 023/063",
+      "file": "hf-023.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 64310,
+      "thumb": {
+        "file": "hf-023-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 31494
+      },
+      "mini": {
+        "file": "hf-023-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5064
+      },
+      "alt": "Moon subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:nightwalker:foundation": {
+      "kind": "card",
+      "card": "DH Core 025/270",
+      "file": "core-025.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 62718,
+      "thumb": {
+        "file": "core-025-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25238
+      },
+      "mini": {
+        "file": "core-025-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4008
+      },
+      "alt": "Nightwalker subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:nightwalker:mastery": {
+      "kind": "card",
+      "card": "DH Core 027/270",
+      "file": "core-027.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 67020,
+      "thumb": {
+        "file": "core-027-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27588
+      },
+      "mini": {
+        "file": "core-027-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4294
+      },
+      "alt": "Nightwalker subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:nightwalker:specialization": {
+      "kind": "card",
+      "card": "DH Core 026/270",
+      "file": "core-026.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 68152,
+      "thumb": {
+        "file": "core-026-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27304
+      },
+      "mini": {
+        "file": "core-026-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4278
+      },
+      "alt": "Nightwalker subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:pact-of-the-endless:foundation": {
+      "kind": "card",
+      "card": "DH HF 013/063",
+      "file": "hf-013.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 62738,
+      "thumb": {
+        "file": "hf-013-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 31230
+      },
+      "mini": {
+        "file": "hf-013-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4916
+      },
+      "alt": "Pact of the Endless subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:pact-of-the-endless:mastery": {
+      "kind": "card",
+      "card": "DH HF 015/063",
+      "file": "hf-015.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 61502,
+      "thumb": {
+        "file": "hf-015-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30256
+      },
+      "mini": {
+        "file": "hf-015-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4798
+      },
+      "alt": "Pact of the Endless subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:pact-of-the-endless:specialization": {
+      "kind": "card",
+      "card": "DH HF 014/063",
+      "file": "hf-014.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 52752,
+      "thumb": {
+        "file": "hf-014-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 25602
+      },
+      "mini": {
+        "file": "hf-014-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4142
+      },
+      "alt": "Pact of the Endless subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 201
+      }
+    },
+    "subclass:pact-of-the-wrathful:foundation": {
+      "kind": "card",
+      "card": "DH HF 016/063",
+      "file": "hf-016.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 68666,
+      "thumb": {
+        "file": "hf-016-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 32672
+      },
+      "mini": {
+        "file": "hf-016-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5484
+      },
+      "alt": "Pact of the Wrathful subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:pact-of-the-wrathful:mastery": {
+      "kind": "card",
+      "card": "DH HF 018/063",
+      "file": "hf-018.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 62048,
+      "thumb": {
+        "file": "hf-018-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30612
+      },
+      "mini": {
+        "file": "hf-018-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5058
+      },
+      "alt": "Pact of the Wrathful subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:pact-of-the-wrathful:specialization": {
+      "kind": "card",
+      "card": "DH HF 017/063",
+      "file": "hf-017.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 65230,
+      "thumb": {
+        "file": "hf-017-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 32020
+      },
+      "mini": {
+        "file": "hf-017-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5150
+      },
+      "alt": "Pact of the Wrathful subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 202
+      }
+    },
+    "subclass:poisoners-guild:foundation": {
+      "kind": "card",
+      "card": "DH HF 004/063",
+      "file": "hf-004.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 58044,
+      "thumb": {
+        "file": "hf-004-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 27464
+      },
+      "mini": {
+        "file": "hf-004-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4694
+      },
+      "alt": "Poisoners Guild subclass, Foundation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 200
+      }
+    },
+    "subclass:poisoners-guild:mastery": {
+      "kind": "card",
+      "card": "DH HF 006/063",
+      "file": "hf-006.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 55038,
+      "thumb": {
+        "file": "hf-006-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 26384
+      },
+      "mini": {
+        "file": "hf-006-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4580
+      },
+      "alt": "Poisoners Guild subclass, Mastery card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 200
+      }
+    },
+    "subclass:poisoners-guild:specialization": {
+      "kind": "card",
+      "card": "DH HF 005/063",
+      "file": "hf-005.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 55158,
+      "thumb": {
+        "file": "hf-005-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 26860
+      },
+      "mini": {
+        "file": "hf-005-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4600
+      },
+      "alt": "Poisoners Guild subclass, Specialization card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 200
+      }
+    },
+    "subclass:primal-origin:foundation": {
+      "kind": "card",
+      "card": "DH Core 040/270",
+      "file": "core-040.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 77914,
+      "thumb": {
+        "file": "core-040-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 31754
+      },
+      "mini": {
+        "file": "core-040-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5164
+      },
+      "alt": "Primal Origin subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:primal-origin:mastery": {
+      "kind": "card",
+      "card": "DH Core 042/270",
+      "file": "core-042.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 84418,
+      "thumb": {
+        "file": "core-042-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 34110
+      },
+      "mini": {
+        "file": "core-042-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5314
+      },
+      "alt": "Primal Origin subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:primal-origin:specialization": {
+      "kind": "card",
+      "card": "DH Core 041/270",
+      "file": "core-041.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 66430,
+      "thumb": {
+        "file": "core-041-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26924
+      },
+      "mini": {
+        "file": "core-041-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4358
+      },
+      "alt": "Primal Origin subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:school-of-knowledge:foundation": {
+      "kind": "card",
+      "card": "DH Core 049/270",
+      "file": "core-049.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 74686,
+      "thumb": {
+        "file": "core-049-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 30496
+      },
+      "mini": {
+        "file": "core-049-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4824
+      },
+      "alt": "School of Knowledge subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:school-of-knowledge:mastery": {
+      "kind": "card",
+      "card": "DH Core 051/270",
+      "file": "core-051.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 68282,
+      "thumb": {
+        "file": "core-051-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27520
+      },
+      "mini": {
+        "file": "core-051-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4410
+      },
+      "alt": "School of Knowledge subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:school-of-knowledge:specialization": {
+      "kind": "card",
+      "card": "DH Core 050/270",
+      "file": "core-050.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 69016,
+      "thumb": {
+        "file": "core-050-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27724
+      },
+      "mini": {
+        "file": "core-050-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4528
+      },
+      "alt": "School of Knowledge subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:school-of-war:foundation": {
+      "kind": "card",
+      "card": "DH Core 052/270",
+      "file": "core-052.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 73700,
+      "thumb": {
+        "file": "core-052-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 29366
+      },
+      "mini": {
+        "file": "core-052-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4626
+      },
+      "alt": "School of War subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:school-of-war:mastery": {
+      "kind": "card",
+      "card": "DH Core 054/270",
+      "file": "core-054.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 70866,
+      "thumb": {
+        "file": "core-054-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28082
+      },
+      "mini": {
+        "file": "core-054-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4442
+      },
+      "alt": "School of War subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:school-of-war:specialization": {
+      "kind": "card",
+      "card": "DH Core 053/270",
+      "file": "core-053.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 70810,
+      "thumb": {
+        "file": "core-053-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28070
+      },
+      "mini": {
+        "file": "core-053-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4390
+      },
+      "alt": "School of War subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:stalwart:foundation": {
+      "kind": "card",
+      "card": "DH Core 013/270",
+      "file": "core-013.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 61630,
+      "thumb": {
+        "file": "core-013-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 24326
+      },
+      "mini": {
+        "file": "core-013-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4174
+      },
+      "alt": "Stalwart subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:stalwart:mastery": {
+      "kind": "card",
+      "card": "DH Core 015/270",
+      "file": "core-015.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 67402,
+      "thumb": {
+        "file": "core-015-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27148
+      },
+      "mini": {
+        "file": "core-015-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4462
+      },
+      "alt": "Stalwart subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:stalwart:specialization": {
+      "kind": "card",
+      "card": "DH Core 014/270",
+      "file": "core-014.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65358,
+      "thumb": {
+        "file": "core-014-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25722
+      },
+      "mini": {
+        "file": "core-014-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4358
+      },
+      "alt": "Stalwart subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:syndicate:foundation": {
+      "kind": "card",
+      "card": "DH Core 028/270",
+      "file": "core-028.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 77074,
+      "thumb": {
+        "file": "core-028-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 30908
+      },
+      "mini": {
+        "file": "core-028-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4866
+      },
+      "alt": "Syndicate subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:syndicate:mastery": {
+      "kind": "card",
+      "card": "DH Core 030/270",
+      "file": "core-030.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 76464,
+      "thumb": {
+        "file": "core-030-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 30150
+      },
+      "mini": {
+        "file": "core-030-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4820
+      },
+      "alt": "Syndicate subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:syndicate:specialization": {
+      "kind": "card",
+      "card": "DH Core 029/270",
+      "file": "core-029.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 81592,
+      "thumb": {
+        "file": "core-029-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33232
+      },
+      "mini": {
+        "file": "core-029-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5012
+      },
+      "alt": "Syndicate subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:troubadour:foundation": {
+      "kind": "card",
+      "card": "DH Core 001/270",
+      "file": "core-001.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 83318,
+      "thumb": {
+        "file": "core-001-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33920
+      },
+      "mini": {
+        "file": "core-001-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5398
+      },
+      "alt": "Troubadour subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:troubadour:mastery": {
+      "kind": "card",
+      "card": "DH Core 003/270",
+      "file": "core-003.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 68374,
+      "thumb": {
+        "file": "core-003-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27388
+      },
+      "mini": {
+        "file": "core-003-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4544
+      },
+      "alt": "Troubadour subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:troubadour:specialization": {
+      "kind": "card",
+      "card": "DH Core 002/270",
+      "file": "core-002.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 65710,
+      "thumb": {
+        "file": "core-002-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 26268
+      },
+      "mini": {
+        "file": "core-002-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4366
+      },
+      "alt": "Troubadour subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:vengeance:foundation": {
+      "kind": "card",
+      "card": "DH Core 016/270",
+      "file": "core-016.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 49390,
+      "thumb": {
+        "file": "core-016-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 19774
+      },
+      "mini": {
+        "file": "core-016-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3432
+      },
+      "alt": "Vengeance subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:vengeance:mastery": {
+      "kind": "card",
+      "card": "DH Core 018/270",
+      "file": "core-018.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 54068,
+      "thumb": {
+        "file": "core-018-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 21796
+      },
+      "mini": {
+        "file": "core-018-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3590
+      },
+      "alt": "Vengeance subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:vengeance:specialization": {
+      "kind": "card",
+      "card": "DH Core 017/270",
+      "file": "core-017.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 49292,
+      "thumb": {
+        "file": "core-017-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 19774
+      },
+      "mini": {
+        "file": "core-017-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3352
+      },
+      "alt": "Vengeance subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:warden-of-renewal:foundation": {
+      "kind": "card",
+      "card": "DH Core 010/270",
+      "file": "core-010.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 83550,
+      "thumb": {
+        "file": "core-010-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33278
+      },
+      "mini": {
+        "file": "core-010-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4912
+      },
+      "alt": "Warden of Renewal subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:warden-of-renewal:mastery": {
+      "kind": "card",
+      "card": "DH Core 012/270",
+      "file": "core-012.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 71036,
+      "thumb": {
+        "file": "core-012-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27900
+      },
+      "mini": {
+        "file": "core-012-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4100
+      },
+      "alt": "Warden of Renewal subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:warden-of-renewal:specialization": {
+      "kind": "card",
+      "card": "DH Core 011/270",
+      "file": "core-011.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 70526,
+      "thumb": {
+        "file": "core-011-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27864
+      },
+      "mini": {
+        "file": "core-011-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4216
+      },
+      "alt": "Warden of Renewal subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:warden-of-the-elements:foundation": {
+      "kind": "card",
+      "card": "DH Core 007/270",
+      "file": "core-007.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 85860,
+      "thumb": {
+        "file": "core-007-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 35112
+      },
+      "mini": {
+        "file": "core-007-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5232
+      },
+      "alt": "Warden of the Elements subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:warden-of-the-elements:mastery": {
+      "kind": "card",
+      "card": "DH Core 009/270",
+      "file": "core-009.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 82346,
+      "thumb": {
+        "file": "core-009-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 33456
+      },
+      "mini": {
+        "file": "core-009-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4980
+      },
+      "alt": "Warden of the Elements subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:warden-of-the-elements:specialization": {
+      "kind": "card",
+      "card": "DH Core 008/270",
+      "file": "core-008.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 88782,
+      "thumb": {
+        "file": "core-008-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 35726
+      },
+      "mini": {
+        "file": "core-008-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5318
+      },
+      "alt": "Warden of the Elements subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:wayfinder:foundation": {
+      "kind": "card",
+      "card": "DH Core 022/270",
+      "file": "core-022.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 86876,
+      "thumb": {
+        "file": "core-022-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 35596
+      },
+      "mini": {
+        "file": "core-022-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5128
+      },
+      "alt": "Wayfinder subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:wayfinder:mastery": {
+      "kind": "card",
+      "card": "DH Core 024/270",
+      "file": "core-024.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 63928,
+      "thumb": {
+        "file": "core-024-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25120
+      },
+      "mini": {
+        "file": "core-024-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3944
+      },
+      "alt": "Wayfinder subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:wayfinder:specialization": {
+      "kind": "card",
+      "card": "DH Core 023/270",
+      "file": "core-023.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 61152,
+      "thumb": {
+        "file": "core-023-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 24070
+      },
+      "mini": {
+        "file": "core-023-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3724
+      },
+      "alt": "Wayfinder subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "subclass:winged-sentinel:foundation": {
+      "kind": "card",
+      "card": "DH Core 034/270",
+      "file": "core-034.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 55900,
+      "thumb": {
+        "file": "core-034-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 23200
+      },
+      "mini": {
+        "file": "core-034-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3838
+      },
+      "alt": "Winged Sentinel subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 390
+      }
+    },
+    "subclass:winged-sentinel:mastery": {
+      "kind": "card",
+      "card": "DH Core 036/270",
+      "file": "core-036.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 50734,
+      "thumb": {
+        "file": "core-036-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 20572
+      },
+      "mini": {
+        "file": "core-036-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3552
+      },
+      "alt": "Winged Sentinel subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 394
+      }
+    },
+    "subclass:winged-sentinel:specialization": {
+      "kind": "card",
+      "card": "DH Core 035/270",
+      "file": "core-035.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 55956,
+      "thumb": {
+        "file": "core-035-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 22768
+      },
+      "mini": {
+        "file": "core-035-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3656
+      },
+      "alt": "Winged Sentinel subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 392
+      }
+    },
+    "subclass:wordsmith:foundation": {
+      "kind": "card",
+      "card": "DH Core 004/270",
+      "file": "core-004.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 72036,
+      "thumb": {
+        "file": "core-004-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 28764
+      },
+      "mini": {
+        "file": "core-004-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4410
+      },
+      "alt": "Wordsmith subclass, Foundation card",
+      "cite": {
+        "book": "core",
+        "pdf": 389
+      }
+    },
+    "subclass:wordsmith:mastery": {
+      "kind": "card",
+      "card": "DH Core 006/270",
+      "file": "core-006.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 64742,
+      "thumb": {
+        "file": "core-006-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 25676
+      },
+      "mini": {
+        "file": "core-006-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 3878
+      },
+      "alt": "Wordsmith subclass, Mastery card",
+      "cite": {
+        "book": "core",
+        "pdf": 393
+      }
+    },
+    "subclass:wordsmith:specialization": {
+      "kind": "card",
+      "card": "DH Core 005/270",
+      "file": "core-005.webp",
+      "w": 720,
+      "h": 1008,
+      "bytes": 69934,
+      "thumb": {
+        "file": "core-005-t.webp",
+        "w": 360,
+        "h": 504,
+        "bytes": 27438
+      },
+      "mini": {
+        "file": "core-005-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4210
+      },
+      "alt": "Wordsmith subclass, Specialization card",
+      "cite": {
+        "book": "core",
+        "pdf": 391
+      }
+    },
+    "transformation:demigod": {
+      "kind": "card",
+      "card": "DH HF 037/063",
+      "file": "hf-037.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 58224,
+      "thumb": {
+        "file": "hf-037-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 27940
+      },
+      "mini": {
+        "file": "hf-037-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4622
+      },
+      "alt": "Demigod transformation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "transformation:ghost": {
+      "kind": "card",
+      "card": "DH HF 038/063",
+      "file": "hf-038.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 63000,
+      "thumb": {
+        "file": "hf-038-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 29902
+      },
+      "mini": {
+        "file": "hf-038-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4838
+      },
+      "alt": "Ghost transformation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "transformation:reanimated": {
+      "kind": "card",
+      "card": "DH HF 039/063",
+      "file": "hf-039.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 64338,
+      "thumb": {
+        "file": "hf-039-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 31296
+      },
+      "mini": {
+        "file": "hf-039-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4746
+      },
+      "alt": "Reanimated transformation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "transformation:shapeshifter": {
+      "kind": "card",
+      "card": "DH HF 040/063",
+      "file": "hf-040.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 65358,
+      "thumb": {
+        "file": "hf-040-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 30894
+      },
+      "mini": {
+        "file": "hf-040-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4754
+      },
+      "alt": "Shapeshifter transformation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "transformation:vampire": {
+      "kind": "card",
+      "card": "DH HF 041/063",
+      "file": "hf-041.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 72292,
+      "thumb": {
+        "file": "hf-041-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 35252
+      },
+      "mini": {
+        "file": "hf-041-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 5094
+      },
+      "alt": "Vampire transformation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    },
+    "transformation:werewolf": {
+      "kind": "card",
+      "card": "DH HF 042/063",
+      "file": "hf-042.webp",
+      "w": 636,
+      "h": 892,
+      "bytes": 69632,
+      "thumb": {
+        "file": "hf-042-t.webp",
+        "w": 360,
+        "h": 505,
+        "bytes": 34042
+      },
+      "mini": {
+        "file": "hf-042-m.webp",
+        "w": 120,
+        "h": 168,
+        "bytes": 4942
+      },
+      "alt": "Werewolf transformation card",
+      "cite": {
+        "book": "hope-and-fear",
+        "pdf": 204
+      }
+    }
+  }
+}

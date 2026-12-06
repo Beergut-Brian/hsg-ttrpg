@@ -242,6 +242,11 @@
       "page": 27,
       "pdf": 28
     },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Duneborne (DH HF 031/063)"
+    },
     "blurb": "Desert dwellers who thrive among shifting sands, oases and shared effort.",
     "feature": {
       "id": "oasis",
@@ -263,6 +268,11 @@
       "page": 28,
       "pdf": 29
     },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Freeborne (DH HF 032/063)"
+    },
     "blurb": "A once-oppressed people now free, fiercely protective and proud of their culture.",
     "feature": {
       "id": "unbound",
@@ -283,6 +293,11 @@
       "book": "hope-and-fear",
       "page": 29,
       "pdf": 30
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Frostborne (DH HF 033/063)"
     },
     "blurb": "Hardy folk of snow and ice who make every scrap of supply count.",
     "feature": {
@@ -308,7 +323,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 204,
-      "card": "Hearthborne"
+      "card": "Hearthborne (DH HF 034/063)"
     },
     "blurb": "Villagers from humble, close-knit and welcoming farming or pastoral communities.",
     "feature": {
@@ -334,7 +349,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 204,
-      "card": "Reborne"
+      "card": "Reborne (DH HF 035/063)"
     },
     "blurb": "People cut off from the community they once belonged to, building new bonds.",
     "feature": {
@@ -360,7 +375,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 204,
-      "card": "Warborne"
+      "card": "Warborne (DH HF 036/063)"
     },
     "blurb": "Survivors of war-torn places, resourceful and skilled at self-defense.",
     "feature": {

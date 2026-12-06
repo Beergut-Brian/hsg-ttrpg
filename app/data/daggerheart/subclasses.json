@@ -9,6 +9,11 @@
       "page": 28,
       "pdf": 29
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Troubadour (DH Core 001/270, 002/270, 003/270)"
+    },
     "foundation": [
       {
         "id": "gifted-performer",
@@ -58,6 +63,11 @@
       "book": "core",
       "page": 29,
       "pdf": 30
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Wordsmith (DH Core 004/270, 005/270, 006/270)"
     },
     "foundation": [
       {
@@ -120,6 +130,11 @@
       "page": 30,
       "pdf": 31
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Warden of the Elements (DH Core 007/270, 008/270, 009/270)"
+    },
     "foundation": [
       {
         "id": "elemental-incarnation",
@@ -169,6 +184,11 @@
       "book": "core",
       "page": 31,
       "pdf": 32
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Warden of Renewal (DH Core 010/270, 011/270, 012/270)"
     },
     "foundation": [
       {
@@ -241,6 +261,11 @@
       "book": "core",
       "page": 36,
       "pdf": 37
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Stalwart (DH Core 013/270, 014/270, 015/270)"
     },
     "foundation": [
       {
@@ -361,6 +386,11 @@
       "page": 36,
       "pdf": 37
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Vengeance (DH Core 016/270, 017/270, 018/270)"
+    },
     "foundation": [
       {
         "id": "at-ease",
@@ -428,6 +458,11 @@
       "book": "core",
       "page": 38,
       "pdf": 39
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Beastbound (DH Core 019/270, 020/270, 021/270)"
     },
     "foundation": [
       {
@@ -501,6 +536,11 @@
       "page": 39,
       "pdf": 40
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Wayfinder (DH Core 022/270, 023/270, 024/270)"
+    },
     "foundation": [
       {
         "id": "ruthless-predator",
@@ -561,6 +601,11 @@
       "book": "core",
       "page": 42,
       "pdf": 43
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 389,
+      "card": "Nightwalker (DH Core 025/270, 026/270, 027/270)"
     },
     "foundation": [
       {
@@ -641,6 +686,11 @@
       "page": 43,
       "pdf": 44
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Syndicate (DH Core 028/270, 029/270, 030/270)"
+    },
     "foundation": [
       {
         "id": "well-connected",
@@ -690,6 +740,11 @@
       "book": "core",
       "page": 44,
       "pdf": 45
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Divine Wielder (DH Core 031/270, 032/270, 033/270)"
     },
     "foundation": [
       {
@@ -751,6 +806,11 @@
       "book": "core",
       "page": 45,
       "pdf": 46
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Winged Sentinel (DH Core 034/270, 035/270, 036/270)"
     },
     "foundation": [
       {
@@ -820,6 +880,11 @@
       "page": 46,
       "pdf": 47
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Elemental Origin (DH Core 037/270, 038/270, 039/270)"
+    },
     "foundation": [
       {
         "id": "elementalist",
@@ -870,6 +935,11 @@
       "page": 47,
       "pdf": 48
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Primal Origin (DH Core 040/270, 041/270, 042/270)"
+    },
     "foundation": [
       {
         "id": "manipulate-magic",
@@ -919,6 +989,11 @@
       "book": "core",
       "page": 48,
       "pdf": 49
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Call of the Brave (DH Core 043/270, 044/270, 045/270)"
     },
     "foundation": [
       {
@@ -981,6 +1056,11 @@
       "page": 48,
       "pdf": 49
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "Call of the Slayer (DH Core 046/270, 047/270, 048/270)"
+    },
     "foundation": [
       {
         "id": "slayer",
@@ -1030,6 +1110,11 @@
       "book": "core",
       "page": 50,
       "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "School of Knowledge (DH Core 049/270, 050/270, 051/270)"
     },
     "foundation": [
       {
@@ -1135,6 +1220,11 @@
       "page": 51,
       "pdf": 52
     },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 390,
+      "card": "School of War (DH Core 052/270, 053/270, 054/270)"
+    },
     "foundation": [
       {
         "id": "battlemage",
@@ -1229,7 +1319,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 200,
-      "card": "Executioners Guild"
+      "card": "Executioners Guild (DH HF 001/063, 002/063, 003/063)"
     },
     "foundation": [
       {
@@ -1318,7 +1408,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 200,
-      "card": "Poisoners Guild"
+      "card": "Poisoners Guild (DH HF 004/063, 005/063, 006/063)"
     },
     "foundation": [
       {
@@ -1396,7 +1486,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 201,
-      "card": "Juggernaut"
+      "card": "Juggernaut (DH HF 007/063, 008/063, 009/063)"
     },
     "foundation": [
       {
@@ -1492,7 +1582,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 201,
-      "card": "Martial Artist"
+      "card": "Martial Artist (DH HF 010/063, 011/063, 012/063)"
     },
     "foundation": [
       {
@@ -1643,7 +1733,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 201,
-      "card": "Pact of the Endless"
+      "card": "Pact of the Endless (DH HF 013/063, 014/063, 015/063)"
     },
     "foundation": [
       {
@@ -1732,7 +1822,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 202,
-      "card": "Pact of the Wrathful"
+      "card": "Pact of the Wrathful (DH HF 016/063, 017/063, 018/063)"
     },
     "foundation": [
       {
@@ -1821,7 +1911,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 202,
-      "card": "Hedge"
+      "card": "Hedge (DH HF 019/063, 020/063, 021/063)"
     },
     "foundation": [
       {
@@ -1899,7 +1989,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 202,
-      "card": "Moon"
+      "card": "Moon (DH HF 022/063, 023/063, 024/063)"
     },
     "foundation": [
       {

@@ -11,6 +11,7 @@ const read = (f: string): any => JSON.parse(fs.readFileSync(path.join(dir, f + "
 const hf = (rows: any[]) => rows.filter((r) => r.book === "hope-and-fear");
 const classes = hf(read("classes")), subclasses = hf(read("subclasses")), questions = hf(read("questions")), ancestries = hf(read("ancestries"));
 const communities = hf(read("communities")), cards = hf(read("domain-cards")), weapons = hf(read("weapons")), armor = hf(read("armor"));
+const transformations = hf(read("transformations"));
 const version = read("version");
 const text = JSON.parse(fs.readFileSync(path.join(root, "public/search/hope-and-fear.json"), "utf8")).t as string[];
 const flat = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[−–—]/g, "-").replace(/[^a-z0-9+/'-]/g, "");
@@ -166,7 +167,9 @@ describe("cross-sources: the printable pages (pdf 183, 184, 198-204) agree with 
       "executioners-guild": 200, "poisoners-guild": 200, juggernaut: 201, "martial-artist": 201, "pact-of-the-endless": 201, "pact-of-the-wrathful": 202, hedge: 202, moon: 202,
     });
     for (const a of ancestries) expect(a.alsoSrc?.pdf, a.id).toBe(203);
-    expect(communities.filter((c) => c.alsoSrc).map((c) => c.id).sort()).toEqual(["hearthborne", "reborne", "warborne"]);
+    // run A1 added the three community cards printed on 203 (duneborne, freeborne, frostborne)
+    expect(Object.fromEntries(communities.map((c) => [c.id, c.alsoSrc?.pdf]))).toEqual({ duneborne: 203, freeborne: 203, frostborne: 203, hearthborne: 204, reborne: 204, warborne: 204 });
+    for (const t of transformations) expect(t.alsoSrc?.pdf, t.id).toBe(204);
     expect(by184()).toBe(true);
   });
   function by184() {

@@ -447,7 +447,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 198,
-      "card": "Blighting Strike"
+      "card": "Blighting Strike (DH HF 043/063)"
     },
     "summary": "Spellcast Roll against a target within Far range. On a success: roll with Hope deals d6+1 magic damage using Proficiency, roll with Fear deals d10+1; the target's next successful attack deals half damage. On a failure, spend a Hope or mark a Stress."
   },
@@ -467,7 +467,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 198,
-      "card": "Umbral Veil"
+      "card": "Umbral Veil (DH HF 044/063)"
     },
     "summary": "Once per rest, mark a Stress to wrap yourself in shadow, placing tokens on the card equal to the Fear in the GM's pool. After an attack roll against you, spend any tokens for a -1 penalty each to the result. Unspent tokens clear at scene end."
   },
@@ -487,7 +487,7 @@
     "alsoSrc": {
       "book": "hope-and-fear",
       "pdf": 198,
-      "card": "Voice of Dread"
+      "card": "Voice of Dread (DH HF 045/063)"
     },
     "summary": "Magically speak to a creature you can see, tormenting them. Make a Spellcast Roll against it. On a success it marks a Stress and, frozen with terror, is temporarily Restrained."
   }

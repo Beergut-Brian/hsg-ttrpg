@@ -8,6 +8,11 @@
       "page": 35,
       "pdf": 36
     },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Demigod (DH HF 037/063)"
+    },
     "blurb": "A mortal carrying the blood of a god, powerful but burdened by divine expectations.",
     "needsGmPermission": true,
     "questionCount": 6,
@@ -42,6 +47,11 @@
       "book": "hope-and-fear",
       "page": 36,
       "pdf": 37
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Ghost (DH HF 038/063)"
     },
     "blurb": "A spirit bound to the Mortal Realm by a goal it has yet to finish.",
     "needsGmPermission": true,
@@ -78,6 +88,11 @@
       "page": 37,
       "pdf": 38
     },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Reanimated (DH HF 039/063)"
+    },
     "blurb": "A corpse restored to life as undead, needing materials to keep its body going.",
     "needsGmPermission": true,
     "questionCount": 6,
@@ -112,6 +127,11 @@
       "book": "hope-and-fear",
       "page": 38,
       "pdf": 39
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Shapeshifter (DH HF 040/063)"
     },
     "blurb": "A creature able to change its body into any ancestry.",
     "needsGmPermission": true,
@@ -148,6 +168,11 @@
       "page": 39,
       "pdf": 40
     },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Vampire (DH HF 041/063)"
+    },
     "blurb": "An undead, fanged creature that must drink the blood of the living.",
     "needsGmPermission": true,
     "questionCount": 6,
@@ -182,6 +207,11 @@
       "book": "hope-and-fear",
       "page": 40,
       "pdf": 41
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Werewolf (DH HF 042/063)"
     },
     "blurb": "A person who turns into a huge supernatural wolf, risking a violent rampage.",
     "needsGmPermission": true,

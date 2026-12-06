@@ -1,0 +1,16 @@
+{
+  "_note": "Crop boxes in page points (612x792 core, 1623x2100 H&F, each PDF page is one printed page), set by eye from text-free core renders and H&F page renders. focal = point (fraction of the box) the 4:5 tile is centred on. The class openers of Druid, Guardian, Wizard (core) and Warlock (H&F) carry no figure on the opener page itself, so those four use the figure on the next page (see 'pdf' and 'why').",
+  "bard":     { "book": "core", "pdf": 29, "box": [0, 470, 430, 282], "focal": [0.40, 0.45] },
+  "druid":    { "book": "core", "pdf": 32, "box": [0, 330, 612, 430], "focal": [0.62, 0.45], "why": "opener p.31 shows only a grass edge; the Warden of Renewal figure is on p.32" },
+  "guardian": { "book": "core", "pdf": 38, "box": [0, 325, 612, 440], "focal": [0.3, 0.5], "why": "opener p.37 shows only sky; the armoured figure is on p.38" },
+  "ranger":   { "book": "core", "pdf": 39, "box": [0, 480, 540, 270], "focal": [0.55, 0.45] },
+  "rogue":    { "book": "core", "pdf": 43, "box": [0, 300, 460, 450], "focal": [0.72, 0.62] },
+  "seraph":   { "book": "core", "pdf": 45, "box": [270, 0, 342, 430], "focal": [0.5, 0.28] },
+  "sorcerer": { "book": "core", "pdf": 47, "box": [0, 400, 520, 350], "focal": [0.62, 0.45] },
+  "warrior":  { "book": "core", "pdf": 49, "box": [0, 500, 300, 245], "focal": [0.4, 0.5] },
+  "wizard":   { "book": "core", "pdf": 52, "box": [20, 345, 590, 400], "focal": [0.65, 0.5], "why": "opener p.51 shows only a cathedral backdrop; the figure is on p.52" },
+  "assassin": { "book": "hope-and-fear", "pdf": 9,  "box": [870, 1150, 590, 850], "focal": [0.45, 0.45] },
+  "brawler":  { "book": "hope-and-fear", "pdf": 11, "box": [788, 1238, 788, 765], "focal": [0.55, 0.50] },
+  "warlock":  { "book": "hope-and-fear", "pdf": 16, "box": [250, 1290, 1340, 700], "focal": [0.56, 0.4], "why": "opener p.15 has no figure; the Warlock figure is on p.16" },
+  "witch":    { "book": "hope-and-fear", "pdf": 17, "box": [938, 1530, 685, 470], "focal": [0.5, 0.5] }
+}
