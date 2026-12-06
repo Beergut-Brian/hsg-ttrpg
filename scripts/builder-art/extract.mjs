@@ -99,6 +99,78 @@ if (!only || only === 'hf') {
   await doc.close();
 }
 
+/**
+ * Replace the page paper around a cut-out figure with a painted ground, so the class art is artwork only.
+ * Paper = pixels close to the paper colour that connect to the box edge (flood fill). In that region and a
+ * band around it, colour-to-alpha against the paper and composite onto the ground: out = c + (1 - a)(bg - paper).
+ * opts: { bg: '#rrggbb' | [x, y] (page points inside the box to sample), tol, band (page points), holes (enclosed paper too), seam (x, page points) }.
+ */
+async function unpaper(png, opts, s, box) {
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  const px = (i) => [data[i * 3], data[i * 3 + 1], data[i * 3 + 2]];
+  // paper colour: the brightest common colour on the border
+  const border = [];
+  for (let x = 0; x < W; x += 2) border.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y += 2) border.push(y * W, y * W + W - 1);
+  const bright = border.map(px).filter((c) => Math.min(...c) > 200);
+  const paper = bright.length ? [0, 1, 2].map((k) => bright.map((c) => c[k]).sort((a, b) => a - b)[bright.length >> 1]) : [247, 244, 238];
+  const bg = typeof opts.bg === 'string'
+    ? [1, 3, 5].map((k) => parseInt(opts.bg.slice(k, k + 2), 16))
+    : px(Math.round((opts.bg[1] - box[1]) * s) * W + Math.round((opts.bg[0] - box[0]) * s));
+  const tol = opts.tol ?? 34;
+  const near = (i) => { const c = px(i); return Math.max(Math.abs(c[0] - paper[0]), Math.abs(c[1] - paper[1]), Math.abs(c[2] - paper[2])) <= tol; };
+  const mask = new Uint8Array(W * H);
+  const stack = border.filter(near);
+  for (const i of stack) mask[i] = 1;
+  while (stack.length) {
+    const i = stack.pop(), x = i % W;
+    for (const j of [i - W, i + W, x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1]) if (j >= 0 && j < W * H && !mask[j] && near(j)) { mask[j] = 1; stack.push(j); }
+  }
+  // connected components of the pixels where test(i) holds; calls each(list) per component
+  const comps = (test, each) => {
+    const seen = new Uint8Array(W * H);
+    for (let i0 = 0; i0 < W * H; i0++) {
+      if (seen[i0] || !test(i0)) continue;
+      const list = [i0]; seen[i0] = 1;
+      for (let k = 0; k < list.length; k++) {
+        const i = list[k], x = i % W;
+        for (const j of [i - W, i + W, x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1]) if (j >= 0 && j < W * H && !seen[j] && test(j)) { seen[j] = 1; list.push(j); }
+      }
+      each(list);
+    }
+  };
+  // holes: paper enclosed by the figure (e.g. between an arm and the body), when larger than 20 points square
+  if (opts.holes) comps((i) => !mask[i] && near(i), (l) => { if (l.length > (20 * s) ** 2) for (const i of l) mask[i] = 1; });
+  // specks: small islands left in the paper (the page's bullet squares, dust) are painted over too
+  comps((i) => !mask[i], (l) => { if (l.length < (12 * s) ** 2) for (const i of l) mask[i] = 2; });
+  // band: grow the mask (box-shaped, two passes) so the soft edge of the figure blends too
+  const r = Math.max(1, Math.round((opts.band ?? 3) * s));
+  const grow = new Uint8Array(mask);
+  const run = (get, set, n, len) => { for (let a = 0; a < n; a++) { let last = -1e9; for (let b = 0; b < len; b++) { if (get(a, b)) last = b; if (b - last <= r) set(a, b); } last = 1e9; for (let b = len - 1; b >= 0; b--) { if (get(a, b)) last = b; if (last - b <= r) set(a, b); } } };
+  const tmp = new Uint8Array(W * H);
+  run((y, x) => mask[y * W + x], (y, x) => { tmp[y * W + x] = 1; }, H, W);
+  run((x, y) => tmp[y * W + x], (x, y) => { grow[y * W + x] = 1; }, W, H);
+  const out = Buffer.from(data);
+  for (let i = 0; i < W * H; i++) {
+    if (!grow[i]) continue;
+    if (mask[i] === 2) { for (let k = 0; k < 3; k++) out[i * 3 + k] = bg[k]; continue; }
+    const c = px(i);
+    const a = Math.min(1, Math.max(0, ...[0, 1, 2].map((k) => (paper[k] - c[k]) / Math.max(1, paper[k]))));
+    for (let k = 0; k < 3; k++) out[i * 3 + k] = Math.max(0, Math.min(255, Math.round(c[k] + (1 - a) * (bg[k] - paper[k]))));
+  }
+  // seam: the hairline where the page's dark sidebar meets the paper (x in page points) takes the ground beside it
+  if (opts.seam != null) {
+    const sx = Math.round((opts.seam - box[0]) * s), d = Math.max(3, Math.round(3 * s));
+    for (let y = 0; y < H; y++) {
+      const l = (y * W + sx - d) * 3, rr = (y * W + sx + d) * 3;
+      if (Math.max(...[0, 1, 2].map((k) => Math.abs(out[l + k] - out[rr + k]))) > 24) continue; // the figure crosses here
+      for (let x = sx - d + 1; x < sx + d; x++) for (let k = 0; k < 3; k++) out[(y * W + x) * 3 + k] = Math.round(out[l + k] + (out[rr + k] - out[l + k]) * (x - sx + d) / (2 * d));
+    }
+  }
+  return sharp(out, { raw: { width: W, height: H, channels: 3 } }).png().toBuffer();
+}
+
 if (!only || only === 'class') {
   classes = [];
   const SCALE = { core: 3, 'hope-and-fear': 4 / 3 };
@@ -109,7 +181,8 @@ if (!only || only === 'class') {
     // Core pages are rendered without text so the figure is clean of the printed columns.
     const { png } = await docs[b.book].page(b.pdf, s, { noText: b.book === 'core' });
     const [x, y, w, h] = b.box.map((v) => Math.round(v * s));
-    const region = await sharp(png).extract({ left: x, top: y, width: w, height: h }).png().toBuffer();
+    let region = await sharp(png).extract({ left: x, top: y, width: w, height: h }).png().toBuffer();
+    if (b.paper) region = await unpaper(region, b.paper, s, b.box);
     const heroW = Math.min(480, w);
     const hero = await webp(sharp(region).resize({ width: heroW }), Q.hero);
     const hm = await sharp(hero).metadata();
@@ -119,7 +192,7 @@ if (!only || only === 'class') {
     const tile = await webp(sharp(region).extract({ left, top, width: tw, height: th }).resize({ width: Math.min(360, tw), height: Math.round(Math.min(360, tw) * 5 / 4) }), Q.tile);
     const tm = await sharp(tile).metadata();
     classes.push({
-      id, book: b.book, pdf: b.pdf, why: b.why, box: b.box,
+      id, book: b.book, pdf: b.pdf, why: b.why, box: b.box, paper: b.paper,
       hero: { file: `class-${id}.webp`, w: hm.width, h: hm.height, bytes: write('v1', `class-${id}.webp`, hero) },
       tile: { file: `class-${id}-tile.webp`, w: tm.width, h: tm.height, bytes: write('v1', `class-${id}-tile.webp`, tile) },
     });

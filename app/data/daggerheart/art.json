@@ -5,7 +5,7 @@
     "cards": 153,
     "classArt": 13,
     "files": 485,
-    "totalBytes": 15444644
+    "totalBytes": 15415144
   },
   "items": {
     "ancestry:aetheris": {
@@ -614,13 +614,13 @@
         "file": "class-assassin.webp",
         "w": 480,
         "h": 691,
-        "bytes": 27440
+        "bytes": 23694
       },
       "tile": {
         "file": "class-assassin-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 15684
+        "bytes": 13426
       },
       "alt": "",
       "cite": {
@@ -633,14 +633,14 @@
       "hero": {
         "file": "class-bard.webp",
         "w": 480,
-        "h": 315,
-        "bytes": 19704
+        "h": 313,
+        "bytes": 19044
       },
       "tile": {
         "file": "class-bard-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 19058
+        "bytes": 19186
       },
       "alt": "",
       "cite": {
@@ -654,13 +654,13 @@
         "file": "class-brawler.webp",
         "w": 480,
         "h": 466,
-        "bytes": 18508
+        "bytes": 18468
       },
       "tile": {
         "file": "class-brawler-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 13566
+        "bytes": 13796
       },
       "alt": "",
       "cite": {
@@ -673,14 +673,14 @@
       "hero": {
         "file": "class-druid.webp",
         "w": 480,
-        "h": 337,
-        "bytes": 21172
+        "h": 333,
+        "bytes": 17740
       },
       "tile": {
         "file": "class-druid-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 23674
+        "bytes": 20818
       },
       "alt": "",
       "cite": {
@@ -693,14 +693,14 @@
       "hero": {
         "file": "class-guardian.webp",
         "w": 480,
-        "h": 345,
-        "bytes": 12812
+        "h": 333,
+        "bytes": 11170
       },
       "tile": {
         "file": "class-guardian-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 12442
+        "bytes": 11282
       },
       "alt": "",
       "cite": {
@@ -714,13 +714,13 @@
         "file": "class-ranger.webp",
         "w": 480,
         "h": 240,
-        "bytes": 10374
+        "bytes": 9318
       },
       "tile": {
         "file": "class-ranger-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 16190
+        "bytes": 13948
       },
       "alt": "",
       "cite": {
@@ -734,13 +734,13 @@
         "file": "class-rogue.webp",
         "w": 480,
         "h": 470,
-        "bytes": 12282
+        "bytes": 10632
       },
       "tile": {
         "file": "class-rogue-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 10182
+        "bytes": 8574
       },
       "alt": "",
       "cite": {
@@ -753,14 +753,14 @@
       "hero": {
         "file": "class-seraph.webp",
         "w": 480,
-        "h": 604,
-        "bytes": 17832
+        "h": 474,
+        "bytes": 16306
       },
       "tile": {
         "file": "class-seraph-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 11820
+        "bytes": 12054
       },
       "alt": "",
       "cite": {
@@ -774,13 +774,13 @@
         "file": "class-sorcerer.webp",
         "w": 480,
         "h": 323,
-        "bytes": 6906
+        "bytes": 6524
       },
       "tile": {
         "file": "class-sorcerer-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 8020
+        "bytes": 7704
       },
       "alt": "",
       "cite": {
@@ -794,13 +794,13 @@
         "file": "class-warlock.webp",
         "w": 480,
         "h": 251,
-        "bytes": 17086
+        "bytes": 15334
       },
       "tile": {
         "file": "class-warlock-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 17110
+        "bytes": 15614
       },
       "alt": "",
       "cite": {
@@ -813,14 +813,14 @@
       "hero": {
         "file": "class-warrior.webp",
         "w": 480,
-        "h": 392,
-        "bytes": 10850
+        "h": 406,
+        "bytes": 11054
       },
       "tile": {
         "file": "class-warrior-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 9010
+        "bytes": 9064
       },
       "alt": "",
       "cite": {
@@ -834,13 +834,13 @@
         "file": "class-witch.webp",
         "w": 480,
         "h": 330,
-        "bytes": 22230
+        "bytes": 19540
       },
       "tile": {
         "file": "class-witch-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 21616
+        "bytes": 21052
       },
       "alt": "",
       "cite": {
@@ -854,13 +854,13 @@
         "file": "class-wizard.webp",
         "w": 480,
         "h": 325,
-        "bytes": 21080
+        "bytes": 21478
       },
       "tile": {
         "file": "class-wizard-tile.webp",
         "w": 360,
         "h": 450,
-        "bytes": 16554
+        "bytes": 16882
       },
       "alt": "",
       "cite": {
