@@ -48,7 +48,7 @@ export default function MyLinks() {
         <ul className="opts hsg-opts hsg-opts--grid" data-testid="links">
           {items.map((it) => (
             <Row key={it.slug} h="h2" name={it.name} meta={<>Made {day(it.created_at)}</>} testId="link-row">
-              <p className="hsg-txt"><code data-testid="link-url">{shortUrl(origin, it.slug)}</code></p>
+              <p className="hsg-txt"><code className="link-url" data-testid="link-url">{shortUrl(origin, it.slug)}</code></p>
               <div className="saved-actions hsg-opt__foot">
                 <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onCopy(it.slug)}>Copy<span className="sr-only"> link for {it.name}</span></button>
                 <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onOff(it)}>Turn off<span className="sr-only"> link for {it.name}</span></button>

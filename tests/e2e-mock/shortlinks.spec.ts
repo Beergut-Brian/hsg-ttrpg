@@ -42,7 +42,6 @@ test.beforeEach(async ({ page }) => { await page.request.post(`${MOCK}/__reset`)
 test("a-d: signed in, Share link is a short link; it opens signed out, follows edits, and dies when turned off (a new Share link is a new slug)", async ({ page, browser }) => {
   const id = await ownSheet(page);
   await expect(page.getByRole("button", { name: "Turn off short link" })).toHaveCount(0); // no link yet
-  await shot(page, "sheet-toolbar");
   // (a)
   const link = await shareLink(page);
   const slug = /^http:\/\/localhost:3101\/builder\/s\/([a-z0-9]{10})$/.exec(link)?.[1] ?? "";
@@ -52,6 +51,7 @@ test("a-d: signed in, Share link is a short link; it opens signed out, follows e
   expect(await shareLink(page)).toBe(link); // the same live link is reused
   expect((await db(page)).shares).toHaveLength(1);
   await expect(page.getByRole("button", { name: "Turn off short link" })).toBeVisible();
+  await shot(page, "sheet-toolbar");
   // (b) a fresh signed-out browser
   const a = await fresh(browser, page);
   await a.p.goto(link);
