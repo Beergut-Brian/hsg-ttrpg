@@ -4,7 +4,7 @@
  */
 const BASE = "http://localhost:3101";
 const ROUTES = [
-  "/", "/resources", "/builder", "/builder/edit", "/builder/sheet", "/signin", "/signin?next=/builder", "/changelog", "/ideas", "/ideas/roadmap",
+  "/", "/resources", "/builder", "/builder/edit", "/builder/sheet", "/builder/account", "/builder/s/aaaaaaaaaa", "/signin", "/signin?next=/builder", "/changelog", "/ideas", "/ideas/roadmap",
   "/ideas/aaaaaaaa-0000-4000-8000-000000000001", "/account/settings",
   "/admin", "/admin/changelog", "/admin/changelog/new", "/admin/ideas", "/auth/signout",
 ];
