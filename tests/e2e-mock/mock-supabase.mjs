@@ -9,6 +9,9 @@
 //   Changelog: list_changelog, gm_save_changelog, gm_publish_changelog, gm_delete_changelog, gm_admin_counts (0005_admin.sql), seeded from app/data/changelog.json.
 //   public.characters (0001_builder_accounts.sql): rows of your own only; an id that belongs to someone else is refused (403, 42501) like row-level security does.
 //     POST /__seed_characters {rows:[...]} adds rows; POST /__fail_characters {n} makes the next n writes fail with a 500.
+//   public.shares + public.get_shared_character (0001_builder_accounts.sql): slug check, one live row per character, 100 rows per user (revoked rows count),
+//     insert slug/character_id/user_id for a character of your own, update revoked_at only, select and delete your own; the rpc works for anon and shows live, undeleted rows only.
+//     POST /__seed_shares {rows:[...]} adds rows; GET /__db shows them.
 //   Sign in as player@example.com (a player), gm@example.com (the GM) or bea@example.com (a second player, display name Bea).
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -54,6 +57,7 @@ function seed() {
       idea(8, GM.id, "Export the sheet as an image", "A PNG to post in the group chat.", "new", 11),
     ],
     characters: [],
+    shares: [],
     changelog: SEED_NOTES.map((e) => ({ slug: e.slug, entry_date: e.date, title: e.title, version: e.version ?? null, summary: e.summary, status: "published", published_at: stamp(e), updated_at: stamp(e), sections: e.sections.map((x) => ({ kind: x.kind, items: x.items.map((i) => i.text) })) })),
     votes: [{ idea_id: ID(1), user_id: BEA.id, at: iso(1) }, { idea_id: ID(2), user_id: BEA.id, at: iso(2) }, { idea_id: ID(2), user_id: GM.id, at: iso(2) }, { idea_id: ID(3), user_id: BEA.id, at: iso(3) }],
     comments: [{ id: ID(101), idea_id: ID(1), user_id: BEA.id, body: "Even a plain black-and-white option would do.", hidden: false, created_at: iso(0.5) }, { id: ID(102), idea_id: ID(1), user_id: GM.id, body: "Spam comment from a bot", hidden: true, created_at: iso(0.4) }],
@@ -69,6 +73,7 @@ function seed() {
 seed();
 let seq = 1000;
 let failWrites = 0;
+let failShares = 0;
 const STATUSES = ["new", "planned", "next", "in_progress", "shipped", "not_planned"];
 const nameOf = (uid) => db.profiles[uid]?.display_name?.trim() || "Player";
 const isGm = (u) => !!u && db.profiles[u.id]?.role === "gm";
@@ -80,6 +85,10 @@ function ideaRow(i, me) {
 const like = (text, q) => text.toLowerCase().includes(q.toLowerCase());
 const PGERR = (message, code = "23514") => [400, { code, message, details: null, hint: null }];
 function rpc(fn, a, me) {
+  if (fn === "get_shared_character") { // works for anyone: live shares of characters that are not deleted
+    const s = db.shares.find((x) => x.slug === a.p_slug && !x.revoked_at), c = s && db.characters.find((x) => x.id === s.character_id && !x.deleted_at);
+    return [200, c ? [{ data: c.data, portrait_path: c.portrait_path ?? null, updated_at: c.updated_at }] : []];
+  }
   const gm = isGm(me);
   if (fn === "list_ideas") {
     let rows = db.ideas.filter((i) => (!i.hidden || (a.p_include_hidden && gm)) && (!a.p_statuses || a.p_statuses.includes(i.status)) && (!a.p_search?.trim() || like(i.title, a.p_search.trim()) || like(i.body, a.p_search.trim())));
@@ -150,6 +159,18 @@ function rpc(fn, a, me) {
   }
   return [404, { message: "mock: no such function" }];
 }
+// PostgREST filters used by the shares calls: col=eq.x, col=is.null, col=not.is.null, col=in.(a,b)
+const RESERVED = new Set(["select", "order", "limit", "offset", "on_conflict", "columns"]);
+function matches(row, url) {
+  for (const [col, f] of url.searchParams) {
+    if (RESERVED.has(col)) continue;
+    if (f.startsWith("eq.")) { if (String(row[col]) !== f.slice(3)) return false; }
+    else if (f === "is.null") { if (row[col] != null) return false; }
+    else if (f === "not.is.null") { if (row[col] == null) return false; }
+    else if (f.startsWith("in.(")) { if (!f.slice(4, -1).split(",").includes(String(row[col]))) return false; }
+  }
+  return true;
+}
 const eq = (url, col) => { const v = url.searchParams.get(col); return v?.startsWith("eq.") ? v.slice(3) : null; };
 function table(req, url, body, me) {
   const t = url.pathname.split("/")[3], m = req.method;
@@ -161,7 +182,7 @@ function table(req, url, body, me) {
     if (m === "PATCH") { if (id !== me.id || !p) return [200, []]; if ("role" in body) return [403, { code: "42501", message: "permission denied for table profiles" }]; p.display_name = body.display_name; return [200, [{ id }]]; }
   }
   if (t === "characters") {
-    if (m === "GET") return [200, db.characters.filter((r) => r.user_id === me.id)];
+    if (m === "GET") return [200, db.characters.filter((r) => r.user_id === me.id && matches(r, url))];
     if (m === "POST" || m === "PATCH") {
       if (failWrites > 0) { failWrites--; return [500, { code: "XX000", message: "mock: write failed" }]; }
       if (m === "PATCH") {
@@ -177,6 +198,28 @@ function table(req, url, body, me) {
         const row = { ...b, created_at: old?.created_at ?? new Date().toISOString(), updated_at: new Date().toISOString() };
         if (old) Object.assign(old, row); else db.characters.push(row);
       }
+      return [201, undefined];
+    }
+  }
+  if (t === "shares") {
+    const mine = db.shares.filter((r) => r.user_id === me.id);
+    if (m === "GET") return [200, mine.filter((r) => matches(r, url))];
+    if (m === "DELETE") { const gone = mine.filter((r) => matches(r, url)); db.shares = db.shares.filter((r) => !gone.includes(r)); return [204, undefined]; }
+    if (m === "PATCH") {
+      if (Object.keys(body).some((k) => k !== "revoked_at")) return [403, { code: "42501", message: "permission denied for table shares" }];
+      const hit = mine.filter((r) => matches(r, url)); for (const r of hit) Object.assign(r, body);
+      return [200, hit.map((r) => ({ slug: r.slug }))];
+    }
+    if (m === "POST") {
+      if (failShares > 0) { failShares--; return [500, { code: "XX000", message: "mock: write failed" }]; }
+      const b = Array.isArray(body) ? body[0] : body, uid = b.user_id ?? me.id;
+      if (Object.keys(b).some((k) => !["slug", "character_id", "user_id"].includes(k))) return [403, { code: "42501", message: "permission denied for table shares" }];
+      if (uid !== me.id || !db.characters.some((c) => c.id === b.character_id && c.user_id === me.id)) return [403, { code: "42501", message: "new row violates row-level security policy for table \"shares\"" }];
+      if (!/^[a-z0-9]{10}$/.test(String(b.slug))) return PGERR('new row for relation "shares" violates check constraint "shares_slug_check"');
+      if (db.shares.some((r) => r.slug === b.slug)) return [409, { code: "23505", message: 'duplicate key value violates unique constraint "shares_pkey"' }];
+      if (db.shares.some((r) => r.character_id === b.character_id && !r.revoked_at)) return [409, { code: "23505", message: 'duplicate key value violates unique constraint "shares_one_live_per_character"' }];
+      if (db.shares.filter((r) => r.user_id === me.id).length >= 100) return PGERR("share link limit reached");
+      db.shares.push({ slug: b.slug, character_id: b.character_id, user_id: me.id, created_at: new Date().toISOString(), revoked_at: null });
       return [201, undefined];
     }
   }
@@ -238,10 +281,12 @@ createServer((req, res) => {
     try { body = raw ? JSON.parse(raw) : {}; } catch { /* not JSON */ }
     const send = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(o === undefined ? "" : JSON.stringify(o)); };
     if (url.pathname === "/__log") return send(200, log);
-    if (url.pathname === "/__reset") { log.length = 0; failWrites = 0; seed(); return send(200, {}); }
+    if (url.pathname === "/__reset") { log.length = 0; failWrites = 0; failShares = 0; seed(); return send(200, {}); }
     if (url.pathname === "/__seed_characters") { db.characters.push(...(body.rows ?? [])); return send(200, {}); }
     if (url.pathname === "/__edit_character") { const r = db.characters.find((x) => x.id === body.id); r.name = body.name; r.data = { ...r.data, name: body.name, updated: body.updated }; r.client_updated = body.updated; return send(200, {}); }
     if (url.pathname === "/__fail_characters") { failWrites = Number(body.n ?? 0); return send(200, {}); }
+    if (url.pathname === "/__seed_shares") { db.shares.push(...(body.rows ?? [])); return send(200, {}); }
+    if (url.pathname === "/__fail_shares") { failShares = Number(body.n ?? 0); return send(200, {}); }
     if (url.pathname === "/__db") return send(200, db);
     log.push({ method: req.method, path: url.pathname, body: { ...body, code_challenge: undefined } });
     if (url.pathname.startsWith("/rest/v1/")) {

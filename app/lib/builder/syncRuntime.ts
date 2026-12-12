@@ -18,6 +18,8 @@ export type SyncState = {
   userId: string | null;
   /** The account list has been merged with this browser's list. */
   ready: boolean;
+  /** The sign-in has been read (so a null userId now means signed out, not "not known yet"). */
+  checked: boolean;
   /** The account could not be reached on load. */
   offline: boolean;
   /** "Save to my account" is running. */
@@ -29,7 +31,7 @@ export type SyncState = {
   /** A line for the player after the button ran. */
   note: string | null;
 };
-const FIRST: SyncState = { userId: null, ready: false, offline: false, busy: false, failed: new Set(), version: 0, note: null };
+const FIRST: SyncState = { userId: null, checked: false, ready: false, offline: false, busy: false, failed: new Set(), version: 0, note: null };
 let state: SyncState = FIRST;
 const listeners = new Set<() => void>();
 const set = (f: Partial<SyncState>) => { state = { ...state, ...f }; listeners.forEach((l) => l()); };
@@ -132,7 +134,7 @@ async function mergeOnLoad(userId: string): Promise<void> {
 function setUser(userId: string | null) {
   if (userId === state.userId) return;
   timers.forEach((t) => clearTimeout(t)); timers.clear();
-  state = { ...FIRST, version: state.version + 1, userId };
+  state = { ...FIRST, checked: true, version: state.version + 1, userId };
   listeners.forEach((l) => l());
   if (userId) loaded = mergeOnLoad(userId).catch(() => set({ ready: true, offline: true }));
   else loaded = Promise.resolve();
@@ -156,7 +158,7 @@ export function startSync() {
     clearTimeout(timers.get(id)); timers.delete(id);
     if (readMeta().deletes[id] === userId) void softDelete(id, userId);
   };
-  void client.auth.getSession().then(({ data }) => setUser(data.session?.user.id ?? null));
+  void client.auth.getSession().then(({ data }) => { setUser(data.session?.user.id ?? null); if (!state.checked) set({ checked: true }); });
   client.auth.onAuthStateChange((event, session) => {
     if (event === "INITIAL_SESSION") return;
     setTimeout(() => setUser(session?.user.id ?? null), 0); // never await Supabase inside this callback
@@ -197,4 +199,20 @@ export async function retry(id: string): Promise<void> {
   const userId = state.userId; if (!userId) return;
   if (standing(id, userId, readMeta().links) === "browser-only") await saveToAccount([id]);
   else { await pushNow(id); bump(); }
+}
+
+/**
+ * Before a short link is made: the account must hold this character's current version. Waits for the sign-in merge, sends a pending
+ * edit now, and saves a browser-only character to the account (sharing it is a choice to send it). True when the account is up to date.
+ */
+export async function syncNow(id: string): Promise<boolean> {
+  const userId = state.userId;
+  if (!client || !userId) return false;
+  await loaded;
+  if (state.userId !== userId || state.offline) return false;
+  const st = standing(id, userId, readMeta().links);
+  if (st === "other-account") return false;
+  if (st === "browser-only") { await saveToAccount([id]); return standing(id, userId, readMeta().links) === "synced" && !state.failed.has(id); }
+  clearTimeout(timers.get(id)); timers.delete(id);
+  return pushNow(id);
 }

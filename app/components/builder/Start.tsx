@@ -60,6 +60,7 @@ export default function Start() {
         </div>
       ) : null}
       {sync.note ? <div role={sync.failed.size ? "alert" : "status"} data-testid="save-note"><Reason><b>{sync.note}</b></Reason></div> : null}
+      {me ? <p className="hsg-note"><Link className="linkish" href="/builder/account">My links</Link>: the short links you have made.</p> : null}
       {me && sync.offline ? <p className="hsg-note" role="status">Your account could not be reached, so only this browser’s characters are shown. Changes are kept here and sent when it works again.</p> : null}
       <GroupLabel>Saved characters</GroupLabel>
       {shown === null ? <p className="hsg-txt">Loading…</p> : shown.length === 0 ? <div className="hsg-formcard hsg-cut" data-testid="empty"><p className="hsg-txt">Nothing saved yet. Start a new character above.</p></div> : (

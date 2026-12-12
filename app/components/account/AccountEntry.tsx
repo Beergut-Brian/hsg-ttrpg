@@ -29,6 +29,7 @@ export default function AccountEntry() {
   return (
     <span className="acct-entry">
       <span className="acct-who" title={state.email}>{state.email}</span>
+      <Link className="acct-out" href="/builder/account">My links</Link>
       <button type="button" className="acct-out" onClick={() => { void browserClient()?.auth.signOut(); }}>Sign out</button>
     </span>
   );

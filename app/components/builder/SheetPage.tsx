@@ -7,6 +7,10 @@ import { derive, ancestryFeatures } from "../../lib/builder/derive";
 import { DATA_VERSION, getTransformation, getArmor, getClass, getCommunity, getSubclass, getWeapon } from "../../lib/builder/data";
 import { newId } from "../../lib/builder/character";
 import { useSync } from "../../lib/builder/syncRuntime";
+import { liveLinkFor, loadSharedBySlug, shareShortLink, turnOffLink } from "../../lib/builder/shortlinkRuntime";
+import { shareKind, shortUrl } from "../../lib/builder/shortlink";
+import { standing, readMeta } from "../../lib/builder/sync";
+import { builderAccountsOn } from "../../lib/supabase/env";
 import { exportText, isStored, loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import { SHARE_KEY, packCharacter, packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
 import { choicesLeft, firstIncompleteStep, validate } from "../../lib/builder/validate";
@@ -16,13 +20,14 @@ import Sheet from "./Sheet";
 import { Reason } from "./ui";
 import { Sv } from "./BuilderRoot";
 
-type Load = { state: "loading" } | { state: "missing" } | { state: "bad"; error: string } | { state: "ok"; c: Character; shared: boolean };
+type Load = { state: "loading" } | { state: "missing" } | { state: "off" } | { state: "unreachable" } | { state: "bad"; error: string } | { state: "ok"; c: Character; shared: boolean };
 
 async function copy(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export default function SheetPage() {
+/** `slug`: the page at /builder/s/<slug>, the live shared view of an account character. Without it: a saved character or an old #s= link. */
+export default function SheetPage({ slug }: { slug?: string } = {}) {
   const router = useRouter();
   const sp = useSearchParams();
   const id = sp.get("c") ?? "";
@@ -32,9 +37,12 @@ export default function SheetPage() {
   const [blocked, setBlocked] = useState(false);
   const [note, setNote] = useState("");
   const h1 = useRef<HTMLHeadingElement>(null);
-  const syncVersion = useSync().version; // signed in: a character from the account may arrive after this page opens
+  const sync = useSync(), syncVersion = sync.version; // signed in: a character from the account may arrive after this page opens
+  const me = sync.userId;
+  const [liveSlug, setLiveSlug] = useState<string | null>(null); // this character's live short link, when signed in and it has one
 
   useEffect(() => {
+    if (slug) return;
     let live = true;
     const run = async () => {
       // a character saved in this browser wins (its address-bar #s= copy is only for other browsers); otherwise the #s= payload is a shared copy
@@ -50,7 +58,17 @@ export default function SheetPage() {
     void run();
     window.addEventListener("hashchange", run);
     return () => { live = false; window.removeEventListener("hashchange", run); };
-  }, [id, syncVersion]);
+  }, [id, syncVersion, slug]);
+  // the short-link page asks for the character as it is now, every time it opens
+  useEffect(() => {
+    if (!slug) return;
+    let live = true;
+    void loadSharedBySlug(slug).then((r) => {
+      if (!live) return;
+      setLoad(r.kind === "ok" ? { state: "ok", c: r.character, shared: true } : r.kind === "bad" ? { state: "bad", error: r.error } : r.kind === "off" ? { state: "off" } : { state: "unreachable" });
+    });
+    return () => { live = false; };
+  }, [slug]);
   useEffect(() => { if (load.state !== "loading") h1.current?.focus({ preventScroll: true }); }, [load.state]);
 
   const c = load.state === "ok" ? load.c : null;
@@ -60,6 +78,13 @@ export default function SheetPage() {
   // Keep the address bar shareable: a saved character's sheet URL carries its own #s= copy, refreshed when the character changes.
   // history.replaceState, so no new history entry; copying the address bar then works like the Share link in another browser.
   const stored = load.state === "ok" && !load.shared;
+  const cid = load.state === "ok" ? load.c.id : null;
+  useEffect(() => {
+    if (!cid || !stored || !me || !sync.ready) return;
+    let live = true;
+    void liveLinkFor(cid).then((s) => { if (live) setLiveSlug(s); });
+    return () => { live = false; setLiveSlug(null); };
+  }, [cid, stored, me, sync.ready]);
   useEffect(() => {
     if (!c || !stored) return;
     let live = true;
@@ -73,13 +98,30 @@ export default function SheetPage() {
 
   if (load.state === "loading") return <p className="hsg-txt" role="status">Loading…</p>;
   if (load.state === "missing") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Character not found</h1><p data-testid="not-found">This character lives in someone else&rsquo;s browser. Ask them for the Share link (on their sheet page).</p><p>To share your own: on your sheet, tap Share link and send that.</p><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
+  if (load.state === "off") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>{"This link was turned off or doesn't exist"}</h1><p data-testid="link-off">Ask the player for a new Share link.</p><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
+  if (load.state === "unreachable") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>This link could not be opened right now</h1><p data-testid="link-unreachable">The character could not be loaded. Check your connection and reload the page.</p><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
   if (load.state === "bad") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Share link not readable</h1><div role="alert"><Reason><b>{load.error}</b></Reason></div><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
   if (!c || !d) return null;
 
   const shared = load.shared;
     const tell = (m: string) => { setMsg(m); setManual(null); };
-  const give = async (label: string, text: string) => { if (await copy(text)) tell(`${label} copied.`); else { setMsg(""); setManual({ label, text }); } };
-  const onShare = async () => give("Share link", await shareUrl(window.location.origin, c));
+  const give = async (label: string, text: string, extra = "") => { if (await copy(text)) tell(`${label} copied.${extra ? ` ${extra}` : ""}`); else { setMsg(extra); setManual({ label, text }); } };
+  const mine = !shared && isStored(c.id) && !!me && standing(c.id, me, readMeta().links) !== "other-account";
+  const onShare = async () => {
+    const origin = window.location.origin;
+    if (slug) return give("Share link", shortUrl(origin, slug)); // the short link page: the link is the address
+    if (shareKind({ accountsOn: builderAccountsOn(), userId: me, mine }) === "short" && me) {
+      tell("Making your short link…");
+      const r = await shareShortLink(c, me, origin);
+      if (r.kind === "short") { setLiveSlug(r.slug); return give("Share link", r.url); }
+      return give("Share link", await shareUrl(origin, c), r.why);
+    }
+    return give("Share link", await shareUrl(origin, c));
+  };
+  const onTurnOff = async () => {
+    if (!liveSlug) return;
+    if (await turnOffLink(liveSlug)) { setLiveSlug(null); tell("Short link turned off. The old link no longer opens."); } else tell("The short link could not be turned off just now. Try again.");
+  };
   const onExport = () => {
     const url = URL.createObjectURL(new Blob([exportText(c)], { type: "application/json" }));
     const a = document.createElement("a");
@@ -88,7 +130,8 @@ export default function SheetPage() {
     tell("Character file downloaded.");
   };
   const onSaveCopy = () => {
-    const copyOf: Character = { ...c, id: loadCharacter(c.id) ? newId() : c.id };
+    // a short link's character, and any copy made while signed in, is a new character; signed out, an old link keeps its id unless that is taken here
+    const copyOf: Character = { ...c, id: slug || me || loadCharacter(c.id) ? newId() : c.id };
     if (saveCharacter(copyOf)) { setBlocked(false); setLoad({ state: "ok", c: copyOf, shared: false }); router.replace(`/builder/sheet?c=${copyOf.id}`); } else setBlocked(true);
   };
   const where: Src[] = [getClass(c.classId)?.src, getSubclass(c.subclassId)?.src, ...ancestryFeatures(c).map((f) => f.src), getCommunity(c.communityId)?.src, getTransformation(c.transformationId)?.src,
@@ -99,7 +142,7 @@ export default function SheetPage() {
   return (
     <>
       <div className="b-intro-sheet hsg-toolbar">
-        <p className="sh-note hsg-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : "Saved in this browser."}</p>
+        <p className="sh-note hsg-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {slug ? "A shared sheet: it shows the character as it is now, and it is not saved here unless you save a copy." : shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : "Saved in this browser."}</p>
         {c.dataVersion !== DATA_VERSION ? <p className="sh-note hsg-note" role="note">The rules data was updated after you built this character; the numbers below use the new data.</p> : null}
         {issues.some((i) => i.level === "error") ? (
           <div className="hsg-reason err" data-testid="unfinished" role="note">
@@ -111,11 +154,13 @@ export default function SheetPage() {
         <div className="sh-actions hsg-actions">
           <button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => window.print()}>Print / Save as PDF</button>
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onShare()}>Share link</button>
+          {!shared && me && liveSlug ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onTurnOff()}>Turn off short link</button> : null}
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onExport}>Export file</button>
-          {shared ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onSaveCopy}>Save a copy in this browser</button>
+          {shared ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onSaveCopy}>{me ? "Save a copy to my account" : "Save a copy in this browser"}</button>
             : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(issues) ?? "class"}`}>Edit</Link>}
         </div>
         <p className="sh-note hsg-note" role="status" data-testid="sheet-status">{msg}</p>
+        {!shared && builderAccountsOn() && sync.checked && !me ? <p className="sh-note hsg-note" data-testid="short-hint"><Link className="linkish" href={`/signin?next=${encodeURIComponent(`/builder/sheet?c=${c.id}`)}`}>Sign in for a short link</Link></p> : null}
         {manual ? (
           <label className="fld" htmlFor="manual-copy"><span className="feat-k hsg-lbl">{manual.label}: copy this text</span>
             <textarea id="manual-copy" className="inp ta" readOnly rows={4} value={manual.text} onFocus={(e) => e.currentTarget.select()} /></label>
