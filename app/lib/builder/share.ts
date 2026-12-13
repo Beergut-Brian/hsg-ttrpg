@@ -14,7 +14,7 @@ const pipe = async (u: Uint8Array, s: CompressionStream | DecompressionStream) =
 
 /** "z1." deflate, or "j1." plain when this browser has no CompressionStream. */
 export async function packCharacter(c: Character): Promise<string> {
-  const bytes = new TextEncoder().encode(JSON.stringify(c));
+  const bytes = new TextEncoder().encode(JSON.stringify({ ...c, portrait: null })); // the picture stays in this browser; a link can't carry it
   if (typeof CompressionStream === "undefined") return `j1.${toB64(bytes)}`;
   return `z1.${toB64(await pipe(bytes, new CompressionStream("deflate-raw")))}`;
 }

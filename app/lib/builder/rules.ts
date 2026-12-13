@@ -14,6 +14,7 @@ export const GOLD_SRC = core(104);
 /** Free-text limits (characters), all in one place. Raised by about half after Kaden's feedback (Dec 5); older saves, links and files with shorter text still load. */
 export const MAX_NAME = 90;
 export const MAX_PRONOUNS = 45;
+export const MAX_LOOK = 60; // one Look line (Clothes, Eyes, Body, Skin, Attitude)
 export const MAX_DESCRIPTION = 900;
 export const MAX_ANSWER = 900; // background answers and connections
 export const MAX_QUESTION = 240; // your own background or connection question
@@ -64,3 +65,10 @@ export const READINGS: Reading[] = [
 /** Sorcerer, Elemental Origin: the element chosen at creation (Core p.46). */
 export const ELEMENTS = ["air", "earth", "fire", "lightning", "water"] as const;
 export const ELEMENT_SRC = core(46);
+
+/** Portrait (DHB29 b): a 1024 x 1024 WebP, quality 0.82; a file over 15 MB is refused before decoding. The data URL ceiling covers the base64 of a 1 MB image. */
+export const PORTRAIT_SIZE = 1024;
+export const PORTRAIT_QUALITY = 0.82;
+export const PORTRAIT_MAX_INPUT_BYTES = 15 * 1024 * 1024;
+export const PORTRAIT_DATA_PREFIX = "data:image/webp;base64,";
+export const MAX_PORTRAIT_DATA_URL = 1_500_000;

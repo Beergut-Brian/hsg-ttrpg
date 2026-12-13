@@ -1,12 +1,12 @@
 /** Validation. Pure. Each rule has an id, a message and a page. Hard rules are errors, soft ones are warnings. */
 import { ancestryFeatures, derive } from "./derive";
 import { getTransformation, getArmor, getCard, getClass, getCommunity, getAncestry, getSubclass, getWeapon } from "./data";
-import { BARE_BONES, COMBAT_TRAINING, MAX_CONNECTIONS, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
+import { BARE_BONES, COMBAT_TRAINING, MAX_CONNECTIONS, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_LOOK, TRAITS } from "./rules";
 import { core, hf } from "./cite";
-import type { Character, CustomEntry, Derived, Issue, Src } from "./types";
+import { LOOK_KEYS, type Character, type CustomEntry, type Derived, type Issue, type Src } from "./types";
 import rules from "../../data/daggerheart/rules.json";
 
-export const STEPS = ["class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections"] as const;
+export const STEPS = ["you", "class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections"] as const;
 export type StepId = (typeof STEPS)[number];
 
 const issue = (id: string, level: Issue["level"], step: StepId, message: string, src?: Src): Issue => ({ id, level, step, message, src });
@@ -116,6 +116,12 @@ export function validate(c: Character): Issue[] {
     const say = Array.isArray(fc["orderborne-sayings"]) ? (fc["orderborne-sayings"] as string[]).filter((x) => x.trim()) : [];
     if (say.length < 3) out.push(issue("V-CHOICES", "warn", "heritage", "Orderborne: write three sayings or values (you can add them later).", core(75)));
   }
+
+  // V-LOOK: five short lines, all optional
+  if (LOOK_KEYS.some((k) => (c.look?.[k] ?? "").length > MAX_LOOK)) out.push(issue("V-LOOK", "error", "background", `Keep each Look line to ${MAX_LOOK} characters.`));
+  // the Favored stance's trait is optional ("can be chosen in play"), but when set it must be one of the six
+  const ft = fc["stance-favored-trait"];
+  if (ft !== undefined && ft !== "" && !(typeof ft === "string" && (TRAITS as readonly string[]).includes(ft))) out.push(issue("V-CHOICES", "error", "class", "Favored stance: pick one of the six traits, or leave it for play.", sub?.src));
 
   // V-CAPS
   const cap = rules.caps;

@@ -54,9 +54,21 @@ export interface Experience { name: string; description?: string }
 /** A connection: the character you ask, your question, and their answer (plain text). */
 export interface ConnectionEntry { character: string; question: string; answer: string }
 
+/** The five "Look" description lines in the class guide's order (schema 2). Each is a short free string; suggestion chips come from appearance.json. */
+export const LOOK_KEYS = ["clothes", "eyes", "body", "skin", "attitude"] as const;
+export type LookKey = (typeof LOOK_KEYS)[number];
+export type Look = Record<LookKey, string>;
+/** One class's printed Look word lists (appearance.json). Null lists mean the guide prints none (the H&F classes' Clothes and Attitude). */
+export interface AppearanceRec { classId: string; lists: Record<LookKey, string[]>; src: GuideSrc | null }
+export interface AppearanceFile { shared: Record<"eyes" | "body" | "skin", string[]>; sharedSrc: GuideSrc; classes: AppearanceRec[] }
+
 export interface Character {
-  schema: 1; id: string; created: string; updated: string;
+  schema: 2; id: string; created: string; updated: string;
   name: string; pronouns: string; description: string; level: 1;
+  /** Schema 2. Key of the portrait in this browser's IndexedDB store (the character id when set), or null. The picture itself is never in the saved text or a share link; export carries it as a data URL. */
+  portrait: string | null;
+  /** Schema 2. The five Look lines. */
+  look: Look;
   classId: string | null; subclassId: string | null;
   featureChoices: Record<string, string | string[]>;
   ancestry: AncestryChoice | null; communityId: string | null; adjectives: string[];

@@ -1,8 +1,10 @@
 import { DATA_VERSION } from "./data";
 import { STARTING_GOLD } from "./rules";
-import type { Character, Trait } from "./types";
+import type { Character, Look, Trait } from "./types";
 
 export const emptyTraits = (): Record<Trait, number | null> => ({ agility: null, strength: null, finesse: null, instinct: null, presence: null, knowledge: null });
+
+export const emptyLook = (): Look => ({ clothes: "", eyes: "", body: "", skin: "", attitude: "" });
 
 export function newId(): string {
   const c = globalThis.crypto;
@@ -11,7 +13,7 @@ export function newId(): string {
 
 export function newCharacter(now = new Date().toISOString(), id = newId()): Character {
   return {
-    schema: 1, id, created: now, updated: now, name: "", pronouns: "", description: "", level: 1,
+    schema: 2, id, created: now, updated: now, name: "", pronouns: "", description: "", level: 1, portrait: null, look: emptyLook(),
     classId: null, subclassId: null, featureChoices: {}, ancestry: null, communityId: null, adjectives: [], transformationId: null,
     traits: emptyTraits(), primaryId: null, secondaryId: null, armorId: null, potion: null, classItem: null,
     spellFocus: "", gold: STARTING_GOLD, experiences: [{ name: "" }, { name: "" }], domainCardIds: [],

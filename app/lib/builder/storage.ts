@@ -1,8 +1,8 @@
 /** Browser storage. Key dhb:characters:v1 holds a map of id to Character; dhb:last the last one opened. Nothing leaves the browser. */
 import { getQuestions, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getSubclass, getWeapon } from "./data";
-import { BARE_BONES, MAX_CONNECTIONS } from "./rules";
-import { newCharacter, newId } from "./character";
-import type { Character } from "./types";
+import { BARE_BONES, MAX_CONNECTIONS, MAX_PORTRAIT_DATA_URL, PORTRAIT_DATA_PREFIX } from "./rules";
+import { emptyLook, newCharacter, newId } from "./character";
+import { LOOK_KEYS, type Character, type Look } from "./types";
 
 export const KEY = "dhb:characters:v1";
 export const LAST = "dhb:last";
@@ -39,12 +39,21 @@ function withConnections(r: Record<string, unknown>): Record<string, unknown> {
   return { ...r, connections: out };
 }
 
-/** Old schemas are upgraded here. Only schema 1 exists. */
+/** Schema 1 had no portrait and no Look lines. Schema 2 characters are kept, with any missing or odd Look value emptied. Runs for saves, share links and imported files. */
+function withLookAndPortrait(r: Record<string, unknown>): Record<string, unknown> {
+  const l = r.look && typeof r.look === "object" && !Array.isArray(r.look) ? (r.look as Record<string, unknown>) : {};
+  const look: Look = emptyLook();
+  for (const k of LOOK_KEYS) if (typeof l[k] === "string") look[k] = l[k] as string;
+  const { portraitData: _drop, ...rest } = r; void _drop; // the data URL belongs to the file, not to the saved character
+  return { ...rest, schema: 2, look, portrait: typeof r.portrait === "string" && r.portrait ? r.portrait : null };
+}
+
+/** Old schemas are upgraded here: 1 becomes 2 (no portrait, empty Look lines). Anything else is refused. */
 export function upgrade(raw: unknown): Character | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
-  if (r.schema !== 1 || typeof r.id !== "string") return null;
-  return withConnections(withExperiences(r)) as unknown as Character;
+  if ((r.schema !== 1 && r.schema !== 2) || typeof r.id !== "string") return null;
+  return withLookAndPortrait(withConnections(withExperiences(r))) as unknown as Character;
 }
 
 /** Ids a character refers to that the rules data does not know. Used by import. */
@@ -104,8 +113,15 @@ export function duplicateCharacter(id: string, store: Store | null = browserStor
   return saveCharacter(copy, store) ? copy : null;
 }
 
-/** Export: the Character as a .dhchar.json text. */
-export const exportText = (c: Character): string => JSON.stringify(c, null, 2);
+/** Export: the Character as a .dhchar.json text. The portrait, when there is one, rides along as a data URL (`portraitData`, optional). */
+export const exportText = (c: Character, portraitData?: string | null): string =>
+  JSON.stringify(portraitData && c.portrait ? { ...c, portraitData } : c, null, 2);
+
+/** A portrait data URL from an untrusted file: a WebP, base64, within the size ceiling. Anything else is dropped (the rest of the character still imports). */
+export function validPortraitData(v: unknown): string | null {
+  if (typeof v !== "string" || !v.startsWith(PORTRAIT_DATA_PREFIX) || v.length > MAX_PORTRAIT_DATA_URL) return null;
+  return /^[A-Za-z0-9+/]+={0,2}$/.test(v.slice(PORTRAIT_DATA_PREFIX.length)) ? v : null;
+}
 
 /** An imported file is untrusted: fill gaps from a blank character and refuse parts of the wrong kind. */
 function shapeOf(raw: Character): Character | null {
@@ -121,6 +137,8 @@ function shapeOf(raw: Character): Character | null {
   if (!obj(c.traits) || Object.keys(base.traits).some((k) => { const v = (c.traits as Record<string, unknown>)[k]; return v !== null && typeof v !== "number"; })) return null;
   if (c.transformationId !== undefined && c.transformationId !== null && typeof c.transformationId !== "string") return null;
   if (c.connections.length > MAX_CONNECTIONS) return null;
+  if (!obj(c.look) || LOOK_KEYS.some((k) => typeof (c.look as Record<string, unknown>)[k] !== "string")) return null;
+  if (c.portrait !== null && typeof c.portrait !== "string") return null;
   if (!strs(c.adjectives) || !strs(c.domainCardIds) || !qa(c.background) || !conn(c.connections)) return null;
   if (!Array.isArray(c.experiences) || c.experiences.length !== 2 || c.experiences.some((e) => !obj(e) || typeof e.name !== "string" || (e.description !== undefined && typeof e.description !== "string"))) return null;
   if (!Array.isArray(c.customEntries) || c.customEntries.some((e) => !obj(e) || typeof e.text !== "string")) return null;
@@ -129,7 +147,7 @@ function shapeOf(raw: Character): Character | null {
 }
 
 /** Import: parse, check schema and ids, refuse unknown ids and unflagged homebrew entries. */
-export function importText(text: string): { ok: true; character: Character } | { ok: false; error: string } {
+export function importText(text: string): { ok: true; character: Character; portraitData?: string } | { ok: false; error: string } {
   let raw: unknown;
   try { raw = JSON.parse(text); } catch { return { ok: false, error: "That file is not valid JSON." }; }
   const up = upgrade(raw);
@@ -139,5 +157,7 @@ export function importText(text: string): { ok: true; character: Character } | {
   const bad = unknownIds(c);
   if (bad.length) return { ok: false, error: `This file refers to things this builder does not know: ${bad.join(", ")}.` };
   if (c.customEntries.some((e) => (e as { homebrew?: unknown }).homebrew !== true)) return { ok: false, error: "A custom entry is missing its Homebrew flag, so the file was refused." };
-  return { ok: true, character: c };
+  const portraitData = validPortraitData((raw as { portraitData?: unknown }).portraitData);
+  // the picture is stored by the caller under the character's id; without one, no portrait
+  return portraitData ? { ok: true, character: { ...c, portrait: c.id }, portraitData } : { ok: true, character: { ...c, portrait: null } };
 }
