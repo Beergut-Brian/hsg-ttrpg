@@ -9,6 +9,7 @@ import type { Character } from "../../lib/builder/types";
 import { Sv } from "./BuilderRoot";
 import { Chevron, Errors, Reason } from "./ui";
 import SummaryBar from "./SummaryBar";
+import { StepYou } from "./StepYou";
 import { STEP_TITLES, StepClass, StepEquipment, StepHeritage, StepNumbers, StepTraits, type StepProps } from "./steps";
 import { Review, StepBackground, StepCards, StepConnections, StepExperiences } from "./steps2";
 
@@ -19,7 +20,7 @@ export default function Editor() {
   const id = sp.get("c") ?? "";
   const stepParam = sp.get("step") as StepId | null;
   const review = (stepParam as string | null) === "review";
-  const step: StepId = STEPS.includes(stepParam as StepId) ? (stepParam as StepId) : review ? "connections" : "class";
+  const step: StepId = STEPS.includes(stepParam as StepId) ? (stepParam as StepId) : review ? "connections" : "you";
   const idx = review ? STEPS.length : STEPS.indexOf(step);
 
   const [c, setC] = useState<Character | null>(null);
@@ -60,13 +61,13 @@ export default function Editor() {
   const next = STEPS[idx + 1];
   const label = (s: StepId | "review") => (s === "review" ? "Review" : STEP_TITLES[s].short);
   const props: StepProps = { c, set, d, issues };
-  const showArmor = review || idx >= 4 || !!c.armorId;
+  const showArmor = review || idx >= 5 || !!c.armorId;
 
   return (
     <>
       <div className="b-steps">
         <div className="hsg-crumb">
-          <button className="b-stepbtn hsg-crumb__step" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? <b>Review</b> : <>{idx + 1} of 9 <span aria-hidden="true">&nbsp;·&nbsp;</span> <b>{STEP_TITLES[step].long}</b></>}<Chevron up={menu} /></button>
+          <button className="b-stepbtn hsg-crumb__step" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? <b>Review</b> : <>{idx + 1} of {STEPS.length} <span aria-hidden="true">&nbsp;·&nbsp;</span> <b>{STEP_TITLES[step].long}</b></>}<Chevron up={menu} /></button>
           <span className={`b-save hsg-crumb__saved${saved === "failed" ? " hsg-crumb__saved--bad" : ""}`} role="status">{saved === "failed" ? "Not saved" : <><Sv id="i-check" /> <span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span>
         </div>
         {menu ? (
@@ -81,6 +82,7 @@ export default function Editor() {
 
       <div className="b-layout hsg-layout">
         <section className="hsg-layout__main" aria-labelledby="step-h">
+          {!review && step === "you" && <StepYou {...props} />}
           {!review && step === "class" && <StepClass {...props} />}
           {!review && step === "heritage" && <StepHeritage {...props} />}
           {!review && step === "traits" && <StepTraits {...props} />}

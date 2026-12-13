@@ -1,6 +1,7 @@
 import { Marcellus, Outfit } from "next/font/google";
 import "../styles/hsg-builder.css";
 import "../styles/builder.css";
+import "../styles/builder-v15.css";
 
 // self-hosted at build time by next/font: no request to Google when the page loads
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap" });

@@ -1,4 +1,5 @@
 "use client";
+import { lookSentence } from "../../lib/builder/look";
 import type { ReactNode, Ref } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { getAncestry, getCard, getClass, getCommunity, getTransformation, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
@@ -79,6 +80,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
   const cls = getClass(c.classId), sub = getSubclass(c.subclassId), com = getCommunity(c.communityId), arm = getArmor(c.armorId), bb = d.bareBones ? getCard(BARE_BONES.cardId) : null;
   const anc = c.ancestry?.kind === "single" ? getAncestry(c.ancestry.id) : null;
   const mx = c.ancestry?.kind === "mixed" ? c.ancestry : null;
+  const lookText = lookSentence(c.look);
   const heritage = [mx ? (mx.label.trim() || `${getAncestry(mx.first)?.name} / ${getAncestry(mx.second)?.name}`) : anc?.name, com?.name].filter(Boolean).join(" · ");
   const feats = ancestryFeatures(c);
   const q = getQuestions(c.classId);
@@ -151,6 +153,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
             <div><dt className="hsg-lbl">Subclass</dt><dd>{sub?.name ?? "–"}</dd></div>
             <div><dt className="hsg-lbl">Level</dt><dd><span className="hsg-lvl">{d.level}</span></dd></div>
           </dl>
+          {lookText ? <p className="hsg-title__look" data-testid="sheet-look" data-f="look">{lookText}</p> : null}
         </header>
 
         <div className="hsg-stats">

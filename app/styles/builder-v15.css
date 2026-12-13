@@ -1,0 +1,95 @@
+/* Builder v1.5 (U1): the You step, crop sheet, Look chips and suggested gear. Taken from design-v15/css/v15.css; same tokens as hsg-builder.css. */
+.hsg-root .v-chipset{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- 6. Suggestion chips (Look, elements) ---------- */
+.hsg-root .v-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--hsg-line);border-radius:var(--hsg-radius-pill);background:#130e2a;color:var(--hsg-muted);font:400 14px/1 var(--hsg-font-body)}
+.hsg-root .v-chip svg{width:12px;height:12px}
+.hsg-root .v-chip.hsg-on{background:rgba(242,198,109,.14);border-color:var(--hsg-hope);color:var(--hsg-hope-hi)}
+.hsg-root .v-chip--fixed{border-style:dashed;color:var(--hsg-text);background:transparent}
+.hsg-root .v-look{display:grid;gap:12px}
+.hsg-root .v-look .hsg-formcard{padding:14px 14px 16px}
+.hsg-root .v-look__head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hsg-root .v-look__head .feat-k{color:var(--hsg-text);font-size:12px}
+.hsg-root .v-look__head .hsg-cite{margin-left:auto}
+.hsg-root .v-look .inp{min-height:44px}
+.hsg-root .v-look .v-chipset{margin-top:10px;gap:6px}
+.hsg-root .v-look .v-chip{min-height:40px;padding:0 12px;font-size:13.5px}
+.hsg-root .v-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13.5px;color:var(--hsg-muted)}
+.hsg-root .v-switch{width:38px;height:22px;border-radius:11px;background:var(--hsg-hope);position:relative;flex:none}
+.hsg-root .v-switch::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#1b1205}
+@media (min-width:1080px){.hsg-root .v-look{grid-template-columns:1fr 1fr}.hsg-root .v-look .v-wide{grid-column:1/-1}}
+.hsg-root .v-you{display:grid;gap:18px}
+@media (min-width:720px){.hsg-root .v-you{grid-template-columns:280px minmax(0,1fr);align-items:start;gap:28px}}
+.hsg-root .v-portrait{position:relative;--hsg-cut:var(--hsg-cut-lg);--hsg-bw:2px;--hsg-edge:rgba(242,198,109,.6);--hsg-fill:#130e29;padding:6px;width:180px;aspect-ratio:1}
+@media (min-width:720px){.hsg-root .v-portrait{width:280px}}
+.hsg-root .v-portrait img{display:block;width:100%;height:100%;object-fit:cover;clip-path:var(--hsg-cut-path)}
+.hsg-root .v-portrait--empty{display:grid;place-items:center;text-align:center;color:var(--hsg-dim);font-size:13px}
+.hsg-root .v-portrait__btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hsg-root .v-portrait__btns .hsg-btn{min-height:44px}
+.hsg-root .v-you__side{display:flex;gap:16px;align-items:flex-start}
+.hsg-root .v-you__side .v-portrait__btns{flex-direction:column;margin-top:0}
+@media (min-width:720px){.hsg-root .v-you__side{display:block}.hsg-root .v-you__side .v-portrait__btns{flex-direction:row;margin-top:12px}}
+.hsg-root .v-signline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px;border:1px dashed rgba(184,166,247,.45);border-radius:var(--hsg-radius);font-size:13.5px;color:var(--hsg-muted);background:rgba(184,166,247,.05)}
+.hsg-root .v-signline a{color:var(--hsg-fear-hi)}
+/* dock header: portrait and name */
+.hsg-root .v-who{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.hsg-root .v-who img,.hsg-root .v-who .v-ph{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--hsg-hope);flex:none;background:#130e29}
+.hsg-root .v-who b{display:block;font:400 20px/1.1 var(--hsg-font-display);color:var(--hsg-text)}
+.hsg-root .v-who span{display:block;font-size:12.5px;color:var(--hsg-muted);margin-top:2px}
+.hsg-root .v-thumbs{display:flex;gap:8px;margin-top:12px}
+.hsg-root .v-thumbs img{width:64px;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.hsg-root .v-sumlbl{display:block;font:500 10.5px/1 var(--hsg-font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--hsg-muted);margin-top:14px}
+@media (max-width:1079px){.hsg-root .v-who,.hsg-root .v-thumbs,.hsg-root .v-sumlbl{display:none}}
+/* ---------- 9. Dialogs: crop sheet, card viewer, import ---------- */
+.hsg-root .v-scrim{position:fixed;inset:0;z-index:50;background:rgba(8,6,18,.78);backdrop-filter:blur(2px);display:grid;place-items:center;padding:0}
+.hsg-root .v-dialog{--hsg-cut:var(--hsg-cut-lg);--hsg-bw:1px;--hsg-edge:#6b5aa8;--hsg-fill:linear-gradient(160deg,#211947,#16112f 70%);width:min(560px,100vw);max-height:100vh;overflow:auto;padding:18px 18px 20px;position:relative}
+.hsg-root .v-dialog__head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hsg-root .v-dialog__head h2{font:400 24px/1.1 var(--hsg-font-display);margin:0}
+.hsg-root .v-x{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--hsg-line);border-radius:50%;background:transparent;color:var(--hsg-text);font-size:22px;line-height:1}
+.hsg-root .v-dialog__foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+@media (max-width:719px){
+  .hsg-root .v-scrim--sheet{place-items:stretch}
+  .hsg-root .v-scrim--sheet .v-dialog{width:100vw;min-height:100vh;clip-path:none;border:0}
+}
+/* crop */
+.hsg-root .v-crop{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#000;border-radius:4px;touch-action:none}
+.hsg-root .v-crop img{position:absolute;left:-18%;top:-6%;width:136%;height:auto;opacity:.9}
+.hsg-root .v-crop__win{position:absolute;inset:9%;box-shadow:0 0 0 999px rgba(8,6,18,.62);border:2px solid var(--hsg-hope);clip-path:none}
+.hsg-root .v-crop__win::before,.hsg-root .v-crop__win::after{content:"";position:absolute;inset:33.3% 0;border-top:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28)}
+.hsg-root .v-crop__win i{position:absolute;inset:0 33.3%;border-left:1px solid rgba(255,255,255,.28);border-right:1px solid rgba(255,255,255,.28)}
+.hsg-root .v-crop__hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:12.5px;color:#fff;background:rgba(13,10,29,.7);padding:6px 10px;border-radius:var(--hsg-radius-pill);white-space:nowrap}
+.hsg-root .v-zoomrow{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:var(--hsg-muted)}
+.hsg-root .v-zoomrow input{flex:1;accent-color:var(--hsg-hope);height:44px}
+.hsg-root .v-zoomrow .v-expand{min-width:44px;padding:0}
+/* viewer */
+.hsg-root .v-suggest{--hsg-cut:var(--hsg-cut-md);--hsg-fill:#15102e;--hsg-edge:rgba(242,198,109,.45);padding:16px;margin-bottom:18px}
+.hsg-root .v-suggest__row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.hsg-root .v-suggest__cap{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--hsg-muted);margin:10px 0 0}
+.hsg-root .v-suggest ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.hsg-root .v-suggest li{display:flex;gap:8px;align-items:baseline}
+.hsg-root .v-suggest li b{font-weight:500;color:var(--hsg-text)}
+.hsg-root .v-suggest li span{color:var(--hsg-muted)}
+.hsg-root .v-confirm{margin-top:12px;padding:12px 14px;border-left:3px solid var(--hsg-fear);background:rgba(184,166,247,.07);font-size:14px}
+.hsg-root .v-confirm .hsg-actions{margin:10px 0 0}
+.hsg-root .v-look-line{font-size:14px;line-height:1.5;color:var(--hsg-muted);margin:6px 0 0;font-style:italic}
+.hsg-root [class^="v-"] > svg,.hsg-root [class*=" v-"] > svg,.hsg-root .hsg-btn > svg,.hsg-root .v-chip > svg{width:16px;height:16px;flex:none}
+.hsg-root .v-portrait--empty svg{width:32px;height:32px;margin-bottom:6px}
+.hsg-root .v-sent > svg{width:20px;height:20px;color:var(--hsg-hope)}
+.hsg-root .v-signline > svg{color:var(--hsg-hope)}
+/* 10 steps now (You is new): one more column in the gem row */
+.hsg-root .hsg-steps{grid-template-columns:repeat(10,minmax(0,1fr))}
+.hsg-root .v-suggest li b{flex:none}
+/* switch as a real button (role=switch); off = dim and knob left */
+.hsg-root button.v-toggle{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.hsg-root .v-toggle[aria-checked="false"] .v-switch{background:#3a315f}
+.hsg-root .v-toggle[aria-checked="false"] .v-switch::after{right:auto;left:3px;background:#c9c2e8}
+.hsg-root .v-crop{cursor:grab}
+.hsg-root .v-crop img{max-width:none;user-select:none;-webkit-user-drag:none;opacity:1}
+.hsg-root .v-crop__win{inset:0;box-shadow:none}
+.hsg-root .v-portrait img{object-fit:cover}
+.hsg-root .v-err{margin:10px 0 0;color:var(--hsg-hope-hi)}
+.hsg-root .v-undo{margin:10px 0 0;font-size:14px}
+.hsg-root .v-chip:focus-visible,.hsg-root .v-toggle:focus-visible{outline:2px solid var(--hsg-hope);outline-offset:2px}
+/* the Look sentence under the title fields (screen and print) */
+.hsg-root .hsg-title__look{max-width:860px;margin:12px auto 0;font:italic 400 14px/1.45 var(--hsg-font-body);color:var(--hsg-muted);text-align:center;overflow-wrap:anywhere}
+@media print{.hsg-root .hsg-title__look{font-size:8.5pt;line-height:1.3;color:#4b4558;margin-top:4pt}}

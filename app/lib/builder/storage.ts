@@ -109,7 +109,7 @@ export function deleteCharacter(id: string, store: Store | null = browserStore()
 }
 export function duplicateCharacter(id: string, store: Store | null = browserStore()): Character | null {
   const c = loadCharacter(id, store); if (!c) return null;
-  const copy: Character = { ...JSON.parse(JSON.stringify(c)), id: newId(), name: c.name ? `${c.name} (copy)` : "", created: new Date().toISOString() };
+  const copy: Character = { ...JSON.parse(JSON.stringify(c)), id: newId(), portrait: null, name: c.name ? `${c.name} (copy)` : "", created: new Date().toISOString() };
   return saveCharacter(copy, store) ? copy : null;
 }
 

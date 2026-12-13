@@ -2,14 +2,16 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
-import { CARDS, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
+import { CARDS, getLookWords, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
 import { connectionsSummary } from "../../lib/builder/connections";
-import { BARE_BONES, BARE_BONES_NOTICE, MAX_ANSWER, MAX_CONN_CHARACTER, MAX_CONNECTIONS, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
+import { BARE_BONES, BARE_BONES_NOTICE, MAX_ANSWER, MAX_CONN_CHARACTER, MAX_CONNECTIONS, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_LOOK, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
-import type { ConnectionEntry, Character, Issue } from "../../lib/builder/types";
-import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
+import { hasWord, lookSentence, toggleWord } from "../../lib/builder/look";
+import { LOOK_KEYS, type ConnectionEntry, type Character, type Issue, type LookKey } from "../../lib/builder/types";
+import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, GuideCite, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
 import { STEP_TITLES, type StepProps } from "./steps";
+import { Sv } from "./BuilderRoot";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -73,15 +75,44 @@ function QaList({ c, set }: { c: Character; set: StepProps["set"] }) {
   );
 }
 
-/* ---------------- Step 6: Background ---------------- */
+/* ---------------- Step 7: Look & background ---------------- */
+const LOOK_LABEL: Record<LookKey, string> = { clothes: "Clothes that are…", eyes: "Eyes like…", body: "Body that’s…", skin: "Skin the color of…", attitude: "Attitude like…" };
+
+function LookLine({ k, c, set, words, chips }: { k: LookKey; c: Character; set: StepProps["set"]; words: string[]; chips: boolean }) {
+  const v = c.look?.[k] ?? "";
+  const setV = (t: string) => set((x) => ({ ...x, look: { ...x.look, [k]: t } }));
+  return (
+    <div className="hsg-formcard hsg-cut" data-testid={`look-${k}`}>
+      <div className="v-look__head"><label className="feat-k hsg-lbl" htmlFor={`look-${k}`}>{LOOK_LABEL[k]}</label></div>
+      <input id={`look-${k}`} className="inp" type="text" value={v} maxLength={MAX_LOOK} placeholder="your own words" onChange={(e) => setV(e.target.value)} />
+      {chips && words.length ? (
+        <div className="v-chipset" role="group" aria-label={`Suggestions: ${LOOK_LABEL[k].replace("…", "")}`}>
+          {words.map((w) => {
+            const on = hasWord(v, w), next = on ? "" : toggleWord(v, w, MAX_LOOK), full = !on && next === null;
+            return <button key={w} type="button" className={`v-chip${on ? " hsg-on" : ""}`} aria-pressed={on} disabled={full} title={full ? "This line is full" : undefined} onClick={() => { const t = toggleWord(v, w, MAX_LOOK); if (t !== null) setV(t); }}>{on ? <Sv id="i-check" /> : null}{w}</button>;
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function StepBackground({ c, set }: StepProps) {
   const q = getQuestions(c.classId);
+  const [show, setShow] = useState(true);
+  const w = getLookWords(c.classId);
   return (
     <>
-      <Intro eyebrow="Who you are" title="Background">Say who your character is. Everything here is optional, and you can come back to it. <Cite src={core(19)} /></Intro>
-      <Field id="name" label="Name" value={c.name} max={MAX_NAME} onChange={(v) => set((x) => ({ ...x, name: v }))} />
-      <Field id="pronouns" label="Pronouns" value={c.pronouns} max={MAX_PRONOUNS} onChange={(v) => set((x) => ({ ...x, pronouns: v }))} />
-      <Field id="description" label="Description" area value={c.description} max={MAX_DESCRIPTION} onChange={(v) => set((x) => ({ ...x, description: v }))} />
+      <Intro eyebrow="Who you are" title="Look & background">How they look, and who they are. Everything here is optional, and you can come back to it. <Cite src={core(19)} /></Intro>
+      <div className="v-look__bar" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px" }}>
+        <GroupLabel>Look {w.shared ? null : <GuideCite src={w.src} />}</GroupLabel>
+        <button type="button" className="v-toggle" role="switch" aria-checked={show} style={{ marginLeft: "auto" }} onClick={() => setShow(!show)}><span className="v-switch" aria-hidden="true" /> Show suggestions</button>
+      </div>
+      <p className="sh-note">{w.shared ? <>Hope &amp; Fear prints no Look words for this class, so Clothes and Attitude are yours to write. Eyes, Body and Skin offer the words from the core class guides. <GuideCite src={w.src} /></> : <>Pick one or more from each line, or write your own. Words from the {getClass(c.classId)?.name} class guide.</>}</p>
+      <div className="v-look">
+        {LOOK_KEYS.map((k) => <LookLine key={k} k={k} c={c} set={set} words={w.lists[k]} chips={show} />)}
+      </div>
+      <Field id="description" label="Anything else about how they look" area value={c.description} max={MAX_DESCRIPTION} onChange={(v) => set((x) => ({ ...x, description: v }))} />
       <GroupLabel>Background questions {q ? <Cite src={q.src} /> : null}</GroupLabel>
       <p className="sh-note">Your class suggests these. Answer in a few words, or swap a question for your own.</p>
       <QaList c={c} set={set} />
@@ -221,12 +252,13 @@ export function Review({ c, d, issues }: StepProps) {
   const tr = getTransformation(c.transformationId);
   const none = "Not chosen yet";
   const rows: { step: StepId; label: string; value: ReactNode }[] = [
+    { step: "you", label: "You", value: `${c.name.trim() || "Unnamed"}${c.pronouns.trim() ? ` (${c.pronouns.trim()})` : ""} · ${c.portrait ? "portrait added" : "no portrait"}` },
     { step: "class", label: "Class and subclass", value: cls ? `${cls.name}${sub ? `, ${sub.name}` : ""}` : none },
     { step: "heritage", label: "Heritage", value: [anc, com?.name, tr ? `${tr.name} (transformation, needs GM permission)` : null].filter(Boolean).join(" · ") || none },
     { step: "traits", label: "Traits", value: Object.entries(d.traits).map(([t, v]) => `${cap(t)} ${v.base === null ? "–" : (v.base > 0 ? "+" : "") + v.base}`).join(", ") },
     { step: "numbers", label: "Numbers", value: `Evasion ${d.evasion}, HP ${d.hp}, Stress ${d.stress}, Hope ${d.hope}` },
     { step: "equipment", label: "Equipment", value: [getWeapon(c.primaryId)?.name, getWeapon(c.secondaryId)?.name, arm?.name ?? (d.bareBones ? "Bare Bones (no armor)" : "no armor")].filter(Boolean).join(", ") },
-    { step: "background", label: "Background", value: c.name.trim() || "Unnamed" },
+    { step: "background", label: "Look", value: lookSentence(c.look) ?? "Not written yet" },
     { step: "experiences", label: "Experiences", value: <span className="hsg-review-exp">{d.experiences.map((e, i) => <span key={i} style={{ display: "block" }}>{e.name || "(blank)"} {e.bonus >= 0 ? "+" : ""}{e.bonus}{e.description ? <small className="hsg-note" style={{ display: "block" }}>{e.description}</small> : null}</span>)}</span> },
     { step: "cards", label: "Domain cards", value: c.domainCardIds.map((i) => getCard(i)?.name).filter(Boolean).join(", ") || none },
     { step: "connections", label: "Connections", value: connectionsSummary(c.connections) ?? "Left for the table" },

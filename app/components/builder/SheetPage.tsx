@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { derive, ancestryFeatures } from "../../lib/builder/derive";
 import { DATA_VERSION, getTransformation, getArmor, getClass, getCommunity, getSubclass, getWeapon } from "../../lib/builder/data";
 import { newId } from "../../lib/builder/character";
+import { blobToDataUrl, idbStore } from "../../lib/builder/portrait";
 import { exportText, isStored, loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import { SHARE_KEY, packCharacter, packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
 import { choicesLeft, firstIncompleteStep, validate } from "../../lib/builder/validate";
@@ -78,8 +79,10 @@ export default function SheetPage() {
     const tell = (m: string) => { setMsg(m); setManual(null); };
   const give = async (label: string, text: string) => { if (await copy(text)) tell(`${label} copied.`); else { setMsg(""); setManual({ label, text }); } };
   const onShare = async () => give("Share link", await shareUrl(window.location.origin, c));
-  const onExport = () => {
-    const url = URL.createObjectURL(new Blob([exportText(c)], { type: "application/json" }));
+  const onExport = async () => {
+    // the portrait lives in this browser's IndexedDB; the file carries it as a data URL
+    const blob = c.portrait && !shared ? await idbStore.get(c.id) : null;
+    const url = URL.createObjectURL(new Blob([exportText(c, blob ? await blobToDataUrl(blob) : null)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url; a.download = `${(c.name.trim() || "character").replace(/[^\w-]+/g, "-").toLowerCase()}.dhchar.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -109,7 +112,7 @@ export default function SheetPage() {
         <div className="sh-actions hsg-actions">
           <button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => window.print()}>Print / Save as PDF</button>
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onShare()}>Share link</button>
-          <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onExport}>Export file</button>
+          <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onExport()}>Export file</button>
           {shared ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onSaveCopy}>Save a copy in this browser</button>
             : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(issues) ?? "class"}`}>Edit</Link>}
         </div>

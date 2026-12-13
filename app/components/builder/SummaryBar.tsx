@@ -64,7 +64,7 @@ export default function SummaryBar({ d, showArmor, children, error }: { d: Deriv
               );
             })}
           </ul>
-          {!showArmor ? <p className="sh-note sum-later">Armor and thresholds appear after Equipment (step 5).</p> : null}
+          {!showArmor ? <p className="sh-note sum-later">Armor and thresholds appear after Equipment (step 6).</p> : null}
           {cur ? (
             <div className="whysheet hsg-whysum hsg-cut" id="sum-why" role="region" aria-label={`How ${cur.label} was worked out`}>
               <h3>{cur.key === "thresholds" ? `Damage thresholds ${cur.v.replace("/", " / ")}` : `${cur.label} ${cur.v}`}</h3>

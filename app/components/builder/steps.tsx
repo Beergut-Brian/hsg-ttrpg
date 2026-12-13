@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, getArmor, TRANSFORMATIONS, adjectiveForRoll, adjectivesOf, getSuggested, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
 import { core, hf } from "../../lib/builder/cite";
 import { BARE_BONES, BARE_BONES_NOTICE, COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, MAX_LABEL, MAX_SAYING, MAX_SHORT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
+import { planSuggested, type GearSet } from "../../lib/builder/gear";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
 import type { AncestryRec, Character, Derived, Issue, Trait, WeaponRec } from "../../lib/builder/types";
 import { Brew, Cite, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, tabFor, BookTag } from "./ui";
@@ -12,7 +13,9 @@ import { Sv } from "./BuilderRoot";
 
 export interface StepProps { c: Character; set: (f: (c: Character) => Character) => void; d: Derived; issues: Issue[] }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const CLASS_CHOICE_KEYS = [BARE_BONES_NOTICE, "element", "patron-name", "patron-sphere", "stances", "companion-name", "companion-kind"];
+/** The standard take every character starts with (Core p.19). The book gives no number for the handful of gold. */
+const STANDARD_TAKE = ["a torch", "50 feet of rope", "basic supplies", "a handful of gold"];
+const CLASS_CHOICE_KEYS = [BARE_BONES_NOTICE, "element", "patron-name", "patron-sphere", "stances", "stance-favored-trait", "companion-name", "companion-kind"];
 
 function Field({ label, value, onChange, hint, max, id }: { label: string; value: string; onChange: (v: string) => void; hint?: string; max?: number; id: string }) {
   return (
@@ -105,6 +108,12 @@ function SubDetails({ sub, c, setFc, str }: { sub: NonNullable<ReturnType<typeof
             return (<li key={s.id} className={`bsub hsg-sub hsg-cut${on ? " hsg-is-chosen" : ""}${full ? " hsg-sub--off" : ""}`}><div className="hsg-sub__in"><div className="hsg-sub__pick"><input className="hsg-radio hsg-check" id={`st-${s.id}`} type="checkbox" checked={on} disabled={full} onChange={() => setFc("stances", on ? stances.filter((x) => x !== s.id) : [...stances, s.id])} />
               <label htmlFor={`st-${s.id}`}><b className="hsg-sub__name">{s.name}{on ? <Flag /> : null}</b><span className="s hsg-sub__meta">{s.summary}</span></label></div><Cite src={s.src} /></div></li>);
           })}</ul></fieldset>
+      ) : null}
+      {sub.stanceChoice && stances.includes("favored") ? (
+        <label className="fld" htmlFor="stance-favored-trait"><span className="feat-k">Favored: which trait?</span>
+          <select id="stance-favored-trait" className="inp" value={str("stance-favored-trait")} onChange={(e) => setFc("stance-favored-trait", e.target.value)} aria-describedby="stance-favored-trait-h">
+            <option value="">Choose in play</option>{TRAITS.map((t) => <option key={t} value={t}>{cap(t)}</option>)}</select>
+          <span className="sh-note" id="stance-favored-trait-h">Optional: the Favored stance adds one trait you choose to damage rolls. It can be chosen in play. <Cite src={sub.src} /></span></label>
       ) : null}
       {sub.id === "beastbound" ? (
         <>
@@ -349,10 +358,55 @@ export function WhyRows({ rows, total, both, totalLabel = "Total" }: { rows: Der
 const rangeName = (r: string) => ({ veryClose: "Very Close" } as Record<string, string>)[r] ?? cap(r);
 const dmg = (w: WeaponRec) => `${w.damage.dice}${w.damage.mod ? `+${w.damage.mod}` : ""} ${w.damage.type === "mag" ? "magic" : "physical"}`;
 
+/** "Use suggested weapons and armor": fills the slots from the class guide. A slot that already holds something else is replaced only after a one-line confirm; afterwards Undo is offered for 10 seconds. */
+const UNDO_MS = 10_000;
+function SuggestedGear({ c, set, cls }: { c: Character; set: StepProps["set"]; cls: ReturnType<typeof getClass> }) {
+  const sug = getSuggested(c.classId), plan = planSuggested(c);
+  const [ask, setAsk] = useState(false);
+  const [undo, setUndo] = useState<GearSet | null>(null);
+  useEffect(() => { if (!undo) return; const t = setTimeout(() => setUndo(null), UNDO_MS); return () => clearTimeout(t); }, [undo]);
+  if (!cls) return null;
+  if (!sug || !plan) return (
+    <div className="v-suggest hsg-cut" data-testid="gear-none">
+      <p className="v-suggest__cap" style={{ margin: 0 }}>Hope &amp; Fear prints no suggested gear for this class.{cls.grantedWeapon ? ` ${cls.grantedWeapon.name} is your built-in weapon.` : ""}</p>
+    </div>
+  );
+  const apply = () => {
+    setUndo(plan.have); setAsk(false);
+    set((x) => {
+      const fc = { ...x.featureChoices }; delete fc[BARE_BONES_NOTICE];
+      return { ...x, primaryId: plan.want.primaryId, secondaryId: plan.want.secondaryId, armorId: plan.want.armorId, featureChoices: fc };
+    });
+  };
+  const restore = () => { const g = undo; if (!g) return; setUndo(null); set((x) => ({ ...x, primaryId: g.primaryId, secondaryId: g.secondaryId, armorId: g.armorId })); };
+  const w = sug.primaryWeapon, sw = sug.secondaryWeapon, ar = sug.armor;
+  const rangeLabel = (r: string) => rangeName(r);
+  return (
+    <div className="v-suggest hsg-cut" data-testid="gear-suggest">
+      <div className="v-suggest__row">
+        <button className="hsg-btn hsg-btn--ghost" type="button" disabled={plan.unchanged} onClick={() => (plan.replaces.length ? setAsk(true) : apply())}><Sv id="i-check" /> Use suggested weapons and armor</button>
+        {plan.unchanged ? <span className="sh-note" role="status">Already set.</span> : null}
+      </div>
+      <p className="v-suggest__cap" data-testid="gear-hint">From the {cls.name} class guide <GuideCite src={sug.src} /> It is only a suggestion: pick whatever you like.</p>
+      <ul>
+        <li><b>Primary:</b> <span>{w.name} ({cap(w.trait)} · {rangeLabel(w.range)} · {w.damage.dice}{w.damage.mod ? `+${w.damage.mod}` : ""} {w.damage.type})</span></li>
+        <li><b>Secondary:</b> <span>{sw ? `${sw.name} (${cap(sw.trait)} · ${rangeLabel(sw.range)} · ${sw.damage.dice}${sw.damage.mod ? `+${sw.damage.mod}` : ""} ${sw.damage.type})` : "none"}</span></li>
+        <li><b>Armor:</b> <span>{ar.name} (thresholds {ar.baseThresholds.major}/{ar.baseThresholds.severe}, score {ar.baseScore})</span></li>
+      </ul>
+      {ask ? (
+        <div className="v-confirm" role="group" aria-label="Replace your choices?" data-testid="gear-confirm">
+          <b>Replace {plan.replaces.map((r) => r.slot === "armor" ? "your armor" : `your ${r.slot} weapon`).join(", ").replace(/, ([^,]*)$/, " and $1")}?</b> {plan.replaces.map((r) => `You chose ${r.haveName}; this puts ${r.wantName} in its place.`).join(" ")}
+          <div className="hsg-actions"><button className="hsg-btn hsg-btn--hope" type="button" data-testid="gear-replace" onClick={apply}>Replace</button><button className="hsg-btn hsg-btn--ghost" type="button" onClick={() => setAsk(false)}>Keep mine</button></div>
+        </div>
+      ) : null}
+      {undo ? <p className="v-undo" role="status" data-testid="gear-undone-note">Suggested gear applied. <button type="button" className="linkish" data-testid="gear-undo" onClick={restore}>Undo</button></p> : null}
+    </div>
+  );
+}
+
 export function StepEquipment({ c, set, d }: StepProps) {
   const cls = getClass(c.classId);
   const warrior = cls?.id === COMBAT_TRAINING.classId;
-  const sug = getSuggested(c.classId);
   const setFc = (k: string, v: string) => set((x) => ({ ...x, featureChoices: { ...x.featureChoices, [k]: v } }));
   const primaries = tier1Weapons().filter((w) => w.slot !== "secondary"), secondaries = tier1Weapons().filter((w) => w.slot === "secondary");
   const primary = WEAPONS.find((w) => w.id === c.primaryId);
@@ -388,9 +442,8 @@ export function StepEquipment({ c, set, d }: StepProps) {
     <>
       <Intro eyebrow="What you carry" title="Starting equipment">Take one two-handed primary weapon, or one one-handed primary and one one-handed secondary. Then one armor, a potion and one of your class items. <Cite src={core(18)} /></Intro>
 
-      {sug ? (
-        <p className="sh-note" data-testid="gear-hint">Class guide hint for a {cls?.name}: {sug.primaryWeapon.name}{sug.secondaryWeapon ? `, with a ${sug.secondaryWeapon.name}` : ""}, and {sug.armor.name}. It is only a suggestion: pick whatever you like. <GuideCite src={sug.src} /></p>
-      ) : null}
+      <SuggestedGear c={c} set={set} cls={cls} />
+
       <GroupLabel>Primary weapon</GroupLabel>
       <Group label="Primary weapon" grid>
         {cls?.grantedWeapon ? none("none-p", "No weapon", !c.primaryId, () => set((x) => ({ ...x, primaryId: null, secondaryId: null })), tabP("none-p"), `Use ${cls.grantedWeapon.name}: d8+d6 physical, +1 Evasion while it is your only weapon.`) : null}
@@ -453,9 +506,13 @@ export function StepEquipment({ c, set, d }: StepProps) {
         )) : <p className="sh-note">Pick a class first.</p>}
       </Group>
 
+      <GroupLabel>Always in your pack</GroupLabel>
+      <div className="v-chipset" data-testid="standard-take">
+        {STANDARD_TAKE.map((t) => <span key={t} className="v-chip v-chip--fixed"><Sv id="i-check" /> {t}</span>)}
+      </div>
+      <p className="sh-note">Included for everyone. <Cite src={core(19)} /></p>
       <GroupLabel>Also in your pack</GroupLabel>
       <div className="hsg-formcard hsg-cut">
-        <FeatRow text="A torch, 50 feet of rope, basic supplies and a handful of gold." src={core(19)} />
         {c.communityId === "wanderborne" ? <FeatRow name="Nomadic Pack" text="From your community." src={getCommunity("wanderborne")!.feature.src} /> : null}
         <Field id="gold" label="Gold" value={c.gold} max={MAX_SHORT} onChange={(v) => set((x) => ({ ...x, gold: v }))} hint={`The book gives no number for the handful, so write what you have. ${GOLD_UNITS}.`} />
         <Reading id="DHB17" />
@@ -481,7 +538,7 @@ export function StepEquipment({ c, set, d }: StepProps) {
 }
 
 export const STEP_TITLES: Record<StepId, { short: string; long: string }> = {
-  class: { short: "Class", long: "Class & subclass" }, heritage: { short: "Heritage", long: "Heritage" }, traits: { short: "Traits", long: "Traits" },
-  numbers: { short: "Numbers", long: "Your numbers" }, equipment: { short: "Equipment", long: "Equipment" }, background: { short: "Background", long: "Background" },
+  you: { short: "You", long: "You" }, class: { short: "Class", long: "Class & subclass" }, heritage: { short: "Heritage", long: "Heritage" }, traits: { short: "Traits", long: "Traits" },
+  numbers: { short: "Numbers", long: "Your numbers" }, equipment: { short: "Equipment", long: "Equipment" }, background: { short: "Look", long: "Look & background" },
   experiences: { short: "Experiences", long: "Experiences" }, cards: { short: "Domain cards", long: "Domain cards" }, connections: { short: "Connections", long: "Connections" },
 };

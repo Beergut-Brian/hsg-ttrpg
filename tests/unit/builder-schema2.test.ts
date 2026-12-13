@@ -36,7 +36,7 @@ describe("upgrade()", () => {
 
 describe("saves, imports and share links upgrade", () => {
   it("a schema 1 save in the browser reads as schema 2", () => {
-    const s = mem(), o = v1() as { id: string };
+    const s = mem(), o = v1() as unknown as { id: string };
     s.setItem(KEY, JSON.stringify({ [o.id]: o }));
     const c = readAll(s).characters[o.id]; expect(c.schema).toBe(2); expect(c.look.attitude).toBe("");
     expect(saveCharacter(c, s)).toBe(true); expect(JSON.parse(s.getItem(KEY)!)[o.id].schema).toBe(2);

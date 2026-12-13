@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { marlowe, newCharacter } from "../../lib/builder/character";
 import { deleteCharacter, duplicateCharacter, importText, listCharacters, readAll, saveCharacter } from "../../lib/builder/storage";
 import { getClass, getSubclass } from "../../lib/builder/data";
+import { dataUrlToBlob, idbStore } from "../../lib/builder/portrait";
 import type { Character } from "../../lib/builder/types";
 import { Cite, GroupLabel, Intro, Reason, Row } from "./ui";
 import { Sv } from "./BuilderRoot";
@@ -25,14 +26,23 @@ export default function Start() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { refresh(); }, []);
 
-  const open = (c: Character) => router.push(`/builder/edit?c=${c.id}&step=class`); // a new or imported character starts at step 1
+  const open = (c: Character) => router.push(`/builder/edit?c=${c.id}&step=you`); // a new or imported character starts at step 1
   const create = (c: Character) => { if (!saveCharacter(c)) setMsg("This browser would not save the character. You can still build it; export the file to keep it."); open(c); };
+  /** The copy gets its own picture (stored under its own id), so deleting one never removes the other's. */
+  const duplicate = async (c: Character) => {
+    const copy = duplicateCharacter(c.id);
+    const blob = copy && c.portrait ? await idbStore.get(c.id) : null;
+    if (copy && blob && (await idbStore.put(copy.id, blob))) saveCharacter({ ...copy, portrait: copy.id });
+    refresh();
+  };
   const onFile = async (f: File | undefined) => {
     if (!f) return;
     const r = importText(await f.text());
     if (!r.ok) { setMsg(r.error); return; }
-    const c = { ...r.character, id: readAll().characters[r.character.id] ? newCharacter().id : r.character.id };
-    create(c);
+    const id = readAll().characters[r.character.id] ? newCharacter().id : r.character.id;
+    const blob = r.portraitData ? dataUrlToBlob(r.portraitData) : null;
+    const kept = blob ? await idbStore.put(id, blob) : false; // the picture is stored under the character's id
+    create({ ...r.character, id, portrait: kept ? id : null });
   };
 
   return (
@@ -54,9 +64,9 @@ export default function Start() {
               <div className="saved-actions hsg-opt__foot">
                 <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/sheet?c=${c.id}`}>Open<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
                 <Link className="bbtn hsg-btn hsg-btn--quiet" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "class"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
-                <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => { duplicateCharacter(c.id); refresh(); }}>Duplicate<span className="sr-only"> {c.name || "unnamed character"}</span></button>
+                <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void duplicate(c)}>Duplicate<span className="sr-only"> {c.name || "unnamed character"}</span></button>
                 {confirm === c.id ? (
-                  <><button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => { deleteCharacter(c.id); setConfirm(null); refresh(); }}>Delete for good</button>
+                  <><button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => { deleteCharacter(c.id); void idbStore.del(c.id); setConfirm(null); refresh(); }}>Delete for good</button>
                     <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => setConfirm(null)}>Keep</button></>
                 ) : <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => setConfirm(c.id)}>Delete<span className="sr-only"> {c.name || "unnamed character"}</span></button>}
               </div>
