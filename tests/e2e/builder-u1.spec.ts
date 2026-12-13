@@ -205,7 +205,7 @@ test.describe("U1 flow", () => {
     await input.fill("flamboyant, patched cloak");
     await chip("layered").click(); await expect(input).toHaveValue("flamboyant, patched cloak, layered");
     await chip("flamboyant").click(); await expect(input).toHaveValue("patched cloak, layered");
-    expect((await chip("tight").boundingBox())!.height).toBeGreaterThanOrEqual(40); // a tap target
+    expect((await chip("tight").boundingBox())!.height).toBeGreaterThanOrEqual(43.5); // a 44px tap target
     await page.getByTestId("look-eyes").getByRole("button", { name: "winter", exact: true }).click();
     await page.getByTestId("look-body").getByRole("button", { name: "tall", exact: true }).click();
     await shot(page, "look", true);

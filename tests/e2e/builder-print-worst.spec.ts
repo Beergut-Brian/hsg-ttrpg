@@ -43,7 +43,7 @@ for (const limit of [false, true]) test(`print: the longest feature text of ever
     const k = classes.find((c) => c.id === cid)!;
     const cs = by(cards.filter((c) => k.domains.includes(c.domain) && c.level === 1), (c) => c.summary.length).slice(0, sid === "school-of-knowledge" ? 3 : 2).map((c) => c.id);
     return {
-      schema: 1, id: `worst-${i}`, created: "2026-12-05T00:00:00.000Z", updated: "2026-12-05T00:00:00.000Z", name: txt(60, "Wolfgang-Maximilian"), pronouns: txt(30, "they/them/theirs"), description: txt(300, "A long-winded description"), level: 1,
+      schema: 2, portrait: null, look: { clothes: txt(60, "clothes"), eyes: txt(60, "eyes"), body: txt(60, "body"), skin: txt(60, "skin"), attitude: txt(60, "attitude") }, id: `worst-${i}`, created: "2026-12-05T00:00:00.000Z", updated: "2026-12-05T00:00:00.000Z", name: txt(60, "Wolfgang-Maximilian"), pronouns: txt(30, "they/them/theirs"), description: txt(300, "A long-winded description"), level: 1,
       classId: cid, subclassId: sid, featureChoices: { element: "water", "patron-name": txt(60, "Patron"), "patron-sphere": txt(40, "Sphere"), "companion-name": txt(60, "Companion"), "companion-kind": txt(60, "Kind") },
       ancestry: { kind: "mixed", label: txt(60, "Mixed"), first: longAnc.id, second: ancestries.find((a) => a.id !== longAnc.id)!.id, extra: txt(120, "also") }, communityId: longCom.id, adjectives: adjectiveRows.find((a) => a.communityId === longCom.id)!.adjectives, transformationId: process.env.NOTRANS ? null : longTrans.id,
       traits: { agility: 2, strength: 1, finesse: 1, instinct: 0, presence: 0, knowledge: -1 },
