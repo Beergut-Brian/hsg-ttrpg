@@ -110,12 +110,13 @@ export function StepYou({ c, set }: StepProps) {
     <>
       <Intro eyebrow="Begin your legend" title="Who are you?">A name and a face. Rules come next. Everything here can change later, and the name can wait until Review.</Intro>
       <div className="v-you">
-        <div className="v-you__side">
+        <div className="v-you__frame">
           {url ? (
             <div className="v-portrait hsg-cut" data-testid="portrait-frame"><img src={url} alt="Your portrait" width={280} height={280} /></div>
           ) : (
             <div className="v-portrait v-portrait--empty hsg-cut" data-testid="portrait-frame"><div><Sv id="duo" /><br />No portrait yet</div></div>
           )}
+        </div>
           <div className="v-portrait__btns">
             {url ? (
               <>
@@ -130,8 +131,7 @@ export function StepYou({ c, set }: StepProps) {
             )}
           </div>
           {fileInput(up, "Choose a portrait picture")}{fileInput(cam, "Take a portrait photo", "user")}
-        </div>
-        <div>
+        <div className="v-you__fields">
           <div className="hsg-formcard hsg-cut">
             <label className="fld" htmlFor="name"><span className="feat-k hsg-lbl">Name</span>
               <input id="name" className="inp" type="text" value={c.name} maxLength={MAX_NAME} placeholder="What do they call you?" onChange={(e) => set((x) => ({ ...x, name: e.target.value }))} /></label>

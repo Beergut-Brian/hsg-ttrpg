@@ -43,8 +43,8 @@ test.describe("limits", () => {
     await seed(page, full("lim-in", fill, { classId: "ranger", subclassId: "beastbound", communityId: "orderborne" }));
     const ml = async (url: string, sel: string) => { await page.goto(url); return page.locator(sel).first().getAttribute("maxlength"); };
     const e = (s: string) => `/builder/edit?c=lim-in&step=${s}`;
-    expect(await ml(e("background"), "#name")).toBe(String(R.MAX_NAME));
-    expect(await ml(e("background"), "#pronouns")).toBe(String(R.MAX_PRONOUNS));
+    expect(await ml(e("you"), "#name")).toBe(String(R.MAX_NAME));
+    expect(await ml(e("you"), "#pronouns")).toBe(String(R.MAX_PRONOUNS));
     expect(await ml(e("background"), "#description")).toBe(String(R.MAX_DESCRIPTION));
     expect(await ml(e("experiences"), "#exp-0")).toBe(String(R.MAX_EXPERIENCE_TEXT));
     await expect(page.getByText(`Up to ${R.MAX_EXPERIENCE_TEXT} characters.`).first()).toBeVisible();
@@ -79,7 +79,7 @@ test.describe("limits", () => {
     for (const id of ["lim-a", "lim-b"]) {
       await page.goto(`/builder/sheet?c=${id}`); await page.getByTestId("sheet").waitFor(); await check(`sheet ${id}`);
       if (SHOTS) { await page.screenshot({ path: path.join(SHOTS, `sheet-${id}-${w(page)}.png`), fullPage: true }); await page.screenshot({ path: path.join(SHOTS, `sheet-${id}-${w(page)}-first.png`) }); }
-      for (const s of ["class", "heritage", "equipment", "background", "experiences", "connections", "review"]) {
+      for (const s of ["you", "class", "heritage", "equipment", "background", "experiences", "connections", "review"]) {
         await page.goto(`/builder/edit?c=${id}&step=${s}`); await page.locator("#step-h").waitFor(); await check(`${id} step ${s}`);
         if (SHOTS && id === "lim-a" && ["background", "connections", "heritage", "review"].includes(s)) await page.screenshot({ path: path.join(SHOTS, `step-${s}-${id}-${w(page)}.png`), fullPage: true });
       }

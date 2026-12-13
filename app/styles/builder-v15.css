@@ -17,29 +17,17 @@
 .hsg-root .v-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13.5px;color:var(--hsg-muted)}
 .hsg-root .v-switch{width:38px;height:22px;border-radius:11px;background:var(--hsg-hope);position:relative;flex:none}
 .hsg-root .v-switch::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#1b1205}
-@media (min-width:1080px){.hsg-root .v-look{grid-template-columns:1fr 1fr}.hsg-root .v-look .v-wide{grid-column:1/-1}}
-.hsg-root .v-you{display:grid;gap:18px}
-@media (min-width:720px){.hsg-root .v-you{grid-template-columns:280px minmax(0,1fr);align-items:start;gap:28px}}
+.hsg-root .v-you{display:grid;gap:14px 16px;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"frame btns" "fields fields";align-items:start}
+@media (min-width:720px){.hsg-root .v-you{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"frame btns" "frame fields";gap:14px 28px}}
+.hsg-root .v-you__frame{grid-area:frame}
+.hsg-root .v-you__fields{grid-area:fields}
 .hsg-root .v-portrait{position:relative;--hsg-cut:var(--hsg-cut-lg);--hsg-bw:2px;--hsg-edge:rgba(242,198,109,.6);--hsg-fill:#130e29;padding:6px;width:180px;aspect-ratio:1}
 @media (min-width:720px){.hsg-root .v-portrait{width:280px}}
 .hsg-root .v-portrait img{display:block;width:100%;height:100%;object-fit:cover;clip-path:var(--hsg-cut-path)}
 .hsg-root .v-portrait--empty{display:grid;place-items:center;text-align:center;color:var(--hsg-dim);font-size:13px}
-.hsg-root .v-portrait__btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hsg-root .v-portrait__btns{grid-area:btns;display:flex;flex-direction:column;flex-wrap:wrap;gap:8px;align-self:center}
+@media (min-width:720px){.hsg-root .v-portrait__btns{flex-direction:row;align-self:end}}
 .hsg-root .v-portrait__btns .hsg-btn{min-height:44px}
-.hsg-root .v-you__side{display:flex;gap:16px;align-items:flex-start}
-.hsg-root .v-you__side .v-portrait__btns{flex-direction:column;margin-top:0}
-@media (min-width:720px){.hsg-root .v-you__side{display:block}.hsg-root .v-you__side .v-portrait__btns{flex-direction:row;margin-top:12px}}
-.hsg-root .v-signline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px;border:1px dashed rgba(184,166,247,.45);border-radius:var(--hsg-radius);font-size:13.5px;color:var(--hsg-muted);background:rgba(184,166,247,.05)}
-.hsg-root .v-signline a{color:var(--hsg-fear-hi)}
-/* dock header: portrait and name */
-.hsg-root .v-who{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
-.hsg-root .v-who img,.hsg-root .v-who .v-ph{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--hsg-hope);flex:none;background:#130e29}
-.hsg-root .v-who b{display:block;font:400 20px/1.1 var(--hsg-font-display);color:var(--hsg-text)}
-.hsg-root .v-who span{display:block;font-size:12.5px;color:var(--hsg-muted);margin-top:2px}
-.hsg-root .v-thumbs{display:flex;gap:8px;margin-top:12px}
-.hsg-root .v-thumbs img{width:64px;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
-.hsg-root .v-sumlbl{display:block;font:500 10.5px/1 var(--hsg-font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--hsg-muted);margin-top:14px}
-@media (max-width:1079px){.hsg-root .v-who,.hsg-root .v-thumbs,.hsg-root .v-sumlbl{display:none}}
 /* ---------- 9. Dialogs: crop sheet, card viewer, import ---------- */
 .hsg-root .v-scrim{position:fixed;inset:0;z-index:50;background:rgba(8,6,18,.78);backdrop-filter:blur(2px);display:grid;place-items:center;padding:0}
 .hsg-root .v-dialog{--hsg-cut:var(--hsg-cut-lg);--hsg-bw:1px;--hsg-edge:#6b5aa8;--hsg-fill:linear-gradient(160deg,#211947,#16112f 70%);width:min(560px,100vw);max-height:100vh;overflow:auto;padding:18px 18px 20px;position:relative}
@@ -75,7 +63,6 @@
 .hsg-root [class^="v-"] > svg,.hsg-root [class*=" v-"] > svg,.hsg-root .hsg-btn > svg,.hsg-root .v-chip > svg{width:16px;height:16px;flex:none}
 .hsg-root .v-portrait--empty svg{width:32px;height:32px;margin-bottom:6px}
 .hsg-root .v-sent > svg{width:20px;height:20px;color:var(--hsg-hope)}
-.hsg-root .v-signline > svg{color:var(--hsg-hope)}
 /* 10 steps now (You is new): one more column in the gem row */
 .hsg-root .hsg-steps{grid-template-columns:repeat(10,minmax(0,1fr))}
 .hsg-root .v-suggest li b{flex:none}

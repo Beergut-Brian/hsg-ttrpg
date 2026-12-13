@@ -37,8 +37,8 @@ async function seed(page: Page) {
   { // every test has its own browser storage, so each makes its own character
     await page.goto("/builder");
     await page.getByRole("button", { name: /Load the book’s example/ }).click();
-    await page.waitForURL(/step=class/);
-    base = page.url().replace(/step=class.*/, "step=");
+    await page.waitForURL(/step=you/);
+    base = page.url().replace(/step=you.*/, "step=");
   }
   await page.goto(base + "class");
   await page.getByRole("heading", { name: "Choose a class" }).waitFor();

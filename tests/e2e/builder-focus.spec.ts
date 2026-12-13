@@ -5,8 +5,8 @@ test("Tab order on every builder screen: visible, ringed, in reading order, no t
   test.setTimeout(240_000);
   await page.goto("/builder");
   await page.getByRole("button", { name: /Load the book’s example/ }).click();
-  await page.waitForURL(/step=class/);
-  const base = page.url().replace(/step=class.*/, "step=");
+  await page.waitForURL(/step=you/);
+  const base = page.url().replace(/step=you.*/, "step=");
   const bad: string[] = [];
   const walk = async (name: string) => {
     await page.locator("#step-h, h1").first().waitFor();
@@ -34,7 +34,7 @@ test("Tab order on every builder screen: visible, ringed, in reading order, no t
     // (the desktop sheet lays out in columns like the paper sheet, so its order runs down one column, then the next)
     if (!name.endsWith("sheet")) for (let i = 1; i < body.length; i++) if (body[i].top < body[i - 1].top - 40 && body[i].top > 250) bad.push(`${name}: out of reading order, ${body[i - 1].key} (y ${Math.round(body[i - 1].top)}) then ${body[i].key} (y ${Math.round(body[i].top)})`);
   };
-  for (const s of ["class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
+  for (const s of ["you", "class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
     await page.goto(base + s); await walk(`${info.project.name} ${s}`);
   }
   await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, "")); await page.getByTestId("sheet").waitFor(); await walk(`${info.project.name} sheet`);

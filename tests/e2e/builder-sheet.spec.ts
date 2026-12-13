@@ -20,6 +20,8 @@ async function assignTraits(page: Page, vals: Record<string, string>) {
 async function startNew(page: Page) {
   await page.goto("/builder");
   await page.getByRole("button", { name: "New character" }).click();
+  await expect(page.getByRole("heading", { name: "Who are you?" })).toBeVisible(); // v1.5: the new flow opens on You
+  await page.getByRole("button", { name: /^Next: Class/ }).click();
   await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
 }
 
@@ -51,10 +53,18 @@ async function warlock15(page: Page) {
 }
 const check = (page: Page, name: string | RegExp) => page.getByRole("checkbox", { name });
 
+/** Client-side jump through the crumb's step menu (a reload would lose an unsaved character). */
+async function viaMenu(page: Page, n: number) {
+  await page.locator(".hsg-crumb__step").click();
+  await page.getByRole("button", { name: new RegExp(`^${n}\\.`) }).click();
+}
 async function steps6to9(page: Page, name: string, cards: [string, string], exps: [string, string]) {
-  await expect(page.getByRole("heading", { name: "Background" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Look & background" })).toBeVisible();
+  await viaMenu(page, 1); // name and pronouns live on the You step now
   await page.getByLabel("Name", { exact: true }).fill(name);
   await page.getByLabel("Pronouns").fill("they/them");
+  await viaMenu(page, 7);
+  await expect(page.getByRole("heading", { name: "Look & background" })).toBeVisible();
   await page.getByLabel("Your answer to question 1").fill("I carried the wrong person out.");
   await page.getByRole("button", { name: "Write my own question 2" }).click();
   await page.getByLabel("Your own question 2").fill("Where did the rope come from?");
@@ -144,7 +154,7 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     // import it back from the start screen: a second saved character with the same sheet
     await page.goto("/builder");
     await page.locator('input[type="file"]').setInputFiles(file);
-    await expect(page).toHaveURL(/\/builder\/edit\?c=.+&step=class/);
+    await expect(page).toHaveURL(/\/builder\/edit\?c=.+&step=you/);
     await page.goto("/builder");
     await expect(page.getByTestId("saved").getByRole("heading", { name: "Brannoch Vale" })).toHaveCount(2);
     const href = await page.getByRole("link", { name: /^Edit/ }).first().getAttribute("href"); // Open goes to the sheet; Edit to the steps
@@ -227,7 +237,7 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
   test("review shows a missing choice in red and blocks the sheet; the fix link goes to the step", async ({ page }) => {
     await startNew(page);
     await radio(page, /^Guardian/).click(); await page.getByRole("radio", { name: "Stalwart" }).click();
-    await page.goto(page.url().replace("step=class", "step=review"));
+    await page.goto(page.url().replace(/step=\w+/, "step=review"));
     await expect(page.getByRole("heading", { name: "Review" })).toBeVisible();
     await expect(page.getByTestId("review-errors")).toContainText("Choose an ancestry");
     await expect(page.getByRole("link", { name: "View sheet" })).toHaveAttribute("aria-disabled", "true");
@@ -240,6 +250,7 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     await page.goto("/builder");
     await page.getByRole("button", { name: "New character" }).click();
     await expect(page.getByRole("alert").filter({ hasText: "would not save" })).toBeVisible();
+    await page.getByRole("button", { name: /^Next: Class/ }).click();
     await radio(page, /^Guardian/).click();
     await expect(page.getByText("Not saved in this browser: export the file to keep it.")).toBeVisible();
     await shot(page, "storage-blocked", false);
@@ -248,13 +259,13 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
   test("homebrew entries (an item and a note) change nothing else on the sheet's first page", async ({ page }) => {
     await page.goto("/builder");
     await page.getByRole("button", { name: /Load the book’s example/ }).click();
-    await page.waitForURL(/step=class/);
+    await page.waitForURL(/step=you/);
     const edit = page.url(), sheet = edit.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=.*/, "");
     const firstPage = async () => { await page.goto(sheet); await page.getByTestId("sheet").waitFor(); return page.locator("#p1").evaluate((el) => { const c = el.cloneNode(true) as HTMLElement; c.querySelectorAll(".inv").forEach((n) => n.remove()); return (c.textContent ?? "").replace(/\s+/g, " "); }); };
     const before = await firstPage();
-    await page.goto(edit.replace("step=class", "step=equipment"));
+    await page.goto(edit.replace("step=you", "step=equipment"));
     await page.getByLabel("Item or note").fill("Star chart +3 Evasion"); await page.getByRole("button", { name: "Add homebrew item" }).click();
-    await page.goto(edit.replace("step=class", "step=connections"));
+    await page.goto(edit.replace("step=you", "step=connections"));
     await page.getByLabel("Note", { exact: true }).fill("Armor +5 and 20 more HP"); await page.getByRole("button", { name: "Add homebrew note" }).click();
     await page.waitForTimeout(500);
     const after = await firstPage();
@@ -314,8 +325,8 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("blocked", "QuotaExceededError"); }; });
     await page.goto("/builder");
     await page.getByRole("button", { name: /Load the book’s example/ }).click();
-    await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
-    for (let i = 0; i < 9; i++) await next(page).click(); // client-side only: a reload would lose the unsaved character
+    await expect(page.getByRole("heading", { name: "Who are you?" })).toBeVisible();
+    for (let i = 0; i < 10; i++) await next(page).click(); // client-side only: a reload would lose the unsaved character
     await expect(page.getByRole("heading", { name: "Review" })).toBeVisible();
     await page.getByRole("link", { name: "View sheet" }).click();
     await expect(page.getByRole("heading", { name: "Marlowe Fairwind" })).toBeVisible();
@@ -332,6 +343,8 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     await page.goto("/builder");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.getByRole("button", { name: "New character" }).click();
+    await expect(page.getByRole("heading", { name: "Who are you?" })).toBeVisible(); // v1.5: the new flow opens on You
+    await page.getByRole("button", { name: /^Next: Class/ }).click();
     await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
     await radio(page, /^Guardian/).click();
     await expect(page.getByText("Not saved in this browser: export the file to keep it.")).toBeVisible();
@@ -342,7 +355,7 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     const maker = await browser.newContext({ baseURL });
     await maker.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL }).catch(() => {});
     const mp = await maker.newPage();
-    await mp.goto("/builder"); await mp.getByRole("button", { name: /Load the book’s example/ }).click(); await mp.waitForURL(/step=class/);
+    await mp.goto("/builder"); await mp.getByRole("button", { name: /Load the book’s example/ }).click(); await mp.waitForURL(/step=you/);
     const url = mp.url().replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=.*/, "");
     await mp.goto(url);
     await mp.getByRole("button", { name: "Share link" }).click();
@@ -422,6 +435,10 @@ async function pickRadio(page: Page, name: string | RegExp) {
 test("keyboard only: a Guardian from the start screen to the sheet", async ({ page }) => {
   await page.goto("/builder");
   await key(page, page.getByRole("button", { name: "New character" }), "Enter");
+  await expect(page.getByRole("heading", { name: "Who are you?" })).toBeFocused();
+  await key(page, page.getByLabel("Name", { exact: true }), "Tab"); await page.keyboard.press("Shift+Tab");
+  await page.keyboard.type("Keys McTab");
+  await key(page, next(page), "Enter");
   await expect(page.getByRole("heading", { name: "Choose a class" })).toBeFocused();
   await pickRadio(page, /^Guardian/);
   await tabTo(page, page.getByRole("radio", { name: "Stalwart" })); await page.keyboard.press("Space");
@@ -438,9 +455,7 @@ test("keyboard only: a Guardian from the start screen to the sheet", async ({ pa
   await pickRadio(page, /^Mace/); await pickRadio(page, /^Round Shield/); await pickRadio(page, /^Leather Armor/);
   await pickRadio(page, /Minor Health Potion/); await pickRadio(page, /a totem from your mentor/i);
   await key(page, next(page), "Enter");
-  await expect(page.getByRole("heading", { name: "Background" })).toBeFocused();
-  await key(page, page.getByLabel("Name", { exact: true }), "Tab"); await page.keyboard.press("Shift+Tab");
-  await page.keyboard.type("Keys McTab");
+  await expect(page.getByRole("heading", { name: "Look & background" })).toBeFocused();
   await key(page, next(page), "Enter");
   await expect(page.getByRole("heading", { name: "Experiences" })).toBeFocused();
   await tabTo(page, page.getByLabel(/^Experience 1/)); await page.keyboard.type("Night Porter");

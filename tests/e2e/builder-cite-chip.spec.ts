@@ -82,7 +82,7 @@ test.describe("cite chip", () => {
     const w = info.project.name === "phone-390" ? "390" : "1440";
     await seed(page);
     const snap = async (name: string) => { await page.waitForTimeout(150); await page.screenshot({ path: path.join(OUT!, `${name}-${w}.png`), fullPage: true }); await page.screenshot({ path: path.join(OUT!, `${name}-${w}-first.png`) }); };
-    for (const s of ["class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
+    for (const s of ["you", "class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
       await page.goto(`/builder/edit?c=cc1&step=${s}`); await page.locator("#step-h").waitFor(); await snap(`step-${s}`);
     }
     await page.goto("/builder/sheet?c=cc1"); await page.getByTestId("sheet").waitFor(); await snap("sheet");

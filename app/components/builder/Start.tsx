@@ -63,7 +63,7 @@ export default function Start() {
             <Row key={c.id} h="h2" name={c.name || "Unnamed character"} meta={summary(c)}>
               <div className="saved-actions hsg-opt__foot">
                 <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/sheet?c=${c.id}`}>Open<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
-                <Link className="bbtn hsg-btn hsg-btn--quiet" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "class"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
+                <Link className="bbtn hsg-btn hsg-btn--quiet" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "you"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
                 <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void duplicate(c)}>Duplicate<span className="sr-only"> {c.name || "unnamed character"}</span></button>
                 {confirm === c.id ? (
                   <><button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => { deleteCharacter(c.id); void idbStore.del(c.id); setConfirm(null); refresh(); }}>Delete for good</button>

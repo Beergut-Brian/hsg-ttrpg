@@ -4,15 +4,15 @@ import { expect, test } from "@playwright/test";
 async function marlowe(page: import("@playwright/test").Page) {
   await page.goto("/builder");
   await page.getByRole("button", { name: /Load the book’s example/ }).click();
-  await page.waitForURL(/step=class/);
-  return page.url().replace(/step=class.*/, "step=");
+  await page.waitForURL(/step=you/);
+  return page.url().replace(/step=you.*/, "step=");
 }
 
 test("touch targets are at least 44px on the phone, on every step", async ({ page }, info) => {
   test.skip(info.project.name !== "phone-390", "phone only");
   const base = await marlowe(page);
   const small: string[] = [];
-  for (const s of ["class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
+  for (const s of ["you", "class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
     await page.goto(base + s); await page.locator("#step-h").waitFor();
     const found = await page.evaluate(() => {
       const out: string[] = [];

@@ -21,6 +21,8 @@ const stat = async (page: Page) => {
 async function startNew(page: Page) {
   await page.goto("/builder");
   await page.getByRole("button", { name: "New character" }).click();
+  await expect(page.getByRole("heading", { name: "Who are you?" })).toBeVisible(); // v1.5: the new flow opens on You
+  await page.getByRole("button", { name: /^Next: Class/ }).click();
   await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
 }
 async function assignTraits(page: Page, vals: Record<string, string>) {
@@ -41,7 +43,7 @@ test.describe("builder", () => {
     await expect(page.getByTestId("empty")).toBeVisible();
     await shot(page, test.info().project.name, "start-empty");
     await page.getByRole("button", { name: /Load the book’s example/ }).click();
-    await expect(page).toHaveURL(/\/builder\/edit\?c=.+&step=class/);
+    await expect(page).toHaveURL(/\/builder\/edit\?c=.+&step=you/);
     await page.goto("/builder");
     await expect(page.getByTestId("saved").getByRole("heading", { name: "Marlowe Fairwind", exact: true })).toBeVisible();
     await shot(page, test.info().project.name, "start-saved");
@@ -102,11 +104,11 @@ test.describe("builder", () => {
     await expect(bar.getByText("Stalwart", { exact: false }).first()).toBeVisible();
     await shot(page, p, "step5-why");
     await next(page).click();
-    await expect(page.getByRole("heading", { name: "Background" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Look & background" })).toBeVisible();
 
     // reload: the character is still there
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Background" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Look & background" })).toBeVisible();
     await expect(page.getByLabel("Sheet so far").locator(".sum-stats").first()).toContainText("8/15");
   });
 

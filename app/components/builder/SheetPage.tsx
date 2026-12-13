@@ -114,7 +114,7 @@ export default function SheetPage() {
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onShare()}>Share link</button>
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onExport()}>Export file</button>
           {shared ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onSaveCopy}>Save a copy in this browser</button>
-            : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(issues) ?? "class"}`}>Edit</Link>}
+            : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(issues) ?? "you"}`}>Edit</Link>}
         </div>
         <p className="sh-note hsg-note" role="status" data-testid="sheet-status">{msg}</p>
         {manual ? (

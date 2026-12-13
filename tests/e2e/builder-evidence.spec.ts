@@ -13,8 +13,9 @@ test("steps 1-5 with Marlowe", async ({ page }) => {
   const snap = async (name: string, full = false) => { await page.waitForTimeout(200); await page.screenshot({ path: path.join(OUT!, `${p}-${name}.png`), fullPage: full }); };
   await page.goto("/builder");
   await page.getByRole("button", { name: /Load the book’s example/ }).click();
-  await page.waitForURL(/step=class/);
-  const base = page.url().replace(/step=class/, "step=");
+  await page.waitForURL(/step=you/);
+  const base = page.url().replace(/step=you/, "step=");
+  await page.goto(base + "class");
   await page.getByRole("heading", { name: "Choose a class" }).waitFor();
   await snap("1-class"); await snap("1-class-full", true);
   for (const [n, s] of [["2-heritage", "heritage"], ["3-traits", "traits"], ["4-numbers", "numbers"], ["5-equipment", "equipment"]] as const) {

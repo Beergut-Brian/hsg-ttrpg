@@ -31,7 +31,7 @@ test.describe("open, edit and the address bar", () => {
     await snap(page, "saved-list");
     const open = page.getByRole("link", { name: "Open Marlowe Fairwind" }), edit = page.getByRole("link", { name: "Edit Marlowe Fairwind" });
     await expect(open).toHaveAttribute("href", "/builder/sheet?c=done1");
-    await expect(edit).toHaveAttribute("href", "/builder/edit?c=done1&step=class"); // complete: step 1
+    await expect(edit).toHaveAttribute("href", "/builder/edit?c=done1&step=you"); // complete: step 1
     await expect(page.getByRole("link", { name: "Edit Half Built" })).toHaveAttribute("href", "/builder/edit?c=half1&step=traits"); // first step with an error
     await open.click();
     await expect(page).toHaveURL(/\/builder\/sheet\?c=done1/);
@@ -39,7 +39,7 @@ test.describe("open, edit and the address bar", () => {
     await expect(page.getByTestId("unfinished")).toHaveCount(0);
     await page.goto("/builder");
     await page.getByRole("link", { name: "Edit Marlowe Fairwind" }).click();
-    await expect(page).toHaveURL(/\/builder\/edit\?c=done1&step=class/);
+    await expect(page).toHaveURL(/\/builder\/edit\?c=done1&step=you/);
     await page.goto("/builder");
     await page.getByRole("link", { name: "Edit Half Built" }).click();
     await expect(page).toHaveURL(/step=traits/);
@@ -90,7 +90,7 @@ test.describe("open, edit and the address bar", () => {
     await page.goto("/builder/sheet?c=done1");
     await expect.poll(() => hashOf(page)).toMatch(/^#s=/);
     const before = await hashOf(page);
-    await page.goto("/builder/edit?c=done1&step=background");
+    await page.goto("/builder/edit?c=done1&step=you");
     await page.locator("#name").fill("Marlowe the Changed");
     await page.waitForTimeout(600);
     await page.goto("/builder/sheet?c=done1");
@@ -130,7 +130,7 @@ test.describe("open, edit and the address bar", () => {
 
   test("another browser: an edit URL and a bare sheet ?c= link give a clear page, not a dead end", async ({ page }) => {
     const { ctx, p } = await fresh(page);
-    await p.goto("/builder/edit?c=elsewhere&step=class");
+    await p.goto("/builder/edit?c=elsewhere&step=you");
     await expect(p.getByRole("heading", { name: "Character not found" })).toBeVisible();
     await expect(p.getByText("This character lives in someone else’s browser. Ask them for the Share link (on their sheet page).")).toBeVisible();
     await snap(p, "message-edit");

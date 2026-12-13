@@ -58,10 +58,13 @@ test.describe("L1C", () => {
     await expect(box.getByRole("button", { name: /Use suggested/ })).toHaveCount(0);
   });
 
-  test("equipment step shows the guide's gear only as a hint, nothing is filled", async ({ page }) => {
+  test("equipment step shows the guide's gear as a caption and fills nothing until the button is used", async ({ page }) => {
     await seed(page, mk("b2", { primaryId: null, armorId: null }));
     await page.goto("/builder/edit?c=b2&step=equipment");
-    await expect(page.getByTestId("gear-hint")).toContainText("Rapier, with a Small Dagger, and Gambeson Armor");
+    await expect(page.getByTestId("gear-hint")).toContainText("From the Bard class guide");
+    await expect(page.getByTestId("gear-suggest")).toContainText("Rapier");
+    await expect(page.getByTestId("gear-suggest")).toContainText("Small Dagger");
+    await expect(page.getByTestId("gear-suggest")).toContainText("Gambeson Armor");
     await expect(page.getByRole("radio", { name: /^Rapier/ })).toHaveAttribute("aria-checked", "false");
     await expect(page.getByRole("radio", { name: /^Gambeson Armor/ })).toHaveAttribute("aria-checked", "false");
     await shot(page, "equipment-hint");

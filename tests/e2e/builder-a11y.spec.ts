@@ -27,10 +27,10 @@ test("axe finds no violations on any builder screen", async ({ page }, info) => 
   await page.goto("/builder");
   await scan("start");
   await page.getByRole("button", { name: /Load the book’s example/ }).click();
-  await page.waitForURL(/step=class/);
-  const base = page.url().replace(/step=class.*/, "step=");
+  await page.waitForURL(/step=you/);
+  const base = page.url().replace(/step=you.*/, "step=");
   await scan("start (with a saved character)").catch(() => {});
-  for (const s of ["class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
+  for (const s of ["you", "class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
     await page.goto(base + s); await page.locator("#step-h").waitFor();
     await scan(`step ${s}`);
   }
