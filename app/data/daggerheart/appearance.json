@@ -1,0 +1,574 @@
+{
+  "shared": {
+    "eyes": [
+      "carnations",
+      "earth",
+      "endless ocean",
+      "fire",
+      "ivy",
+      "lilacs",
+      "night",
+      "seafoam",
+      "winter"
+    ],
+    "body": [
+      "broad",
+      "carved",
+      "curvy",
+      "lanky",
+      "rotund",
+      "short",
+      "stocky",
+      "tall",
+      "thin",
+      "tiny",
+      "toned"
+    ],
+    "skin": [
+      "ashes",
+      "clover",
+      "falling snow",
+      "fine sand",
+      "obsidian",
+      "rose",
+      "sapphire",
+      "wisteria"
+    ],
+    "src": {
+      "guide": "Class guide",
+      "pdf": 2
+    }
+  },
+  "classes": [
+    {
+      "classId": "bard",
+      "lists": {
+        "clothes": [
+          "extravagant",
+          "fancy",
+          "loud",
+          "oversized",
+          "ragged",
+          "sleek",
+          "wild"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a barkeep",
+          "a magician",
+          "a ringmaster",
+          "a rock star",
+          "a swashbuckler"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 2
+      }
+    },
+    {
+      "classId": "druid",
+      "lists": {
+        "clothes": [
+          "camouflaged",
+          "grown",
+          "loose",
+          "natural",
+          "patchwork",
+          "regal",
+          "scraps"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a firecracker",
+          "a fox",
+          "a guide",
+          "a hippie",
+          "a witch"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 6
+      }
+    },
+    {
+      "classId": "guardian",
+      "lists": {
+        "clothes": [
+          "casual",
+          "intricate",
+          "loose",
+          "padded",
+          "royal",
+          "tactical",
+          "weathered"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a captain",
+          "a caretaker",
+          "an elephant",
+          "a general",
+          "a wrestler"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 8
+      }
+    },
+    {
+      "classId": "ranger",
+      "lists": {
+        "clothes": [
+          "flowing",
+          "muted",
+          "natural",
+          "stained",
+          "tactical",
+          "tight",
+          "woven"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a child",
+          "a ghost",
+          "a survivalist",
+          "a teacher",
+          "a watchdog"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 11
+      }
+    },
+    {
+      "classId": "rogue",
+      "lists": {
+        "clothes": [
+          "clean",
+          "dark",
+          "inconspicuous",
+          "leather",
+          "scary",
+          "tactical",
+          "tight"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a bandit",
+          "a con artist",
+          "a gambler",
+          "a mob boss",
+          "a pirate"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 13
+      }
+    },
+    {
+      "classId": "seraph",
+      "lists": {
+        "clothes": [
+          "glowing",
+          "rippling",
+          "ornate",
+          "tight",
+          "modest",
+          "strange",
+          "natural"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "an angel",
+          "a doctor",
+          "an evangelist",
+          "a monk",
+          "a priest"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 15
+      }
+    },
+    {
+      "classId": "sorcerer",
+      "lists": {
+        "clothes": [
+          "always moving",
+          "flamboyant",
+          "inconspicuous",
+          "layered",
+          "ornate",
+          "tight"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a celebrity",
+          "a commander",
+          "a politician",
+          "a prankster",
+          "a wolf in sheep’s clothing"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 17
+      }
+    },
+    {
+      "classId": "warrior",
+      "lists": {
+        "clothes": [
+          "bold",
+          "patched",
+          "reinforced",
+          "royal",
+          "sleek",
+          "sparing",
+          "weathered"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "a bull",
+          "a dedicated soldier",
+          "a gladiator",
+          "a hero",
+          "a hired hand"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 19
+      }
+    },
+    {
+      "classId": "wizard",
+      "lists": {
+        "clothes": [
+          "beautiful",
+          "clean",
+          "common",
+          "flowing",
+          "layered",
+          "patchwork",
+          "tight"
+        ],
+        "eyes": [
+          "carnations",
+          "earth",
+          "endless ocean",
+          "fire",
+          "ivy",
+          "lilacs",
+          "night",
+          "seafoam",
+          "winter"
+        ],
+        "body": [
+          "broad",
+          "carved",
+          "curvy",
+          "lanky",
+          "rotund",
+          "short",
+          "stocky",
+          "tall",
+          "thin",
+          "tiny",
+          "toned"
+        ],
+        "skin": [
+          "ashes",
+          "clover",
+          "falling snow",
+          "fine sand",
+          "obsidian",
+          "rose",
+          "sapphire",
+          "wisteria"
+        ],
+        "attitude": [
+          "an eccentric",
+          "a librarian",
+          "a lit fuse",
+          "a philosopher",
+          "a professor"
+        ]
+      },
+      "src": {
+        "guide": "Class guide",
+        "pdf": 21
+      }
+    }
+  ]
+}

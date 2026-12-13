@@ -58,9 +58,10 @@ export interface ConnectionEntry { character: string; question: string; answer: 
 export const LOOK_KEYS = ["clothes", "eyes", "body", "skin", "attitude"] as const;
 export type LookKey = (typeof LOOK_KEYS)[number];
 export type Look = Record<LookKey, string>;
-/** One class's printed Look word lists (appearance.json). Null lists mean the guide prints none (the H&F classes' Clothes and Attitude). */
-export interface AppearanceRec { classId: string; lists: Record<LookKey, string[]>; src: GuideSrc | null }
-export interface AppearanceFile { shared: Record<"eyes" | "body" | "skin", string[]>; sharedSrc: GuideSrc; classes: AppearanceRec[] }
+/** One core class's printed Look word lists, in book order (appearance.json, from the class guide page `src`). */
+export interface AppearanceRec { classId: string; lists: Record<LookKey, string[]>; src: GuideSrc }
+/** `shared`: Eyes, Body and Skin are printed identically on every guide page; the four Hope & Fear classes (no guide) offer these. */
+export interface AppearanceFile { shared: Record<"eyes" | "body" | "skin", string[]> & { src: GuideSrc }; classes: AppearanceRec[] }
 
 export interface Character {
   schema: 2; id: string; created: string; updated: string;

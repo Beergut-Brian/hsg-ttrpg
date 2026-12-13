@@ -9,8 +9,9 @@ import questionsJson from "../../data/daggerheart/questions.json";
 import transformationsJson from "../../data/daggerheart/transformations.json";
 import suggestedJson from "../../data/daggerheart/suggested-traits.json";
 import adjectivesJson from "../../data/daggerheart/community-adjectives.json";
+import appearanceJson from "../../data/daggerheart/appearance.json";
 import versionJson from "../../data/daggerheart/version.json";
-import type { CommunityAdjectivesRec, SuggestedTraitsRec, TransformationRec, AncestryRec, ArmorRec, ClassRec, CommunityRec, DomainCardRec, QuestionRec, SubclassRec, WeaponRec } from "./types";
+import type { AppearanceFile, CommunityAdjectivesRec, GuideSrc, LookKey, SuggestedTraitsRec, TransformationRec, AncestryRec, ArmorRec, ClassRec, CommunityRec, DomainCardRec, QuestionRec, SubclassRec, WeaponRec } from "./types";
 
 export const CLASSES = classesJson as unknown as ClassRec[];
 export const SUBCLASSES = subclassesJson as unknown as SubclassRec[];
@@ -23,6 +24,7 @@ export const QUESTIONS = questionsJson as unknown as QuestionRec[];
 export const TRANSFORMATIONS = transformationsJson as unknown as TransformationRec[];
 export const SUGGESTED_TRAITS = suggestedJson as unknown as SuggestedTraitsRec[];
 export const COMMUNITY_ADJECTIVES = adjectivesJson as unknown as CommunityAdjectivesRec[];
+export const APPEARANCE = appearanceJson as unknown as AppearanceFile;
 export const DATA_VERSION: string = versionJson.dataVersion;
 
 const by = <T extends { id: string }>(l: T[]) => new Map(l.map((x) => [x.id, x]));
@@ -47,3 +49,11 @@ export const getSuggested = (classId: string | null | undefined) => (classId ? S
 export const adjectivesOf = (communityId: string | null | undefined): string[] => COMMUNITY_ADJECTIVES.find((a) => a.communityId === communityId)?.adjectives ?? [];
 /** The adjective at a d6 roll (1-6), book order. */
 export const adjectiveForRoll = (communityId: string | null | undefined, roll: number): string | null => adjectivesOf(communityId)[roll - 1] ?? null;
+
+/** Look suggestion words for a class. A core class has its guide page's five lists. The Hope & Fear classes have no guide: Clothes and Attitude are empty (free text), and Eyes, Body and Skin are the shared lists, marked `shared`. */
+export function getLookWords(classId: string | null | undefined): { lists: Record<LookKey, string[]>; src: GuideSrc; shared: boolean } {
+  const g = APPEARANCE.classes.find((a) => a.classId === classId);
+  if (g) return { lists: g.lists, src: g.src, shared: false };
+  const s = APPEARANCE.shared;
+  return { lists: { clothes: [], eyes: s.eyes, body: s.body, skin: s.skin, attitude: [] }, src: s.src, shared: true };
+}
