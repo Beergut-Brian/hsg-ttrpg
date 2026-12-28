@@ -13,6 +13,7 @@ import { choicesLeft, firstIncompleteStep, validate } from "../../lib/builder/va
 import { citeOf } from "../../lib/builder/cite";
 import type { Character, Src } from "../../lib/builder/types";
 import Sheet from "./Sheet";
+import { usePortraitUrl } from "./StepYou";
 import { Reason } from "./ui";
 import { Sv } from "./BuilderRoot";
 
@@ -55,6 +56,7 @@ export default function SheetPage() {
   const c = load.state === "ok" ? load.c : null;
   const d = useMemo(() => (c ? derive(c) : null), [c]);
   const issues = useMemo(() => (c ? validate(c) : []), [c]);
+  const portraitUrl = usePortraitUrl(c?.id ?? "", load.state === "ok" && !load.shared ? c?.portrait ?? null : null);
 
   // Keep the address bar shareable: a saved character's sheet URL carries its own #s= copy, refreshed when the character changes.
   // history.replaceState, so no new history entry; copying the address bar then works like the Share link in another browser.
@@ -129,7 +131,7 @@ export default function SheetPage() {
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onReport()}>Copy report</button>
         </details>
       </div>
-      <Sheet c={c} d={d} h1Ref={h1} />
+      <Sheet c={c} d={d} h1Ref={h1} portraitUrl={portraitUrl} />
     </>
   );
 }

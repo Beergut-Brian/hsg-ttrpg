@@ -203,3 +203,25 @@
 .hsg-root .v-choices .v-chipset .v-chip{cursor:pointer}
 @media (max-width:719px){.hsg-root .v-stances{grid-template-columns:1fr 1fr}}
 .hsg-root .v-panel>section{display:contents}
+/* the plate lies over the picture: clicks on it fall through to the tile, except on its name and cite chip */
+.hsg-root .v-tile__plate{pointer-events:none}
+.hsg-root .v-tile__plate h3,.hsg-root .v-tile__plate a{pointer-events:auto}
+/* "Sheet so far": the name and portrait on top, the picked domain cards below (open panel and desktop column; the phone mini-bar stays numbers only) */
+.hsg-root .v-who{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.hsg-root .v-who img,.hsg-root .v-who .v-ph{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--hsg-hope);flex:none;background:#130e29;display:grid;place-items:center}
+.hsg-root .v-who .v-ph svg{width:26px;height:26px}
+.hsg-root .v-who b{display:block;font:400 20px/1.1 var(--hsg-font-display);color:var(--hsg-text);overflow-wrap:anywhere}
+.hsg-root .v-who span{display:block;font-size:12.5px;color:var(--hsg-muted);margin-top:2px}
+.hsg-root .v-thumbs{display:flex;gap:8px;margin:10px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.hsg-root .v-thumbs img,.hsg-root .v-thumbs .v-missing{width:64px;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.4);height:auto}
+.hsg-root .v-thumbs .v-missing{padding:4px}
+.hsg-root .v-thumbs .v-missing__name{display:none}
+.hsg-root .v-sumlbl{display:block;font:500 10.5px/1 var(--hsg-font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--hsg-muted);margin-top:14px}
+/* the sheet on screen: portrait in the medal, card images above the text cards. Print is unchanged: the medal is hidden there already, the strip is hidden here. */
+.hsg-root .v-medal{width:96px;height:96px;margin:0 auto 12px}
+@media (min-width:720px){.hsg-root .v-medal{width:120px;height:120px}}
+.hsg-root .v-sheetcards{list-style:none;margin:0 0 14px;padding:0;display:flex;gap:12px;flex-wrap:wrap}
+.hsg-root .v-sheetcard{position:relative;width:140px}
+.hsg-root .v-sheetcard img,.hsg-root .v-sheetcard .v-missing{display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.hsg-root .v-sheetcard .v-zoom{right:4px;bottom:4px}
+@media print{.hsg-root .v-sheetcards,.hsg-root .v-medal,.hsg-root .v-scrim{display:none!important}}

@@ -1,6 +1,10 @@
 "use client";
 import { useState } from "react";
-import type { Derived } from "../../lib/builder/types";
+import type { Character, Derived } from "../../lib/builder/types";
+import { cardArt } from "../../lib/builder/art";
+import { getCard, getClass, getSubclass } from "../../lib/builder/data";
+import { ArtImage } from "./art";
+import { usePortraitUrl } from "./StepYou";
 import { Sv } from "./BuilderRoot";
 import { WhyRows } from "./steps";
 import { TRAITS } from "../../lib/builder/rules";
@@ -12,7 +16,32 @@ const spoken = (n: number) => (n > 0 ? `plus ${n}` : n < 0 ? `minus ${-n}` : "ze
 type Why = { key: keyof Derived["why"]; label: string; v: string };
 
 /** Sticky "Sheet so far" dock (phone and tablet) / right-hand panel (from 1080px). Children render the Back / Next row. */
-export default function SummaryBar({ d, showArmor, children, error }: { d: Derived; showArmor: boolean; children: React.ReactNode; error?: React.ReactNode }) {
+/** The name and portrait at the top of the open panel, and the picked domain cards at its bottom. The phone mini-bar stays numbers only. */
+function Who({ c }: { c: Character }) {
+  const url = usePortraitUrl(c.id, c.portrait), cls = getClass(c.classId), sub = getSubclass(c.subclassId);
+  return (
+    <div className="v-who" data-testid="sum-who">
+      {/* the player's own photo behind an object URL */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {url ? <img src={url} alt="" width={56} height={56} data-testid="sum-portrait" /> : <span className="v-ph" aria-hidden="true"><Sv id="duo" /></span>}
+      <div><b data-testid="sum-name">{c.name.trim() || "Unnamed"}</b>{cls ? <span>{cls.name}{sub ? ` · ${sub.name}` : ""}</span> : null}</div>
+    </div>
+  );
+}
+function PickedCards({ c }: { c: Character }) {
+  const cards = c.domainCardIds.map(getCard).filter((k): k is NonNullable<typeof k> => !!k);
+  if (!cards.length) return null;
+  return (
+    <div data-testid="sum-cards">
+      <span className="v-sumlbl" id="sum-cards-l">Domain cards</span>
+      <ul className="v-thumbs" aria-labelledby="sum-cards-l">
+        {cards.map((k) => { const a = cardArt("domain-card", k.id); return <li key={k.id}>{a ? <ArtImage file={a.mini} alt={a.alt} sigil="star" label={k.name} /> : <span className="v-sumlbl">{k.name}</span>}</li>; })}
+      </ul>
+    </div>
+  );
+}
+
+export default function SummaryBar({ c, d, showArmor, showCards, children, error }: { c: Character; d: Derived; showArmor: boolean; showCards: boolean; children: React.ReactNode; error?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [why, setWhy] = useState<keyof Derived["why"] | null>(null);
   const thr = showArmor ? `${d.thrMajor}/${d.thrSevere}` : "–";
@@ -41,6 +70,7 @@ export default function SummaryBar({ d, showArmor, children, error }: { d: Deriv
           </button>
         </div>
         <div className="sum-panel hsg-sum__panel" id="sum-panel">
+          <Who c={c} />
           <dl className="hsg-tiles">
             {stats.map((s) => {
               const none = s.v === "–";
@@ -64,6 +94,7 @@ export default function SummaryBar({ d, showArmor, children, error }: { d: Deriv
               );
             })}
           </ul>
+          {showCards ? <PickedCards c={c} /> : null}
           {!showArmor ? <p className="sh-note sum-later">Armor and thresholds appear after Equipment (step 6).</p> : null}
           {cur ? (
             <div className="whysheet hsg-whysum hsg-cut" id="sum-why" role="region" aria-label={`How ${cur.label} was worked out`}>

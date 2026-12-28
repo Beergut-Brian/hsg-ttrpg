@@ -94,7 +94,7 @@ export default function Editor() {
           {!review && step === "connections" && <StepConnections {...props} />}
           {review && <Review {...props} />}
         </section>
-        <SummaryBar d={d} showArmor={showArmor}
+        <SummaryBar c={c} d={d} showArmor={showArmor} showCards={review || idx >= 8}
           error={<Errors issues={[...errs, ...(blocked ? [] : warns)].slice(0, 1)} id="step-errors" />}>
           {idx === 0 ? <Link className="bbtn hsg-btn hsg-btn--ghost" href="/builder">Back</Link> : <button type="button" className="bbtn hsg-btn hsg-btn--ghost" onClick={() => go(STEPS[idx - 1])}>Back</button>}
           {review ? <Link className="bbtn hsg-btn hsg-btn--hope" href={`/builder/sheet?c=${c.id}`} aria-disabled={!isComplete(issues)} onClick={(e) => { if (!isComplete(issues)) e.preventDefault(); }}>View sheet <Sv id="i-arrow" /></Link>

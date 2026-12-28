@@ -1,6 +1,9 @@
 "use client";
 import { lookSentence } from "../../lib/builder/look";
+import { useState } from "react";
 import type { ReactNode, Ref } from "react";
+import { artUrl, cardArt, classArt } from "../../lib/builder/art";
+import { ArtImage, ZoomBtn, useCardViewer } from "./art";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { getAncestry, getCard, getClass, getCommunity, getTransformation, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
@@ -76,7 +79,20 @@ const CHOICE_LABELS: Record<string, string> = {
   element: "Element", "drakona-element": "Breath element", "patron-name": "Patron", "patron-sphere": "Patron's sphere", "companion-name": "Companion", "companion-kind": "Companion kind", "brawler-trait": "Brawler's Strike trait",
 };
 
-export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref?: Ref<HTMLHeadingElement> }) {
+/** The title block's medal: the player's portrait, else the class art crop, else the painted medal. Screen only: the print sheet hides the medal, as before. */
+function MedalPic({ src, alt, fallback }: { src: string | null; alt: string; fallback: ReactNode }) {
+  const [bad, setBad] = useState<string | null>(null);
+  if (!src || bad === src) return <>{fallback}</>;
+  return (
+    <div className="hsg-medal v-medal" data-testid="sheet-portrait">
+      {/* a plain img: the player's photo behind an object URL, or the class art on R2 */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={120} height={120} onError={() => setBad(src)} />
+    </div>
+  );
+}
+
+export default function Sheet({ c, d, h1Ref, portraitUrl }: { c: Character; d: Derived; h1Ref?: Ref<HTMLHeadingElement>; portraitUrl?: string | null }) {
   const cls = getClass(c.classId), sub = getSubclass(c.subclassId), com = getCommunity(c.communityId), arm = getArmor(c.armorId), bb = d.bareBones ? getCard(BARE_BONES.cardId) : null;
   const anc = c.ancestry?.kind === "single" ? getAncestry(c.ancestry.id) : null;
   const mx = c.ancestry?.kind === "mixed" ? c.ancestry : null;
@@ -95,6 +111,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
   const notes = c.customEntries.filter((e) => e.kind === "note"), hbItems = c.customEntries.filter((e) => e.kind === "item");
   const trans = getTransformation(c.transformationId);
   const cards = c.domainCardIds.map(getCard).filter((x): x is NonNullable<typeof x> => !!x);
+  const viewer = useCardViewer(cards.flatMap((k) => { const a = cardArt("domain-card", k.id); return a ? [{ key: k.id, name: k.name, kind: `${cap(k.domain)} · ${cap(k.type)} · Level ${k.level}`, art: a, summary: k.summary, src: k.src }] : []; }));
   const slotsOf = (i: number) => d.weapons[i];
   const title = c.name.trim() || "Unnamed character";
   const topTrait = (() => { const vals = TRAITS.map((t) => d.traits[t].effective ?? -9); const m = Math.max(...vals); return m > 0 ? TRAITS[vals.indexOf(m)] : null; })();
@@ -130,7 +147,8 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
         <header className="hsg-title hsg-cut">
           <Sv className="hsg-title__corner hsg-title__corner--tl" id="corner" /><Sv className="hsg-title__corner hsg-title__corner--tr" id="corner" />
           <Sv className="hsg-title__corner hsg-title__corner--bl" id="corner" /><Sv className="hsg-title__corner hsg-title__corner--br" id="corner" />
-          <svg className="hsg-medal" viewBox="0 0 140 140" aria-hidden="true">
+          <MedalPic src={portraitUrl ?? (classArt(c.classId) ? artUrl(classArt(c.classId)!.tile) : null)} alt={portraitUrl ? `Portrait of ${c.name.trim() || "your character"}` : ""} fallback={(
+            <svg className="hsg-medal" viewBox="0 0 140 140" aria-hidden="true">
             <defs><clipPath id="hsg-medal-l"><rect x="0" y="0" width="70" height="140" /></clipPath><clipPath id="hsg-medal-r"><rect x="70" y="0" width="70" height="140" /></clipPath></defs>
             <g fill="none">
               <circle cx="70" cy="70" r="60" stroke="#f2c66d" strokeWidth="14" strokeDasharray="1.5 8.97" clipPath="url(#hsg-medal-l)" />
@@ -144,6 +162,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
             <path d="M70 30a40 40 0 0 1 0 80z" fill="rgba(109,84,216,.22)" />
             <g fill="none" stroke="#ffe6ac" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d="M70 40l6 24 24 6-24 6-6 24-6-24-24-6 24-6z" /><circle cx="70" cy="70" r="4.5" /></g>
           </svg>
+          )} />
           <h1 className={`hsg-title__name${title.length > 56 ? " hsg-title__name--xlong" : title.length > 28 ? " hsg-title__name--long" : ""}`} ref={h1Ref} tabIndex={-1} data-f="name">{title}</h1>
           <p className="hsg-title__class"><b>{cls?.name ?? "No class"}</b> {cls ? cls.domains.map((dm) => <Dom key={dm} d={dm} sm={false} />) : null}</p>
           <div className="hsg-orn" aria-hidden="true"><Sv id="duo" /></div>
@@ -282,6 +301,11 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
         </div>
 
         <Panel title={<>Domain cards · Loadout {cards.length} of 5</>} src={core(21)} className="hsg-loadout">
+          {cards.some((k) => cardArt("domain-card", k.id)) ? (
+            <ul className="v-sheetcards" data-testid="sheet-cards" aria-label="Domain card images">
+              {cards.map((k) => { const a = cardArt("domain-card", k.id); return a ? <li key={k.id}><div className="v-sheetcard"><ArtImage file={a.thumb} alt={a.alt} sigil="star" label={k.name} /><ZoomBtn vkey={`sh-${k.id}`} name={k.name} onOpen={() => viewer.open(k.id)} /></div></li> : null; })}
+            </ul>
+          ) : null}
           <ul className="hsg-deck cards">
             {cards.map((k) => (
               <li className={`hsg-dcard dcard hsg-dcard--${k.domain}`} key={k.id}>
@@ -340,6 +364,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
           </div>
         ) : null}
       </article>
+      {viewer.node}
     </div>
   );
 }
