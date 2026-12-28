@@ -1,10 +1,12 @@
 "use client";
+import AccountEntry from "../account/AccountEntry";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { derive } from "../../lib/builder/derive";
 import { STEPS, errorsFor, isComplete, validate, warningsFor, type StepId } from "../../lib/builder/validate";
 import { loadCharacter, saveCharacter } from "../../lib/builder/storage";
+import { useSync } from "../../lib/builder/syncRuntime";
 import type { Character } from "../../lib/builder/types";
 import { Sv } from "./BuilderRoot";
 import { Chevron, Errors, Reason } from "./ui";
@@ -31,6 +33,10 @@ export default function Editor() {
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { const x = loadCharacter(id); if (x) setC(x); else setMissing(true); }, [id]);
+  // signed in on a fresh browser: the character may arrive from the account a moment after this page opens
+  const syncVersion = useSync().version;
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { if (!missing) return; const x = loadCharacter(id); if (x) { setMissing(false); setC(x); } }, [missing, id, syncVersion]);
   const set = useCallback((f: (c: Character) => Character) => { dirty.current = true; setC((x) => (x ? f(x) : x)); }, []);
   useEffect(() => {
     if (!c || !dirty.current) return;
@@ -68,7 +74,7 @@ export default function Editor() {
       <div className="b-steps">
         <div className="hsg-crumb">
           <button className="b-stepbtn hsg-crumb__step" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? <b>Review</b> : <>{idx + 1} of {STEPS.length} <span aria-hidden="true">&nbsp;·&nbsp;</span> <b>{STEP_TITLES[step].long}</b></>}<Chevron up={menu} /></button>
-          <span className={`b-save hsg-crumb__saved${saved === "failed" ? " hsg-crumb__saved--bad" : ""}`} role="status">{saved === "failed" ? "Not saved" : <><Sv id="i-check" /> <span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span>
+          <span className="hsg-crumb__end"><span className={`b-save hsg-crumb__saved${saved === "failed" ? " hsg-crumb__saved--bad" : ""}`} role="status">{saved === "failed" ? "Not saved" : <><Sv id="i-check" /> <span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span><AccountEntry /></span>
         </div>
         {menu ? (
           <ol id="step-menu" className="stepmenu">

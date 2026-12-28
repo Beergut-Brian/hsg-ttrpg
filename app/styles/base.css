@@ -16,10 +16,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Page width: one container for the menu and every page ----------
+   Content edges are the same everywhere: left = the pill's left edge, right = the account circle's right edge.
+   Text that needs a readable measure keeps it inside this container, left-aligned (max-width on the text, not on the page). */
+.site-nav, .fb-main, .res-main, .hsg-wrap, .vstate-page {
+  max-width: var(--page-wrap); margin-inline: auto; padding-inline: var(--page-gutter);
+}
+
 /* ---------- Nav: light floating pill ---------- */
 .site-nav {
   position: absolute; z-index: 20; top: var(--nav-top);
-  left: var(--gutter); right: var(--gutter);   /* full-width pill, same inset both sides (Kaden, Nov 17) */
+  left: 0; right: 0;                            /* the pill and the account circle span the shared page width */
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
   pointer-events: none;
 }
@@ -34,6 +41,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   box-shadow: var(--shadow-nav);
 }
 .wordmark {
+  flex: none;
   display: inline-flex; align-items: center; gap: var(--space-2);
   font-weight: var(--weight-semibold); font-size: var(--text-body);
   letter-spacing: -0.01em; white-space: nowrap; color: var(--color-nav-ink);
@@ -42,12 +50,32 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav-links { display: flex; align-items: center; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
 .nav-links a { color: var(--color-nav-link); font-size: var(--text-body); white-space: nowrap; transition: color var(--dur-fast); }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-nav-ink); }
-.nav-divider { width: 1px; height: 1.125rem; background: var(--color-nav-divider); }
-.nav-books { display: contents; }
+.nav-menu { position: relative; display: flex; align-items: center; gap: 2px; }
+.nav-caret { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: var(--radius-full); color: var(--color-nav-link); }
+.nav-caret svg { transition: transform var(--dur-fast); }
+.nav-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-caret:hover { color: var(--color-nav-ink); }
+.nav-dropdown {
+  position: absolute; z-index: 30; top: 100%; left: 0; min-width: 11rem; max-width: calc(100vw - 2 * var(--page-gutter));
+  margin: 0; padding: var(--space-2); list-style: none;
+  background: var(--color-nav-bg); color: var(--color-nav-ink); border-radius: 1.25rem; box-shadow: var(--shadow-nav);
+}
+.nav-dropdown[hidden] { display: none; }
+.nav-menu--end .nav-dropdown { left: auto; right: 0; }
+.nav-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--space-3); }  /* hover bridge */
+.nav-menu .nav-dropdown { top: calc(100% + var(--space-3)); }
+.nav-dropdown a, .nav-dropdown button { display: block; width: 100%; text-align: left; padding: var(--space-2) var(--space-3); border-radius: 0.75rem; color: var(--color-nav-link); font-size: var(--text-small); white-space: nowrap; }
+.nav-dropdown a:hover, .nav-dropdown button:hover { color: var(--color-nav-ink); background: rgb(0 0 0 / 0.06); }
+.nav-account { position: relative; flex: none; width: var(--nav-height); height: var(--nav-height); }
+.nav-circle {
+  display: grid; place-items: center; width: var(--nav-height); height: var(--nav-height); border-radius: var(--radius-full);
+  background: var(--color-nav-bg); color: var(--color-nav-ink); box-shadow: var(--shadow-nav);
+}
+.nav-initial { font-weight: var(--weight-semibold); font-size: var(--text-body); }
+.nav-account-menu { top: calc(100% + var(--space-2)); left: auto; right: 0; }
+.nav-who { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-small); font-weight: var(--weight-semibold); overflow-wrap: anywhere; max-width: 14rem; }
 @media (max-width: 899px) {
-  .site-nav { left: var(--gutter-tight); right: var(--gutter-tight); }
-  .nav-books, .nav-divider, .nav-links .nav-home { display: none; }
-  .nav-pill { width: 100%; justify-content: space-between; padding: 0 var(--space-4); }
+  .nav-pill { width: 100%; min-width: 0; justify-content: space-between; padding: 0 var(--space-4); }
   .nav-links a { font-size: var(--text-small); }
 }
 
@@ -139,6 +167,7 @@ a.cta:hover::before, a.cta:focus-visible::before, button.cta:hover::before, butt
 .cta--sm { --cta-icon-size: var(--control); height: 3rem; gap: var(--space-4); padding-right: var(--space-5); font-size: var(--text-body); }
 .cta--sm .cta-icon svg { width: 1.125rem; height: 1.125rem; }
 @media (prefers-reduced-motion: reduce) {
+  .site-nav *, .site-nav *::before, .site-nav *::after { transition: none !important; animation: none !important; }
   .cta, .cta::before, a.cta:hover, a.cta:focus-visible, button.cta:hover, button.cta:focus-visible, .nav-links a { transition: none; }
 }
 
@@ -157,9 +186,28 @@ a.cta:hover::before, a.cta:focus-visible::before, button.cta:hover::before, butt
 
 /* Phone nav (DHB10 a): the logo mark only, both links in full */
 @media (max-width: 699px) {
+  .nl-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .wordmark .wm-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .nav-links { gap: var(--space-5); }
-  .nav-links a, .wordmark { position: relative; }
-  .nav-links a::after { content: ""; position: absolute; inset: -0.95rem -0.25rem; } /* 44px tap targets for the small text links */
+  .nav-links { gap: var(--space-3); }
+  .nav-pill { gap: var(--space-3); padding: 0 var(--space-3); }
+  /* 44px tap targets: padding grows the box, an equal negative margin keeps the layout (and so the pill) as it was.
+     The caret sits above the links beside it; both sit above the hover bridge under the menu. */
+  .nav-links a { position: relative; z-index: 1; padding: 0.9375rem 0.375rem; margin: -0.9375rem -0.375rem; }
+  .nav-caret { --caret-w: 1.25rem; position: relative; z-index: 2; width: 2.75rem; height: 2.75rem; margin: calc((1.5rem - 2.75rem) / 2) calc((var(--caret-w) - 2.75rem) / 2); }
+  .wordmark { position: relative; }
+  .nav-dropdown a, .nav-dropdown button { display: flex; align-items: center; min-height: 2.75rem; } /* 44px menu rows */
   .wordmark::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }
 }
+
+/* 360: the pill, the books caret and the account circle share one row */
+@media (max-width: 399px) {
+  .site-nav { gap: 0.375rem; }
+  .nav-pill { gap: var(--space-2); padding: 0 0.625rem; }
+  .nav-links { gap: 0.375rem; }
+  .nav-links a { font-size: 0.6875rem; }
+  .nav-menu { gap: 0; }
+  .nav-caret { --caret-w: 1rem; }
+  .nav-account, .nav-circle { width: 2.75rem; height: 2.75rem; }
+  .nav-account { align-self: center; }
+}
+.nav-email { font-size: var(--text-micro); font-weight: var(--weight-regular, 400); color: var(--color-nav-link); }

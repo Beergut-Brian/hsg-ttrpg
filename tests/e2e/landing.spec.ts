@@ -3,20 +3,38 @@ import { expect, test } from "@playwright/test";
 const hero = (page: import("@playwright/test").Page) => page.locator(".hero");
 
 test.describe("landing /", () => {
-  test("renders the headline, the tag from book data and a CTA to /resources", async ({ page }) => {
+  test("renders the headline, the tag from book data and a CTA to /resources @quick @phone", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every rule your party needs.Just keep it out of the fire.");
     await expect(page.getByRole("button", { name: "Preview the new version" })).toBeVisible();
-    // headless Chromium has no HTML-in-Canvas: the button explains instead of opening /table
+    // The button needs only WebGL 2 (9c364c6): with it, it opens /table; without it, a dialog explains why.
+    const hasWebGL2 = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
     await page.getByRole("button", { name: "Preview the new version" }).click();
-    await expect(page.getByRole("dialog")).toContainText("Chrome 157 or later");
-    await expect(page.getByRole("dialog")).toContainText("Firefox and Safari have not shipped support yet");
-    await page.getByRole("button", { name: "Got it" }).click();
-    await expect(page.getByRole("dialog")).toBeHidden();
+    if (hasWebGL2) {
+      await expect(page).toHaveURL(/\/table/);
+      await page.goto("/");
+    } else {
+      await expect(page.getByRole("dialog")).toContainText("WebGL 2");
+      await page.getByRole("button", { name: "Got it" }).click();
+      await expect(page.getByRole("dialog")).toBeHidden();
+    }
     const cta = page.getByRole("link", { name: "Daggerheart Resources" }).and(page.locator(".cta"));
     await expect(cta).toHaveAttribute("href", "/resources");
     await cta.click();
     await expect(page).toHaveURL(/\/resources$/);
+  });
+
+  test("without WebGL 2 the Preview button explains instead of opening /table", async ({ page }) => {
+    await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return type === "webgl2" ? null : (get as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof get;
+    });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Preview the new version" }).click();
+    await expect(page.getByRole("dialog")).toContainText("WebGL 2");
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test("nav shows the salt shaker logo left of the wordmark", async ({ page }) => {

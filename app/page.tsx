@@ -10,7 +10,7 @@ export default function Home() {
   preload(STILL, { as: "image", fetchPriority: "high", type: "image/webp" });
   return (
     <>
-      <SiteNav current="home" />
+      <SiteNav />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title" data-splat="still">
           <div className="hero-media">
@@ -23,7 +23,7 @@ export default function Home() {
           <div className="hero-copy">
             <PreviewTag />
             <h1 className="display" id="hero-title"><span className="dim">Every rule your party needs.</span><span className="bright">Just keep it out of the fire.</span></h1>
-            <p className="lead">The Core Rulebook and Hope &amp; Fear. Every page, searchable.</p>
+            <p className="lead">The Core Rulebook and Hope &amp; Fear. Every page, searchable. <i>Now also scrollable!</i></p>
             <Cta href="/resources">Daggerheart Resources</Cta>
           </div>
         </section>

@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(/^touch:/); // logic only: not repeated on the phone
 
 // The party's eight pieces on /table: hover shows a card, a click switches the attack card, an attack animates.
 // Run on both surface paths (#html=off painted; live HTML-in-Canvas, which needs the feature flag) at 1440 and 390.
@@ -24,14 +27,14 @@ for (const [name, flags] of [["painted", "html=off"], ["live HTML", ""]] as cons
   test.describe(`table pieces, ${name} path`, () => {
     test.setTimeout(300_000);
 
-    test("all eight pieces load and stand on the map; the old stand-in heroes are gone", async ({ page }) => {
+    test(`all eight pieces load and stand on the map; the old stand-in heroes are gone${flags.includes("html=off") ? " @quick" : ""}`, async ({ page }) => {
       await ready(page, flags);
       const r = (await page.evaluate(`${T}.pieces().pieces.map((p) => ({ id: p.def.id, h: +p.def.height.toFixed(2), z: +p.home.z.toFixed(2), x: +p.home.x.toFixed(2), ph: p.placeholder }))`)) as { id: string; h: number; z: number; x: number; ph: boolean }[];
       expect(r.map((p) => p.id)).toEqual(["pc_zeke", "pc_thessaly", "pc_prim", "pc_naaz", "pc_saveas", "pc_drex", "pc_mellanee", "pc_kerropi"]);
       expect(r.every((p) => !p.ph)).toBe(true);
       // on the battle map where the party stood, clear of the monsters' ruin: not along the far edge
       for (const p of r) { expect(p.z).toBeGreaterThan(-3.3); expect(p.z).toBeLessThan(0.6); }
-      expect(await page.evaluate(`${T}.world.minis.map((m) => m.def.id)`)).toEqual(["skeleton-1", "skeleton-2", "skeleton-3", "harvester"]);
+      expect(await page.evaluate(`${T}.world.minis.map((m) => m.def.id)`)).toEqual(["harvester"]);
       expect(await page.evaluate(`${T}.attackHeroes()`)).toHaveLength(8);
       // the Harvester is at the bottom right of the map and the party faces it
       const g = (await page.evaluate(`(() => { const t = ${T}.world.minis.find((m) => m.def.id === "harvester"); return { x: t.home.x, z: t.home.z }; })()`)) as { x: number; z: number };
