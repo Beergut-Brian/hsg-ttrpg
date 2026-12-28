@@ -30,7 +30,13 @@ const check = (where: string, row: string, chip: string | null, want: Src) => {
   if (chip === null) { out.missing.push(`${where}: ${row} has no chip`); return; }
   if (chip !== href(want)) out.wrong.push(`${where}: ${row} chip ${chip}, row ${href(want)}`);
 };
-const chipOf = (page: Page, sel: string) => page.locator(sel).first().evaluate((el) => el.getAttribute("data-cite"), null, { timeout: 2000 }).catch(() => null);
+/** The chip's link, or null when the row is rendered without one. Waits (default timeout, no fixed sleep) for the row's own element first: a 2 s read on a busy machine came back empty while the whole list was still being painted, and was counted as "no chip". */
+const chipOf = async (page: Page, sel: string) => {
+  const [row, ...rest] = sel.split(" "); // "li[data-opt=\"a-clank\"] .opt-head a.cite" -> the li, then the path to the chip
+  await page.locator(row).first().waitFor({ state: "attached" });
+  const chip = page.locator(row).first().locator(rest.join(" ")).first();
+  return (await chip.count()) === 0 ? null : chip.getAttribute("data-cite");
+};
 
 test.describe.configure({ mode: "serial" });
 
@@ -89,7 +95,7 @@ test("step 8: every level-1 domain card chip matches its row, through every clas
   for (const k of classes) {
     await seed(page);
     await page.locator(`li[data-opt="${k.id}"] .opt-head h3`).click();
-    await page.waitForTimeout(450);
+    await page.waitForFunction((id) => Object.values(JSON.parse(localStorage.getItem("dhb:characters:v1") ?? "{}")).some((c) => (c as { classId?: string }).classId === id), k.id); // the pick is saved, so the next page load shows this class
     await page.goto(base + "cards"); await page.locator("#step-h").waitFor();
     for (const card of cards.filter((c) => k.domains.includes(c.domain) && c.level === 1)) {
       seen.add(card.id);
