@@ -44,6 +44,10 @@ test("signed in: two groups, class art or portrait on each row, the banner and a
   await expect(pic).toBeVisible();
   expect(await pic.evaluate((i: HTMLImageElement) => [Math.round(i.getBoundingClientRect().width), getComputedStyle(i).borderRadius])).toEqual([48, "50%"]);
   await shot(page, "start-signed-in");
+  await page.getByTestId("save-banner").scrollIntoViewIfNeeded();
+  await page.evaluate(() => { const b = document.querySelector<HTMLElement>('[data-testid="save-banner"]')!; window.scrollTo(0, window.scrollY + b.getBoundingClientRect().top - 90); });
+  await shot(page, "start-import-banner");
+  await page.evaluate(() => window.scrollTo(0, 0));
   // one row's Add to my account sends only that one
   await only.getByRole("button", { name: /Add to my account/ }).first().click();
   await expect.poll(async () => (await accountRows(page)).length, { timeout: 8000 }).toBe(2);

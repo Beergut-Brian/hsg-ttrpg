@@ -78,7 +78,8 @@ test("upload syncs: a 1024 square WebP object, the row names it, and a second br
   await b.p.goto(`/builder/sheet?c=${r.id}`);
   const img = b.p.getByTestId("sheet-portrait").locator("img");
   await expect(img).toBeVisible();
-  expect(await px(b.p, '[data-testid="sheet-portrait"] img')).toEqual([1024, 1024]);
+  // the class art shows for a moment while the picture comes down from the account, then the portrait replaces it
+  await expect.poll(() => px(b.p, '[data-testid="sheet-portrait"] img').catch(() => null), { timeout: 10_000 }).toEqual([1024, 1024]);
   await shot(b.p, "sheet-second-device");
   await b.ctx.close();
 });
