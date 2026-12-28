@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- plain <img> on purpose: the art is pre-sized WebP on R2, not next/image (ART-PLAN, Hosting) */
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { KeyboardEvent, ReactNode } from "react";
 import { artSrcSet, artUrl, tileCols, type ArtFile, type CardArt } from "../../lib/builder/art";
 import type { Src } from "../../lib/builder/types";
@@ -95,7 +96,8 @@ export function CardViewer({ items, index, onIndex, onClose }: { items: ViewerIt
   };
   if (!it) return null;
   const a = it.art;
-  return (
+  // portalled to the builder root: a card panel's clip-path would otherwise clip the fixed overlay
+  return createPortal(
     <div className="v-scrim" role="presentation" onKeyDown={onKey} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="v-dialog v-viewer hsg-cut" role="dialog" aria-modal="true" aria-labelledby="viewer-h" ref={dlg} data-testid="card-viewer"
         onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
@@ -118,7 +120,8 @@ export function CardViewer({ items, index, onIndex, onClose }: { items: ViewerIt
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.querySelector(".hsg-root") ?? document.body,
   );
 }
 

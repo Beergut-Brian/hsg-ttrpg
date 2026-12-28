@@ -84,7 +84,7 @@ test.describe("U2 art screens", () => {
     await expect(dlg).toBeVisible();
     await expect(dlg.locator("img.v-cardimg")).toHaveAttribute("alt", /Foundation/);
     await expect.poll(() => loaded(page, "[role=dialog] img.v-cardimg")).toBe(true);
-    await shot(page, "09b-viewer-subclass");
+    await page.waitForTimeout(700); await shot(page, "09b-viewer-subclass");
     await page.keyboard.press("Escape");
     await expect(dlg).toHaveCount(0);
     await expect(cards.first().getByRole("button", { name: /full size/ })).toBeFocused();

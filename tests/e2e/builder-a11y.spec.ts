@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
+import { routeArt } from "./art-route";
 
 /**
  * Accessibility sweep (release QA): axe (wcag2a, wcag2aa, wcag21a, wcag21aa) on every step, the review, the sheet and the start screen.
@@ -24,6 +25,7 @@ test("axe finds no violations on any builder screen", async ({ page }, info) => 
     results[`${proj} ${name}`] = r;
     incomplete[`${proj} ${name}`] = await page.evaluate(() => (window as unknown as { __axeInc: number }).__axeInc);
   };
+  await routeArt(page); // the official art, from the local cut
   await page.goto("/builder");
   await scan("start");
   await page.getByRole("button", { name: /Load the book’s example/ }).click();
@@ -53,6 +55,14 @@ test("axe finds no violations on any builder screen", async ({ page }, info) => 
   await page.getByRole("button", { name: "Add a connection" }).click(); await page.locator("#conn-char-0").fill("Tris"); await page.locator("#conn-pick-0").selectOption({ index: 1 }); await page.getByRole("button", { name: "Add a connection" }).click();
   await scan("connections: two entries");
   await page.goto(base + "experiences"); await page.locator("#step-h").waitFor(); await page.locator("#exp-0-desc").fill("What it means."); await scan("experiences: with a description");
+  // U2: the card viewer open on the domain cards, a picked card in Sheet so far, the missing-image fallback
+  await page.goto(base + "cards"); await page.locator("#step-h").waitFor();
+  await page.getByRole("button", { name: /full size/ }).first().click(); await page.getByRole("dialog").waitFor(); await scan("cards: viewer open");
+  await page.keyboard.press("Escape");
+  await page.unroute("**/art/v1/**"); await routeArt(page, { missing: () => true });
+  await page.goto(base + "class"); await page.locator("#step-h").waitFor(); await page.locator(".v-missing").first().waitFor(); await scan("class: images missing");
+  await page.goto(base + "cards"); await page.locator("#step-h").waitFor(); await page.locator(".v-missing").first().waitFor(); await scan("cards: images missing");
+  await page.unroute("**/art/v1/**"); await routeArt(page);
   await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, ""));
   await page.getByTestId("sheet").waitFor();
   await scan("sheet");

@@ -229,3 +229,4 @@
 .hsg-root .v-tile__plate{padding-right:16px}
 .hsg-root .v-full svg{width:14px;height:14px}
 .hsg-root .v-card__btns{flex-wrap:wrap}
+.hsg-root .v-viewer .v-cardimg{aspect-ratio:auto;height:auto;object-fit:contain;max-height:62vh;width:auto;max-width:100%;margin:0 auto}
