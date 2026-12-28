@@ -12,7 +12,7 @@ export async function routeArt(page: Page, opts: { missing?: (file: string) => b
     if (opts.missing?.(file) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: "" });
     const body = fs.readFileSync(f);
     bytes.set(file, body.length);
-    return route.fulfill({ status: 200, contentType: "image/webp", body });
+    return route.fulfill({ status: 200, contentType: "image/webp", headers: { "cache-control": "no-store" }, body });
   });
   return { bytes };
 }

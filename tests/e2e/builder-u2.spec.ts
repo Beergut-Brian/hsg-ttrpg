@@ -27,6 +27,17 @@ async function seed(page: Page, ...cs: ReturnType<typeof mk>[]) {
 }
 const open = async (page: Page, id: string, step: string) => { await page.goto(`/builder/edit?c=${id}&step=${step}`); await page.locator("#step-h").waitFor(); };
 const loaded = (page: Page, sel: string) => page.locator(sel).evaluateAll((els) => els.every((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0));
+/** Puts a portrait for the character into the browser's IndexedDB, as the You step does. */
+async function putPortrait(page: Page, id: string) {
+  await page.evaluate(async (cid) => {
+    const cv = document.createElement("canvas"); cv.width = 256; cv.height = 256; const g = cv.getContext("2d")!;
+    g.fillStyle = "#6d54d8"; g.fillRect(0, 0, 256, 256); g.fillStyle = "#f2c66d"; g.beginPath(); g.arc(128, 128, 70, 0, 7); g.fill();
+    const blob: Blob = await new Promise((r) => cv.toBlob((b) => r(b!), "image/webp", 0.8));
+    const db = await new Promise<IDBDatabase>((res, rej) => { const q = indexedDB.open("dhb-portraits", 1); q.onupgradeneeded = () => q.result.createObjectStore("portraits"); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+    await new Promise<void>((res, rej) => { const t = db.transaction("portraits", "readwrite"); t.objectStore("portraits").put(blob, cid); t.oncomplete = () => res(); t.onerror = () => rej(t.error); });
+    db.close();
+  }, id);
+}
 const noHScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
 test.describe("U2 art screens", () => {
@@ -175,5 +186,109 @@ test.describe("U2 art screens", () => {
     await expect(page.locator("li.v-card .v-missing")).toHaveCount(6);
     await page.locator("li.v-card").first().click();
     await expect(page.getByTestId("card-counter")).toHaveText(/Picked 1 of 2/);
+  });
+
+  test("Sheet so far: name and portrait on top, the picked card thumbnails from step 9", async ({ page }) => {
+    await seed(page, mk("u2h", { name: "Wren Ashgrove", classId: "sorcerer", subclassId: sub("sorcerer"), portrait: "u2h", domainCardIds: ["rune-ward", "unleash-chaos"] }));
+    await putPortrait(page, "u2h");
+    await open(page, "u2h", "numbers");
+    const bar = page.getByLabel("Sheet so far");
+    if (phone()) await bar.getByRole("button", { name: /Show the sheet so far/ }).click();
+    await expect(bar.getByTestId("sum-name")).toHaveText("Wren Ashgrove");
+    await expect(bar.getByTestId("sum-portrait")).toBeVisible();
+    await expect(bar.getByTestId("sum-cards")).toHaveCount(0); // not before step 9
+    await open(page, "u2h", "cards");
+    if (phone()) await bar.getByRole("button", { name: /Show the sheet so far/ }).click();
+    await expect(bar.getByTestId("sum-cards").locator("img")).toHaveCount(2);
+    await expect.poll(() => loaded(page, "[data-testid=sum-cards] img")).toBe(true);
+    await shot(page, "09a-sheet-so-far");
+    // the phone mini-bar stays numbers only
+    if (phone()) { await bar.getByRole("button", { name: /Hide the sheet so far/ }).click(); await expect(bar.getByTestId("sum-who")).toBeHidden(); }
+  });
+
+  test("Sheet: portrait in the medal (class art when there is none), card images open the viewer; print hides both", async ({ page }) => {
+    await seed(page, mk("u2i", { name: "Wren Ashgrove", classId: "sorcerer", subclassId: sub("sorcerer"), portrait: "u2i", domainCardIds: ["rune-ward", "unleash-chaos"], ancestry: { kind: "single", id: "human" }, communityId: "highborne" }));
+    await putPortrait(page, "u2i");
+    await page.goto("/builder/sheet?c=u2i"); await page.getByTestId("sheet").waitFor();
+    await expect(page.getByTestId("sheet-portrait").locator("img")).toHaveAttribute("alt", /Portrait of Wren/);
+    await expect.poll(() => loaded(page, "[data-testid=sheet-portrait] img")).toBe(true);
+    const strip = page.getByTestId("sheet-cards");
+    await expect(strip.locator("img")).toHaveCount(2);
+    await strip.scrollIntoViewIfNeeded(); // lazy
+    await expect.poll(() => loaded(page, "[data-testid=sheet-cards] img")).toBe(true);
+    await shot(page, "12-sheet-title");
+    await strip.getByRole("button", { name: /full size/ }).first().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByRole("dialog").getByRole("button", { name: /Choose|Remove/ })).toHaveCount(0); // the sheet's viewer has nothing to choose
+    await page.keyboard.press("Escape");
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByTestId("sheet-portrait")).toBeHidden();
+    await expect(strip).toBeHidden();
+    await page.emulateMedia({ media: "screen" });
+    // no portrait: the class art crop takes its place
+    await seed(page, mk("u2j", { classId: "sorcerer", subclassId: sub("sorcerer"), name: "Nobody" }));
+    await page.goto("/builder/sheet?c=u2j"); await page.getByTestId("sheet").waitFor();
+    await expect(page.getByTestId("sheet-portrait").locator("img")).toHaveAttribute("src", /class-sorcerer-tile/);
+  });
+
+  test("keyboard only: tiles, subclass cards, the viewer (trap, Esc, focus back) and domain cards", async ({ page }) => {
+    test.skip(phone(), "keyboard run at desktop width");
+    await seed(page, mk("u2k", { classId: null })); await open(page, "u2k", "class");
+    const tab = async (n = 1) => { for (let i = 0; i < n; i++) await page.keyboard.press("Tab"); };
+    // the first tile is the one tab stop of the class group; arrows move, Space chooses
+    await page.getByRole("radio", { name: /^Bard/ }).focus();
+    await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("radio", { name: /^Guardian/ })).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(page.getByRole("radio", { name: /^Guardian/ })).toHaveAttribute("aria-checked", "true");
+    await expect(page.getByTestId("class-panel")).toBeVisible();
+    // Tab goes on through the panel to a subclass card and its Full size button
+    const full = page.locator("ul.v-subcards li.v-subcard").first().getByRole("button", { name: /full size/ });
+    await page.locator("ul.v-subcards li.v-subcard [role=radio]").first().focus();
+    await page.keyboard.press("Space");
+    await tab(2); // its cite chip, then its Full size button
+    await expect(full).toBeFocused();
+    await page.keyboard.press("Enter");
+    const dlg = page.getByRole("dialog");
+    await expect(dlg).toBeVisible();
+    await expect(dlg.getByRole("button", { name: "Close" })).toBeFocused();
+    // the dialog traps Tab
+    for (let i = 0; i < 12; i++) { await tab(); expect(await page.evaluate(() => !!document.activeElement?.closest("[role=dialog]"))).toBe(true); }
+    await page.keyboard.press("Escape");
+    await expect(dlg).toHaveCount(0);
+    await expect(full).toBeFocused();
+    // domain cards by keyboard
+    await open(page, "u2k", "cards");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByRole("checkbox").first().focus();
+    await page.keyboard.press("Space");
+    await expect(page.getByTestId("card-counter")).toHaveText(/Picked 1 of 2/);
+    await tab(2); // cite, then Full size
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("image budget: files and bytes the builder loads per screen at this width", async ({ page }) => {
+    test.skip(!process.env.BUDGET_OUT && !phone(), "measured at 390 for the handoff; BUDGET_OUT writes the table");
+    const { bytes } = await routeArt(page);
+    const rows: { screen: string; files: number; bytes: number; after: string; names: string[] }[] = [];
+    const mark = (screen: string, after: string) => { let n = 0; for (const v of bytes.values()) n += v; rows.push({ screen, files: bytes.size, bytes: n, after, names: [...bytes.keys()].sort() }); bytes.clear(); };
+    const scrollAll = async () => { await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); }); await page.waitForLoadState("networkidle"); };
+    await seed(page, mk("b1", { classId: null }), mk("b2", { classId: "sorcerer", subclassId: sub("sorcerer") }), mk("b3", { classId: "sorcerer", subclassId: sub("sorcerer"), domainCardIds: ["rune-ward", "unleash-chaos"], ancestry: { kind: "single", id: "human" }, communityId: "highborne", name: "Bud" }));
+    for (const [id, step, label] of [["b1", "class", "Class (nothing chosen)"], ["b2", "class", "Class (Sorcerer chosen)"], ["b2", "heritage", "Heritage"], ["b3", "cards", "Domain cards (2 picked)"]] as const) {
+      await page.goto("about:blank"); await page.waitForTimeout(400); bytes.clear(); await open(page, id, step); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+      mark(label, "first load"); await scrollAll(); mark(label, "after scrolling to the end");
+    }
+    await page.goto("about:blank"); await page.waitForTimeout(400); bytes.clear(); await page.goto("/builder/sheet?c=b3"); await page.getByTestId("sheet").waitFor(); await page.waitForLoadState("networkidle"); mark("Sheet", "first load"); await scrollAll(); mark("Sheet", "after scrolling to the end");
+    if (process.env.BUDGET_OUT) { fs.mkdirSync(process.env.BUDGET_OUT, { recursive: true }); fs.writeFileSync(path.join(process.env.BUDGET_OUT, `budget-${phone() ? "390" : "1440"}.json`), JSON.stringify(rows, null, 2)); }
+    const first = (n: string) => rows.find((r) => r.screen.startsWith(n) && r.after === "first load")!;
+    const total = (n: string) => rows.filter((r) => r.screen.startsWith(n)).reduce((a, r) => a + r.bytes, 0);
+    // plan limits (ART-PLAN): the class step under 600 KB, the domain card step under 250 KB, counting everything loaded including after scrolling
+    expect(total("Class (nothing")).toBeLessThan(600_000);
+    expect(total("Class (Sorcerer")).toBeLessThan(600_000);
+    expect(total("Domain cards")).toBeLessThan(250_000);
+    expect(first("Heritage").bytes).toBeLessThan(600_000);
   });
 });
