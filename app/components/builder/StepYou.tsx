@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MAX_NAME, MAX_PRONOUNS, PORTRAIT_SIZE } from "../../lib/builder/rules";
 import { MAX_ZOOM, UNREADABLE, cropRect, cropToWebp, decodeImage, fileProblem, idbStore, type Crop } from "../../lib/builder/portrait";
+import { portraitEdited, retry, useSync } from "../../lib/builder/syncRuntime";
 import { Sv } from "./BuilderRoot";
 import { Intro } from "./ui";
 import type { StepProps } from "./steps";
@@ -10,13 +11,14 @@ import type { StepProps } from "./steps";
 /** The saved portrait of a character as an object URL (null while loading or when there is none). `bump` reloads after a change. */
 export function usePortraitUrl(id: string, portrait: string | null, bump = 0): string | null {
   const [url, setUrl] = useState<string | null>(null);
+  const synced = useSync().version; // a picture that arrives from the account after this screen opened
   useEffect(() => {
     let live = true, made: string | null = null;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!portrait) { setUrl(null); return; }
     void idbStore.get(id).then((b) => { if (!live) return; made = b ? URL.createObjectURL(b) : null; setUrl(made); });
     return () => { live = false; if (made) URL.revokeObjectURL(made); };
-  }, [id, portrait, bump]);
+  }, [id, portrait, bump, synced]);
   return url;
 }
 
@@ -84,6 +86,7 @@ export function StepYou({ c, set }: StepProps) {
   const [pending, setPending] = useState<{ img: ImageBitmap; src: string } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const sync = useSync(), signedIn = !!sync.userId;
   const up = useRef<HTMLInputElement>(null), cam = useRef<HTMLInputElement>(null);
   useEffect(() => () => { if (pending) { URL.revokeObjectURL(pending.src); pending.img.close(); } }, [pending]);
 
@@ -98,10 +101,10 @@ export function StepYou({ c, set }: StepProps) {
     try {
       const blob = await cropToWebp(pending.img, crop);
       if (!(await idbStore.put(c.id, blob))) throw new Error("This browser would not store the photo, so it was not saved.");
-      set((x) => ({ ...x, portrait: x.id })); setBump((n) => n + 1); setErr(null); setPending(null);
+      portraitEdited(c.id); set((x) => ({ ...x, portrait: x.id })); setBump((n) => n + 1); setErr(null); setPending(null);
     } catch (e) { setErr(e instanceof Error ? e.message : UNREADABLE); setPending(null); } finally { setBusy(false); }
   };
-  const remove = async () => { await idbStore.del(c.id); set((x) => ({ ...x, portrait: null })); setErr(null); };
+  const remove = async () => { await idbStore.del(c.id); portraitEdited(c.id); set((x) => ({ ...x, portrait: null })); setErr(null); };
   const fileInput = (ref: React.RefObject<HTMLInputElement | null>, label: string, capture?: "user") => (
     <input ref={ref} type="file" accept="image/*" capture={capture} hidden aria-label={label} data-testid={capture ? "portrait-camera" : "portrait-file"} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
   );
@@ -140,7 +143,10 @@ export function StepYou({ c, set }: StepProps) {
             <p className="sh-note">Portrait: JPG, PNG, WebP or a phone photo. You crop it square; it is saved at {PORTRAIT_SIZE} × {PORTRAIT_SIZE}.</p>
           </div>
           {err ? <div role="alert" className="v-err" data-testid="portrait-error"><b>{err}</b></div> : null}
-          <p className="sh-note" style={{ marginTop: 14 }}>The portrait stays in this browser, with the character. Export the file from the sheet to keep or move it; a share link does not carry it.</p>
+          {signedIn && sync.portraitFailed.has(c.id) ? (
+            <div role="alert" className="v-err" data-testid="portrait-sync-error"><b>Your portrait is saved in this browser, but it could not be sent to your account. It will be tried again.</b> <button className="linkish" type="button" onClick={() => void retry(c.id)}>Try again now</button></div>
+          ) : null}
+          <p className="sh-note" style={{ marginTop: 14 }} data-testid="portrait-note">{signedIn ? "The portrait goes to your account with the character, so it shows on your other devices and on your short link. A long share link does not carry it." : "The portrait stays in this browser, with the character. Export the file from the sheet to keep or move it; a share link does not carry it."}</p>
         </div>
       </div>
       {pending ? <CropSheet img={pending.img} src={pending.src} busy={busy} onCancel={() => setPending(null)} onUse={(cr) => void use(cr)} /> : null}

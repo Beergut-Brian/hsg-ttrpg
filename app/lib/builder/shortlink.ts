@@ -5,6 +5,7 @@
  * insert slug / character_id / user_id, update revoked_at only (supabase/migrations/0001_builder_accounts.sql).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isPortraitPath } from "./portraitSync";
 import { importText } from "./storage";
 import type { Character } from "./types";
 
@@ -106,7 +107,7 @@ export function shareKind(a: { accountsOn: boolean; userId: string | null; mine:
   return a.accountsOn && !!a.userId && a.mine ? "short" : "long";
 }
 
-export type Shared = { kind: "ok"; character: Character } | { kind: "off" } | { kind: "bad"; error: string } | { kind: "error" };
+export type Shared = { kind: "ok"; character: Character; portraitPath: string | null } | { kind: "off" } | { kind: "bad"; error: string } | { kind: "error" };
 export type SharedRpc = (slug: string) => Promise<{ data: unknown; error: DbFail }>;
 
 /**
@@ -121,7 +122,7 @@ export async function loadShared(rpc: SharedRpc, slug: string): Promise<Shared> 
   const row = Array.isArray(res.data) ? res.data[0] : res.data;
   if (!row || typeof row !== "object" || !("data" in row) || !row.data) return { kind: "off" };
   const r = importText(JSON.stringify((row as { data: unknown }).data));
-  return r.ok ? { kind: "ok", character: r.character } : { kind: "bad", error: r.error };
+  return r.ok ? { kind: "ok", character: r.character, portraitPath: isPortraitPath((row as { portrait_path?: unknown }).portrait_path) ? (row as { portrait_path: string }).portrait_path : null } : { kind: "bad", error: r.error };
 }
 
 // ---- the Supabase adapter (the one place that knows the table)

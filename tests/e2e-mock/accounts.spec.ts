@@ -56,7 +56,7 @@ test("a rate-limit answer is explained, not shown raw", async ({ page }) => {
 test("the crumb row offers Sign in, then shows the email and Sign out", async ({ page }) => {
   await page.goto("/builder");
   await page.getByRole("button", { name: "New character" }).click();
-  await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Who are you?" })).toBeVisible();
   const entry = page.locator(".hsg-crumb .acct-entry");
   await expect(entry).toHaveText("Sign in");
   await entry.click();

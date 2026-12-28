@@ -10,7 +10,7 @@ const ch = (id: string, updated: string, name = id): Character => ({ ...marlowe(
 const remote = (c: Character, deleted = false, client_updated = c.updated): Remote => ({ id: c.id, client_updated, deleted, character: c });
 const run = (local: Character[], rem: Remote[], meta: Partial<SyncMeta> = {}) => {
   let n = 0;
-  return planMerge({ local: Object.fromEntries(local.map((c) => [c.id, c])), remote: rem, meta: { links: {}, deletes: {}, ...meta }, userId: ME, newId: () => `new-${++n}` });
+  return planMerge({ local: Object.fromEntries(local.map((c) => [c.id, c])), remote: rem, meta: { links: {}, deletes: {}, portraits: {}, ...meta }, userId: ME, newId: () => `new-${++n}` });
 };
 
 describe("merge: newer wins", () => {
@@ -115,7 +115,7 @@ describe("rows and storage", () => {
     const s = mem(); saveCharacter(ch("a", T(1)), s); saveCharacter(ch("b", T(1)), s);
     updateMeta((m) => { m.links.a = { user: ME, at: T(1) }; }, s);
     deleteCharacter("a", s); deleteCharacter("b", s);
-    expect(readMeta(s)).toEqual({ links: {}, deletes: { a: ME } });
+    expect(readMeta(s)).toEqual({ links: {}, deletes: { a: ME }, portraits: {} });
     expect(Object.keys(JSON.parse(s.m.get(KEY)!))).toEqual([]);
   });
   it("the saved hook says whether the character is new to this browser", () => {
@@ -125,6 +125,6 @@ describe("rows and storage", () => {
     expect(seen).toEqual([true, false]);
   });
   it("a damaged sync record reads as empty", () => {
-    const s = mem(); s.setItem("dhb:sync:v1", "{nope"); expect(readMeta(s)).toEqual({ links: {}, deletes: {} });
+    const s = mem(); s.setItem("dhb:sync:v1", "{nope"); expect(readMeta(s)).toEqual({ links: {}, deletes: {}, portraits: {} });
   });
 });

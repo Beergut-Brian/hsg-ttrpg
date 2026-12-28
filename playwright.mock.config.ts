@@ -29,6 +29,6 @@ export default defineConfig({
   ],
   webServer: [
     { command: "node tests/e2e-mock/mock-supabase.mjs", port: mockPort, reuseExistingServer: false },
-    { command: `npx next start -p ${port}`, port, env: { ...MOCK_ENV, NEXT_DIST_DIR: ".next-mock" }, reuseExistingServer: false, timeout: 60_000 },
+    { command: `npx next start -p ${port}`, port, env: { ...MOCK_ENV, NEXT_DIST_DIR: ".next-mock", SUPABASE_SECRET_KEY: "sb_secret_mock_value_for_tests", CRON_SECRET: "mock-cron-0123456789abcdef" }, reuseExistingServer: false, timeout: 60_000 },
   ],
 });

@@ -4,20 +4,21 @@
  * kept apart from the characters, under dhb:sync:v1, so a Character never changes shape.
  */
 import type { Character } from "./types";
+import type { PortraitEntry } from "./portraitSync";
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 export const SYNC_KEY = "dhb:sync:v1";
 
 /** `user` is the account the browser copy was last synced with; `at` is the character's `updated` at that moment. */
 export type Link = { user: string; at: string };
-export type SyncMeta = { links: Record<string, Link>; deletes: Record<string, string> };
+export type SyncMeta = { links: Record<string, Link>; deletes: Record<string, string>; portraits: Record<string, PortraitEntry> };
 /** The part of a public.characters row the merge looks at (data is already upgraded to a Character). */
-export type Remote = { id: string; client_updated: string; deleted: boolean; character: Character };
+export type Remote = { id: string; client_updated: string; deleted: boolean; character: Character; portrait_path?: string | null };
 
 const browserStore = (): Store | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
 
 export function readMeta(store: Store | null = browserStore()): SyncMeta {
-  const empty: SyncMeta = { links: {}, deletes: {} };
+  const empty: SyncMeta = { links: {}, deletes: {}, portraits: {} };
   try {
     const raw = store?.getItem(SYNC_KEY); if (!raw) return empty;
     const m = JSON.parse(raw) as Partial<SyncMeta>;
@@ -25,7 +26,9 @@ export function readMeta(store: Store | null = browserStore()): SyncMeta {
     const links: Record<string, Link> = {}, deletes: Record<string, string> = {};
     for (const [id, l] of Object.entries(obj(m.links))) { const x = obj(l); if (typeof x.user === "string" && typeof x.at === "string") links[id] = { user: x.user, at: x.at }; }
     for (const [id, u] of Object.entries(obj(m.deletes))) if (typeof u === "string") deletes[id] = u;
-    return { links, deletes };
+    const portraits: Record<string, PortraitEntry> = {};
+    for (const [id, p] of Object.entries(obj(m.portraits))) { const x = obj(p); if (typeof x.user === "string" && (typeof x.path === "string" || x.path === null)) portraits[id] = { user: x.user, path: x.path as string | null, ...(typeof x.dirty === "string" ? { dirty: x.dirty } : {}) }; }
+    return { links, deletes, portraits };
   } catch { return empty; }
 }
 export function writeMeta(meta: SyncMeta, store: Store | null = browserStore()): boolean {
@@ -118,9 +121,10 @@ export function planMerge(a: { local: Record<string, Character>; remote: Remote[
 }
 
 /** The Supabase row for a character. `user_id` is the signed-in user; RLS pins it to them. */
-export function toRow(c: Character, userId: string) {
+export function toRow(c: Character, userId: string, portraitPath?: string | null) {
   return {
     id: c.id, user_id: userId, schema: c.schema, data_version: String(c.dataVersion).slice(0, 20), name: c.name.slice(0, 90),
     class_id: c.classId ? c.classId.slice(0, 40) : null, data: c, client_updated: c.updated, deleted_at: null as string | null,
+    ...(portraitPath === undefined ? {} : { portrait_path: portraitPath }), // left out: the column is not touched
   };
 }

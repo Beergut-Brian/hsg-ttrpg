@@ -11,7 +11,8 @@ import { useSync } from "../../lib/builder/syncRuntime";
 import { liveLinkFor, loadSharedBySlug, shareShortLink, turnOffLink } from "../../lib/builder/shortlinkRuntime";
 import { shareKind, shortUrl } from "../../lib/builder/shortlink";
 import { standing, readMeta } from "../../lib/builder/sync";
-import { builderAccountsOn } from "../../lib/supabase/env";
+import { builderAccountsOn, supabaseSettings } from "../../lib/supabase/env";
+import { portraitUrl as portraitUrlOf } from "../../lib/builder/portraitSync";
 import { exportText, isStored, loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import { SHARE_KEY, packCharacter, packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
 import { choicesLeft, firstIncompleteStep, validate } from "../../lib/builder/validate";
@@ -22,7 +23,7 @@ import { usePortraitUrl } from "./StepYou";
 import { Reason } from "./ui";
 import { Sv } from "./BuilderRoot";
 
-type Load = { state: "loading" } | { state: "missing" } | { state: "off" } | { state: "unreachable" } | { state: "bad"; error: string } | { state: "ok"; c: Character; shared: boolean };
+type Load = { state: "loading" } | { state: "missing" } | { state: "off" } | { state: "unreachable" } | { state: "bad"; error: string } | { state: "ok"; c: Character; shared: boolean; remotePortrait?: string | null };
 
 async function copy(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
@@ -67,7 +68,7 @@ export default function SheetPage({ slug }: { slug?: string } = {}) {
     let live = true;
     void loadSharedBySlug(slug).then((r) => {
       if (!live) return;
-      setLoad(r.kind === "ok" ? { state: "ok", c: r.character, shared: true } : r.kind === "bad" ? { state: "bad", error: r.error } : r.kind === "off" ? { state: "off" } : { state: "unreachable" });
+      setLoad(r.kind === "ok" ? { state: "ok", c: r.character, shared: true, remotePortrait: r.portraitPath } : r.kind === "bad" ? { state: "bad", error: r.error } : r.kind === "off" ? { state: "off" } : { state: "unreachable" });
     });
     return () => { live = false; };
   }, [slug]);
@@ -76,7 +77,10 @@ export default function SheetPage({ slug }: { slug?: string } = {}) {
   const c = load.state === "ok" ? load.c : null;
   const d = useMemo(() => (c ? derive(c) : null), [c]);
   const issues = useMemo(() => (c ? validate(c) : []), [c]);
-  const portraitUrl = usePortraitUrl(c?.id ?? "", load.state === "ok" && !load.shared ? c?.portrait ?? null : null);
+  const ownUrl = usePortraitUrl(c?.id ?? "", load.state === "ok" && !load.shared ? c?.portrait ?? null : null);
+  // a short link shows the account's picture straight from the public bucket; a long link or file never carries one
+  const settings = supabaseSettings();
+  const portraitUrl = load.state === "ok" && load.shared ? (settings ? portraitUrlOf(settings.url, load.remotePortrait) : null) : ownUrl;
 
   // Keep the address bar shareable: a saved character's sheet URL carries its own #s= copy, refreshed when the character changes.
   // history.replaceState, so no new history entry; copying the address bar then works like the Share link in another browser.

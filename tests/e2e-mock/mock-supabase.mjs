@@ -12,6 +12,8 @@
 //   public.shares + public.get_shared_character (0001_builder_accounts.sql): slug check, one live row per character, 100 rows per user (revoked rows count),
 //     insert slug/character_id/user_id for a character of your own, update revoked_at only, select and delete your own; the rpc works for anon and shows live, undeleted rows only.
 //     POST /__seed_shares {rows:[...]} adds rows; GET /__db shows them.
+//   Storage (0002_storage.sql, bucket portraits): POST /storage/v1/object/portraits/<uid>/<character id>/<name>.webp (multipart or raw; own folder, image/webp, 1.5 MB),
+//     DELETE /storage/v1/object/portraits {prefixes}, public GET /storage/v1/object/public/portraits/<path>. POST /__fail_storage {n} fails the next n writes; GET /__objects lists what is stored.
 //   Sign in as player@example.com (a player), gm@example.com (the GM) or bea@example.com (a second player, display name Bea).
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -74,6 +76,12 @@ seed();
 let seq = 1000;
 let failWrites = 0;
 let failShares = 0;
+let failStorage = 0;
+const SECRET = "sb_secret_mock_value_for_tests"; // the mock's stand-in for the server's secret key; the real one never appears in this repo
+const isSecret = (req) => req.headers.apikey === SECRET && req.headers.authorization === `Bearer ${SECRET}`;
+let pings = 0, deletedUsers = [];
+const objects = new Map(); // storage.objects of the portraits bucket: path -> { type, bytes }
+const PORTRAIT_PATH = /^([0-9a-f-]{36})\/([0-9a-f-]{36})\/[a-z0-9]{8,32}\.webp$/;
 const STATUSES = ["new", "planned", "next", "in_progress", "shipped", "not_planned"];
 const nameOf = (uid) => db.profiles[uid]?.display_name?.trim() || "Player";
 const isGm = (u) => !!u && db.profiles[u.id]?.role === "gm";
@@ -84,7 +92,8 @@ function ideaRow(i, me) {
 }
 const like = (text, q) => text.toLowerCase().includes(q.toLowerCase());
 const PGERR = (message, code = "23514") => [400, { code, message, details: null, hint: null }];
-function rpc(fn, a, me) {
+function rpc(fn, a, me, req) {
+  if (fn === "keepalive_ping") { if (!isSecret(req)) return [403, { code: "42501", message: "permission denied for function keepalive_ping" }]; pings++; return [204, undefined]; }
   if (fn === "get_shared_character") { // works for anyone: live shares of characters that are not deleted
     const s = db.shares.find((x) => x.slug === a.p_slug && !x.revoked_at), c = s && db.characters.find((x) => x.id === s.character_id && !x.deleted_at);
     return [200, c ? [{ data: c.data, portrait_path: c.portrait_path ?? null, updated_at: c.updated_at }] : []];
@@ -194,6 +203,7 @@ function table(req, url, body, me) {
         if (b.user_id !== me.id) return [403, { code: "42501", message: "new row violates row-level security policy for table \"characters\"" }];
         const old = db.characters.find((x) => x.id === b.id);
         if (old && old.user_id !== me.id) return [403, { code: "42501", message: "new row violates row-level security policy (USING expression) for table \"characters\"" }];
+        if (b.portrait_path != null && !(PORTRAIT_PATH.test(b.portrait_path) && b.portrait_path.startsWith(`${b.user_id}/${b.id}/`))) return PGERR("new row for relation \"characters\" violates check constraint \"characters_portrait_path_check\"");
         if (!old && db.characters.filter((x) => x.user_id === me.id).length >= 100) return PGERR("character limit reached");
         const row = { ...b, created_at: old?.created_at ?? new Date().toISOString(), updated_at: new Date().toISOString() };
         if (old) Object.assign(old, row); else db.characters.push(row);
@@ -265,34 +275,88 @@ function table(req, url, body, me) {
   return [404, { message: "mock: not found" }];
 }
 
+// Storage, the portraits bucket (0002_storage.sql): public read, signed-in writes in your own folder, exactly two folders deep, .webp, image/webp, at most 1.5 MB.
+function storage(req, res, url, buf, body, send) {
+  const m = req.method, p = decodeURIComponent(url.pathname.slice("/storage/v1/".length));
+  const pub = /^object\/public\/portraits\/(.+)$/.exec(p);
+  if (pub) {
+    const o = objects.get(pub[1]);
+    if (m !== "GET" || !o) return send(404, { statusCode: "404", error: "not_found", message: "Object not found" });
+    res.writeHead(200, { "content-type": o.type, "cache-control": "public, max-age=31536000" }); return res.end(o.bytes);
+  }
+  if (p === "object/list/portraits" && m === "POST") { // the server's secret key lists a folder: sub-folders (no id) and files
+    if (!isSecret(req)) return send(403, { statusCode: "403", error: "Unauthorized", message: "mock: list needs the secret key" });
+    const prefix = (body.prefix ?? "").replace(/\/+$/, ""), seen = new Map();
+    for (const path of objects.keys()) {
+      if (prefix && !path.startsWith(prefix + "/")) continue;
+      const rest = prefix ? path.slice(prefix.length + 1) : path, [first, ...more] = rest.split("/");
+      seen.set(first, more.length ? { name: first, id: null } : { name: first, id: "obj-" + first });
+    }
+    return send(200, [...seen.values()]);
+  }
+  if (p === "object/portraits" && m === "DELETE" && isSecret(req)) { for (const path of body.prefixes ?? []) objects.delete(path); return send(200, []); }
+  const me = userOf(req);
+  if (!me) return send(401, { statusCode: "403", error: "Unauthorized", message: "new row violates row-level security policy" });
+  if (failStorage > 0 && m !== "GET") { failStorage--; return send(500, { statusCode: "500", error: "Internal", message: "mock: storage failed" }); }
+  const up = /^object\/portraits\/(.+)$/.exec(p);
+  if (up && m === "POST") {
+    const path = up[1], ok = PORTRAIT_PATH.exec(path);
+    if (!ok || ok[1] !== me.id) return send(403, { statusCode: "403", error: "Unauthorized", message: "new row violates row-level security policy" });
+    if (objects.has(path)) return send(409, { statusCode: "409", error: "Duplicate", message: "The resource already exists" });
+    let type = req.headers["content-type"] || "", bytes = buf;
+    const bd = /boundary=(.+)$/.exec(type);
+    if (bd) { // supabase-js sends a Blob as multipart form data: the file part is the one with a content-type of its own
+      const text = buf.toString("latin1"), parts = text.split(`--${bd[1]}`);
+      for (const part of parts) {
+        const head = part.indexOf("\r\n\r\n"); if (head < 0 || !/filename=/.test(part.slice(0, head))) continue;
+        type = /content-type:\s*([^\r\n]+)/i.exec(part.slice(0, head))?.[1] ?? "";
+        bytes = Buffer.from(part.slice(head + 4, part.length - 2), "latin1");
+      }
+    }
+    if (type !== "image/webp") return send(415, { statusCode: "415", error: "invalid_mime_type", message: "mime type " + type + " is not supported" });
+    if (bytes.length > 1572864) return send(413, { statusCode: "413", error: "Payload too large", message: "The object exceeded the maximum allowed size" });
+    objects.set(path, { type, bytes }); return send(200, { Key: "portraits/" + path });
+  }
+  if (p === "object/portraits" && m === "DELETE") { // remove(): own folder only; a path that is not there is not an error
+    for (const path of body.prefixes ?? []) if (path.startsWith(me.id + "/")) objects.delete(path);
+    return send(200, []);
+  }
+  return send(404, { statusCode: "404", error: "not_found", message: "mock: storage route not found" });
+}
+
 createServer((req, res) => {
   res.setHeader("connection", "close"); // no keep-alive: a client reusing a socket the server just timed out can stall until the test times out
   const origin = req.headers.origin || "*";
   res.setHeader("access-control-allow-origin", origin);
   res.setHeader("access-control-allow-credentials", "true");
-  res.setHeader("access-control-allow-headers", "authorization,apikey,content-type,x-client-info,x-supabase-api-version,prefer,accept,accept-profile,content-profile");
+  res.setHeader("access-control-allow-headers", "authorization,apikey,content-type,x-client-info,x-supabase-api-version,prefer,accept,accept-profile,content-profile,x-upsert,cache-control,x-metadata,range");
   res.setHeader("access-control-allow-methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
   if (req.method === "OPTIONS") { res.writeHead(204).end(); return; }
-  let raw = "";
-  req.on("data", (d) => (raw += d));
+  const chunks = [];
+  req.on("data", (d) => chunks.push(d));
   req.on("end", () => {
+    const buf = Buffer.concat(chunks), raw = buf.toString("utf8");
     const url = new URL(req.url, "http://x");
     let body = {};
     try { body = raw ? JSON.parse(raw) : {}; } catch { /* not JSON */ }
     const send = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(o === undefined ? "" : JSON.stringify(o)); };
     if (url.pathname === "/__log") return send(200, log);
-    if (url.pathname === "/__reset") { log.length = 0; failWrites = 0; failShares = 0; seed(); return send(200, {}); }
+    if (url.pathname === "/__reset") { log.length = 0; failWrites = 0; failShares = 0; failStorage = 0; pings = 0; deletedUsers = []; objects.clear(); seed(); return send(200, {}); }
     if (url.pathname === "/__seed_characters") { db.characters.push(...(body.rows ?? [])); return send(200, {}); }
     if (url.pathname === "/__edit_character") { const r = db.characters.find((x) => x.id === body.id); r.name = body.name; r.data = { ...r.data, name: body.name, updated: body.updated }; r.client_updated = body.updated; return send(200, {}); }
     if (url.pathname === "/__fail_characters") { failWrites = Number(body.n ?? 0); return send(200, {}); }
     if (url.pathname === "/__seed_shares") { db.shares.push(...(body.rows ?? [])); return send(200, {}); }
     if (url.pathname === "/__fail_shares") { failShares = Number(body.n ?? 0); return send(200, {}); }
-    if (url.pathname === "/__db") return send(200, db);
+    if (url.pathname === "/__seed_object") { objects.set(body.path, { type: "image/webp", bytes: Buffer.from("webp") }); return send(200, {}); }
+    if (url.pathname === "/__fail_storage") { failStorage = Number(body.n ?? 0); return send(200, {}); }
+    if (url.pathname === "/__objects") return send(200, [...objects].map(([path, o]) => ({ path, type: o.type, size: o.bytes.length })));
+    if (url.pathname === "/__db") return send(200, { ...db, pings, deletedUsers });
+    if (url.pathname.startsWith("/storage/v1/")) return storage(req, res, url, buf, body, send);
     log.push({ method: req.method, path: url.pathname, body: { ...body, code_challenge: undefined } });
     if (url.pathname.startsWith("/rest/v1/")) {
-      const me = userOf(req);
+      const me = isSecret(req) ? null : userOf(req);
       const parts = url.pathname.split("/");
-      const [code, out] = parts[3] === "rpc" ? rpc(parts[4], body, me) : table(req, url, body, me);
+      const [code, out] = parts[3] === "rpc" ? rpc(parts[4], body, me, req) : table(req, url, body, me);
       const single = (req.headers.accept || "").includes("pgrst.object");
       if (single && Array.isArray(out)) return out.length ? send(code, out[0]) : send(406, { code: "PGRST116", message: "JSON object requested, multiple (or no) rows returned" });
       return send(code, out);
@@ -307,6 +371,18 @@ createServer((req, res) => {
     }
     if (url.pathname === "/auth/v1/user") return send(200, userOf(req) ?? USER);
     if (url.pathname === "/auth/v1/token") return send(200, session(USERS.find((u) => `mock-refresh-${u.id}` === body.refresh_token) ?? USER));
+    const adminUser = /^\/auth\/v1\/admin\/users\/([0-9a-f-]{36})$/.exec(url.pathname);
+    if (adminUser && req.method === "GET") { // auth.admin.getUserById (deleteUser reads the user first)
+      if (!isSecret(req)) return send(401, { code: 401, msg: "mock: admin needs the secret key" });
+      const u = USERS.find((x) => x.id === adminUser[1]);
+      return u ? send(200, u) : send(404, { code: 404, error_code: "user_not_found", msg: "User not found" });
+    }
+    if (adminUser && req.method === "DELETE") { // auth.admin.deleteUser: the secret key only; the user's rows cascade
+      if (!isSecret(req)) return send(401, { code: 401, msg: "mock: admin needs the secret key" });
+      const uid = adminUser[1];
+      db.characters = db.characters.filter((c) => c.user_id !== uid); db.shares = db.shares.filter((x) => x.user_id !== uid);
+      deletedUsers.push(uid); return send(200, {});
+    }
     if (url.pathname === "/auth/v1/logout") return send(204);
     return send(404, { msg: "mock: not found" });
   });

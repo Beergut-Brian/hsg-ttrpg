@@ -61,7 +61,7 @@ test("a-d: signed in, Share link is a short link; it opens signed out, follows e
   expect(await a.p.evaluate(() => localStorage.getItem("dhb:characters:v1"))).toBeNull(); // viewing saved nothing
   await shot(a.p, "shared-view");
   // (c) the owner edits; the link shows it on reload
-  await page.goto(`/builder/edit?c=${id}&step=background`);
+  await page.goto(`/builder/edit?c=${id}&step=you`);
   await page.getByLabel("Name", { exact: true }).fill("Dara the Bold");
   await expect.poll(async () => (await db(page)).characters[0].name, { timeout: 8000 }).toBe("Dara the Bold");
   await a.p.reload();

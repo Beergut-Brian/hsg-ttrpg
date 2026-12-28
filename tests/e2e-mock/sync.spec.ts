@@ -29,7 +29,7 @@ test("a: signed in with 3 browser characters: one banner, Save to my account sen
   await signIn(page);
   const banner = page.getByTestId("save-banner");
   await expect(banner).toContainText("3 characters on this browser aren’t saved to your account.");
-  await expect(page.getByTestId("browser-only")).toHaveCount(3);
+  await expect(page.getByTestId("saved-browser").getByTestId("saved-row")).toHaveCount(3);
   await expect(page.getByRole("dialog")).toHaveCount(0); // no dialog opens by itself
   expect(await accountRows(page)).toHaveLength(0); // nothing is sent without the button
   await shot(page, "banner-before");
@@ -39,7 +39,7 @@ test("a: signed in with 3 browser characters: one banner, Save to my account sen
   const rows = await accountRows(page);
   expect(rows.map((r) => r.id).sort()).toEqual([uid(1), uid(2), uid(3)]);
   expect(rows.every((r) => r.user_id === ME && r.deleted_at === null)).toBe(true);
-  expect(rows.find((r) => r.id === uid(1))).toMatchObject({ name: "Ash", client_updated: "2026-12-05T00:00:00.000Z", schema: 1 });
+  expect(rows.find((r) => r.id === uid(1))).toMatchObject({ name: "Ash", client_updated: "2026-12-05T00:00:00.000Z", schema: 2 });
   await expect(page.getByTestId("save-note")).toContainText("Saved 3 characters to your account.");
   await shot(page, "banner-after");
   // local copies are kept and marked as synced to this account
@@ -72,7 +72,7 @@ test("c: an edit is saved in the browser at once and sent to the account about 2
   await page.request.post(`${MOCK}/__seed_characters`, { data: { rows: [row(c)] } });
   await signIn(page);
   await expect(page.getByTestId("saved").getByRole("heading", { name: "Fenn" })).toBeVisible();
-  await page.goto(`/builder/edit?c=${uid(21)}&step=background`);
+  await page.goto(`/builder/edit?c=${uid(21)}&step=you`);
   const name = page.getByLabel("Name", { exact: true });
   await name.fill("Fenn the Bold");
   await expect.poll(() => page.evaluate((id) => JSON.parse(localStorage.getItem("dhb:characters:v1")!)[id].name, uid(21))).toBe("Fenn the Bold");
@@ -91,7 +91,7 @@ test("d: signed out: no banner, no markers, nothing sent, the list is as it was"
   await expect(page.getByTestId("save-banner")).toHaveCount(0);
   await expect(page.getByTestId("browser-only")).toHaveCount(0);
   await expect(page.getByText("Your characters stay in this browser.")).toBeVisible();
-  await page.goto(`/builder/edit?c=${uid(31)}&step=background`);
+  await page.goto(`/builder/edit?c=${uid(31)}&step=you`);
   await page.getByLabel("Name", { exact: true }).fill("Gale II");
   await page.waitForTimeout(2600);
   expect(await writes(page)).toHaveLength(0);
