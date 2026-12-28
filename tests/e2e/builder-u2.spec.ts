@@ -296,6 +296,39 @@ test.describe("U2 art screens", () => {
     await one(page.locator("li.v-card[data-opt]"));
   });
 
+  test("before a class is chosen Evasion and HP show a dash, not 0; the real numbers show after", async ({ page }) => {
+    await seed(page, mk("u2n", { classId: null })); await open(page, "u2n", "you");
+    const bar = page.getByLabel("Sheet so far");
+    const mini = bar.locator(".hsg-sum__mini li");
+    for (const [i, name] of [[0, "Evasion"], [1, "HP"]] as const) {
+      await expect(mini.nth(i)).toContainText(name);
+      await expect(mini.nth(i)).toContainText("–");
+      await expect(mini.nth(i)).toContainText("not set yet");
+      await expect(mini.nth(i).locator("b")).not.toHaveText(/(^|\D)0(\D|$)/);
+    }
+    await expect(mini.nth(2)).toContainText("6"); // Stress does not depend on the class
+    if (phone()) await bar.getByRole("button", { name: /Show the sheet so far/ }).click();
+    const tiles = bar.locator(".hsg-tile");
+    for (const label of ["Evasion", "Hit Points"]) {
+      const t = tiles.filter({ hasText: label });
+      await expect(t).toContainText("–"); await expect(t).toContainText("not set yet");
+      await expect(t.getByRole("button")).toHaveCount(0); // nothing to explain yet
+      await expect(t).not.toHaveText(/(^|\D)0(\D|$)/);
+    }
+    // the sheet and Review show the same dash
+    await page.goto("/builder/sheet?c=u2n"); await page.getByTestId("sheet").waitFor();
+    await expect(page.locator("[data-sheet=evasion]")).toContainText("–");
+    await expect(page.locator("[data-sheet=evasion] .v-printonly")).toBeHidden(); // the 0 is for print only
+    expect(await page.locator("[data-sheet=evasion]").innerText()).not.toMatch(/0/);
+    await open(page, "u2n", "review");
+    await expect(page.getByText("Evasion and HP not set yet")).toBeVisible();
+    // choose a class: the real numbers
+    await seed(page, mk("u2n2", { classId: "sorcerer" })); await open(page, "u2n2", "you");
+    await expect(mini.nth(0).locator("b")).toHaveText(/^\d+/);
+    await expect(mini.nth(0)).not.toContainText("–");
+    await expect(mini.nth(1)).not.toContainText("not set yet");
+  });
+
   test("image budget: files and bytes the builder loads per screen at this width", async ({ page }) => {
     test.skip(!process.env.BUDGET_OUT && !phone(), "measured at 390 for the handoff; BUDGET_OUT writes the table");
     const { bytes } = await routeArt(page);

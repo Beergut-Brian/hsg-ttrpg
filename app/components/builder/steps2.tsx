@@ -258,7 +258,7 @@ export function Review({ c, d, issues }: StepProps) {
     { step: "class", label: "Class and subclass", value: cls ? `${cls.name}${sub ? `, ${sub.name}` : ""}` : none },
     { step: "heritage", label: "Heritage", value: [anc, com?.name, tr ? `${tr.name} (transformation, needs GM permission)` : null].filter(Boolean).join(" · ") || none },
     { step: "traits", label: "Traits", value: Object.entries(d.traits).map(([t, v]) => `${cap(t)} ${v.base === null ? "–" : (v.base > 0 ? "+" : "") + v.base}`).join(", ") },
-    { step: "numbers", label: "Numbers", value: `Evasion ${d.evasion}, HP ${d.hp}, Stress ${d.stress}, Hope ${d.hope}` },
+    { step: "numbers", label: "Numbers", value: `${cls ? `Evasion ${d.evasion}, HP ${d.hp}` : "Evasion and HP not set yet"}, Stress ${d.stress}, Hope ${d.hope}` },
     { step: "equipment", label: "Equipment", value: [getWeapon(c.primaryId)?.name, getWeapon(c.secondaryId)?.name, arm?.name ?? (d.bareBones ? "Bare Bones (no armor)" : "no armor")].filter(Boolean).join(", ") },
     { step: "background", label: "Look", value: lookSentence(c.look) ?? "Not written yet" },
     { step: "experiences", label: "Experiences", value: <span className="hsg-review-exp">{d.experiences.map((e, i) => <span key={i} style={{ display: "block" }}>{e.name || "(blank)"} {e.bonus >= 0 ? "+" : ""}{e.bonus}{e.description ? <small className="hsg-note" style={{ display: "block" }}>{e.description}</small> : null}</span>)}</span> },

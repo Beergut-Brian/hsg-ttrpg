@@ -13,6 +13,9 @@ const ABBR: Record<string, string> = { agility: "AGI", strength: "STR", finesse:
 const plus = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 const spoken = (n: number) => (n > 0 ? `plus ${n}` : n < 0 ? `minus ${-n}` : "zero");
 
+/** A dash for a number that is not worked out yet, with words for a screen reader. */
+const Unset = () => <b className="none"><span aria-hidden="true">–</span><span className="sr-only">not set yet</span></b>;
+
 type Why = { key: keyof Derived["why"]; label: string; v: string };
 
 /** Sticky "Sheet so far" dock (phone and tablet) / right-hand panel (from 1080px). Children render the Back / Next row. */
@@ -46,8 +49,11 @@ export default function SummaryBar({ c, d, showArmor, showCards, children, error
   const [why, setWhy] = useState<keyof Derived["why"] | null>(null);
   const thr = showArmor ? `${d.thrMajor}/${d.thrSevere}` : "–";
   const arm = showArmor ? String(d.armorScore) : "–";
+  // Evasion and Hit Points start from the class: a dash until one is chosen, not a false 0
+  const hasClass = !!getClass(c.classId);
+  const evasion = hasClass ? String(d.evasion) : "–", hp = hasClass ? String(d.hp) : "–";
   const stats: Why[] = [
-    { key: "evasion", label: "Evasion", v: String(d.evasion) }, { key: "hp", label: "Hit Points", v: String(d.hp) }, { key: "stress", label: "Stress", v: String(d.stress) }, { key: "hope", label: "Hope", v: String(d.hope) },
+    { key: "evasion", label: "Evasion", v: evasion }, { key: "hp", label: "Hit Points", v: hp }, { key: "stress", label: "Stress", v: String(d.stress) }, { key: "hope", label: "Hope", v: String(d.hope) },
     { key: "armorScore", label: "Armor Score", v: arm }, { key: "thresholds", label: "Thresholds", v: thr },
   ];
   const cur = stats.find((s) => s.key === why);
@@ -58,8 +64,8 @@ export default function SummaryBar({ c, d, showArmor, showCards, children, error
         <div className="hsg-sum__title" aria-hidden="true"><span className="hsg-sum__h">Sheet so far</span><Sv id="duo" /></div>
         <div className="hsg-sum__bar">
           <ul className="sum-stats hsg-sum__mini">
-            <li><span>Evasion</span><b>{d.evasion}</b></li>
-            <li><span>HP</span><b>{d.hp}</b></li>
+            <li><span>Evasion</span>{hasClass ? <b>{evasion}</b> : <Unset />}</li>
+            <li><span>HP</span>{hasClass ? <b>{hp}</b> : <Unset />}</li>
             <li><span>Stress</span><b>{d.stress}</b></li>
             <li className="hsg-is-hope"><span>Hope</span><b>{d.hope}</b></li>
             <li><span>Armor</span><b className={showArmor ? "" : "none"}>{arm}</b></li>
@@ -77,7 +83,7 @@ export default function SummaryBar({ c, d, showArmor, showCards, children, error
               return (
                 <div key={s.key} className={`hsg-tile hsg-cut hsg-cut--plain${s.key === "hope" ? " hsg-tile--hope" : ""}${why === s.key ? " hsg-is-open" : ""}`}>
                   <dt>{s.label}</dt>
-                  <dd><b className={none ? "none" : ""}>{s.v}</b>
+                  <dd>{none && !hasClass && (s.key === "evasion" || s.key === "hp") ? <Unset /> : <b className={none ? "none" : ""}>{s.v}</b>}
                     {none ? null : <button className="why hsg-whybtn" type="button" aria-expanded={why === s.key} aria-controls={why === s.key ? "sum-why" : undefined} aria-label={`Why is ${s.label} ${s.v}?`} onClick={() => setWhy(why === s.key ? null : s.key)}>why?<Sv id="i-chev" /></button>}</dd>
                 </div>
               );

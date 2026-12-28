@@ -179,7 +179,7 @@ export default function Sheet({ c, d, h1Ref, portraitUrl }: { c: Character; d: D
           <div className="hsg-core">
             <div className="sh-box hsg-die hsg-die--hope hsg-cut">
               <h2 className="sh-k hsg-lbl">Evasion</h2>
-              <div className="hsg-die__fig"><Sv id="d12" /><b data-sheet="evasion">{d.evasion}</b></div>
+              <div className="hsg-die__fig"><Sv id="d12" /><b data-sheet="evasion">{cls ? d.evasion : <><span className="v-screenonly" aria-hidden="true">–</span><span className="sr-only v-screenonly">not set yet</span><span className="v-printonly">{d.evasion}</span></>}</b></div>
               <p className="hsg-die__sub">Starts at {cls?.evasion ?? "–"}</p>
             </div>
             <div className="sh-box hsg-die hsg-die--fear hsg-cut">
