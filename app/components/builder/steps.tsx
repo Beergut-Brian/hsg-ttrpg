@@ -10,7 +10,7 @@ import { planSuggested, type GearSet } from "../../lib/builder/gear";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
 import type { AncestryRec, Character, Derived, Issue, SubclassRec, Trait, WeaponRec } from "../../lib/builder/types";
 import { Brew, Cite, Chevron, Dom, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, arrowFocus, tabFor, BookTag } from "./ui";
-import { ArtImage, ArtMissing, FullSizeBtn, ZoomBtn, useCardViewer, useTileCols } from "./art";
+import { ArtImage, ArtMissing, ZoomBtn, useCardViewer, useTileCols } from "./art";
 import { CardGrid } from "./CardGrid";
 import { cardArt, classArt, rowEnd, subclassCardArt } from "../../lib/builder/art";
 import { Sv } from "./BuilderRoot";
@@ -102,7 +102,7 @@ function SubCard({ sc, checked, dim, tab, onPick, onZoom }: { sc: SubclassRec; c
       {checked ? <Flag /> : null}
       <div className="v-subcard__img">
         {art ? <ArtImage className="v-cardimg" file={art.thumb} full={art} sizes={ZOOM_SIZES} alt={art.alt} sigil="star" label={sc.name} /> : <ArtMissing w={360} h={505} alt={`${sc.name} subclass`} className="v-cardimg" label={sc.name} />}
-        {art ? <ZoomBtn name={`${sc.name} Foundation card`} onOpen={onZoom} /> : null}
+        {art ? <ZoomBtn vkey={`sub-${sc.id}`} name={`${sc.name} Foundation card`} onOpen={onZoom} /> : null}
       </div>
       <div className="v-pickrow opt-head">
         <div className="v-pickrow__pick" role="radio" aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`s-${sc.id}`} onKeyDown={key}>
@@ -114,7 +114,6 @@ function SubCard({ sc, checked, dim, tab, onPick, onZoom }: { sc: SubclassRec; c
         </div>
         <Cite src={sc.src} />
       </div>
-      {art ? <div className="v-card__btns"><FullSizeBtn vkey={`sub-${sc.id}`} name={`${sc.name} Foundation card`} onOpen={onZoom} /></div> : null}
     </li>
   );
 }

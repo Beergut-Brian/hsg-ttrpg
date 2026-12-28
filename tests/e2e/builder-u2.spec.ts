@@ -242,12 +242,15 @@ test.describe("U2 art screens", () => {
     await page.keyboard.press("Space");
     await expect(page.getByRole("radio", { name: /^Guardian/ })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByTestId("class-panel")).toBeVisible();
-    // Tab goes on through the panel to a subclass card and its Full size button
+    // the corner zoom button is the one control that opens a card full size: Shift+Tab from the card's radio reaches it
     const full = page.locator("ul.v-subcards li.v-subcard").first().getByRole("button", { name: /full size/ });
     await page.locator("ul.v-subcards li.v-subcard [role=radio]").first().focus();
     await page.keyboard.press("Space");
-    await tab(2); // its cite chip, then its Full size button
+    await page.keyboard.press("Shift+Tab");
     await expect(full).toBeFocused();
+    await expect(full).toHaveClass(/v-zoom/);
+    const box = await full.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44); expect(box!.height).toBeGreaterThanOrEqual(44);
     await page.keyboard.press("Enter");
     const dlg = page.getByRole("dialog");
     await expect(dlg).toBeVisible();
@@ -263,11 +266,34 @@ test.describe("U2 art screens", () => {
     await page.getByRole("checkbox").first().focus();
     await page.keyboard.press("Space");
     await expect(page.getByTestId("card-counter")).toHaveText(/Picked 1 of 2/);
-    await tab(2); // cite, then Full size
+    await page.keyboard.press("Shift+Tab");
+    const zoom = page.locator("li.v-card[data-opt] .v-zoom").first();
+    await expect(zoom).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(zoom).toBeFocused(); // focus comes back to the corner button
+  });
+
+  test("one control per card opens it full size: the labelled corner icon, no text button, 44 px", async ({ page }) => {
+    await seed(page, mk("u2z", { classId: "sorcerer" })); await open(page, "u2z", "class");
+    const one = async (list: ReturnType<Page["locator"]>) => {
+      const n = await list.count();
+      expect(n).toBeGreaterThan(1);
+      for (let i = 0; i < n; i++) {
+        const card = list.nth(i);
+        await expect(card.getByRole("button", { name: /full size/ })).toHaveCount(1);
+        await expect(card.getByText("Full size", { exact: true })).toHaveCount(0);
+        await expect(card.locator(".v-zoom")).toHaveAttribute("aria-label", /^See .+ full size$/);
+        await expect(card.locator(".v-zoom")).not.toHaveAttribute("tabindex", "-1");
+        const b = await card.locator(".v-zoom").boundingBox();
+        expect(b!.width).toBeGreaterThanOrEqual(44); expect(b!.height).toBeGreaterThanOrEqual(44);
+      }
+    };
+    await one(page.locator("ul.v-subcards li.v-subcard"));
+    await open(page, "u2z", "cards");
+    await one(page.locator("li.v-card[data-opt]"));
   });
 
   test("image budget: files and bytes the builder loads per screen at this width", async ({ page }) => {

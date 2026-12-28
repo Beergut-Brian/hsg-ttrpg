@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import type { CardArt } from "../../lib/builder/art";
 import type { Src } from "../../lib/builder/types";
-import { ArtImage, ArtMissing, FullSizeBtn, ZoomBtn, useCardViewer, useTileCols, type ViewerItem } from "./art";
+import { ArtImage, ArtMissing, ZoomBtn, useCardViewer, useTileCols, type ViewerItem } from "./art";
 import { BookTag, Chevron, Cite, Flag, arrowFocus, tabFor } from "./ui";
 
 export interface CardEntry {
@@ -69,7 +69,7 @@ function Card({ e, role, tab, eager, onZoom }: { e: CardEntry; role: "radio" | "
       {e.checked ? <Flag /> : null}
       <div className="v-card__img">
         {e.art ? <ArtImage className="v-cardimg" file={e.art.thumb} alt={e.art.alt} eager={eager} sigil={e.sigil} label={e.name} /> : <ArtMissing w={NONE_ART.w} h={NONE_ART.h} alt="" className="v-cardimg v-none" sigil={e.sigil} label={e.name} />}
-        {e.art ? <ZoomBtn name={e.name} onOpen={onZoom} /> : null}
+        {e.art ? <ZoomBtn vkey={`c-${e.id}`} name={e.name} onOpen={onZoom} /> : null}
       </div>
       <div className="v-pickrow opt-head">
         <div className="v-pickrow__pick" role={role} aria-checked={e.checked} aria-disabled={off ? true : undefined} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${e.id}`} aria-describedby={off ? `e-${e.id}` : undefined} onKeyDown={key}>
@@ -82,9 +82,8 @@ function Card({ e, role, tab, eager, onZoom }: { e: CardEntry; role: "radio" | "
         <Cite src={e.src} />
       </div>
       {off ? <span className="v-nope" id={`e-${e.id}`}>{e.blocked}</span> : null}
-      {e.art || e.inline ? (
+      {e.inline ? (
         <div className="v-card__btns">
-          {e.art ? <FullSizeBtn vkey={`c-${e.id}`} name={e.name} onOpen={onZoom} /> : null}
           {e.inline ? <button type="button" className="v-expand" aria-expanded={open} aria-controls={`body-${e.id}`} onClick={() => setOpen(!open)}>{open ? "Hide details" : "Details"}<Chevron up={open} /></button> : null}
         </div>
       ) : null}

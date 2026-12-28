@@ -133,11 +133,7 @@ export function useCardViewer(items: ViewerItem[]): { open: (key: string) => voi
   return { open, node };
 }
 
-/** Two ways to open the viewer. The corner button on the picture is for a finger or a mouse and stays out of the Tab order and the reading order (its twin below the card is what keyboard and screen reader users get). */
-export const ZoomBtn = ({ name, onOpen }: { name: string; onOpen: () => void }) => (
-  <button type="button" className="v-zoom" tabIndex={-1} aria-hidden="true" onClick={(e) => { e.stopPropagation(); onOpen(); }} data-testid="zoom-corner" data-name={name}><Sv id="i-zoom" /></button>
-);
-/** The same action as a labelled button under the card, in reading order: data-vkey lets the viewer give focus back to it. */
-export const FullSizeBtn = ({ vkey, name, onOpen }: { vkey: string; name: string; onOpen: () => void }) => (
-  <button type="button" className="v-expand v-full" data-vkey={vkey} aria-label={`See ${name} full size`} onClick={(e) => { e.stopPropagation(); onOpen(); }}><Sv id="i-zoom" />Full size</button>
+/** The one control that opens a card full size: a round zoom icon in the picture's corner, a labelled button in the Tab order (44 px, visible focus ring). data-vkey lets the viewer give focus back to it. */
+export const ZoomBtn = ({ vkey, name, onOpen }: { vkey: string; name: string; onOpen: () => void }) => (
+  <button type="button" className="v-zoom" data-vkey={vkey} aria-label={`See ${name} full size`} onClick={(e) => { e.stopPropagation(); onOpen(); }} data-testid="zoom-corner" data-name={name}><Sv id="i-zoom" /></button>
 );
