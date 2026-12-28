@@ -1,0 +1,52 @@
+# Weekly backup of the builder's Supabase data. OFF: it has no schedule and runs only when someone starts it by hand
+# (Actions > Backup > Run workflow). To turn it on, uncomment the schedule block below AND add the repository secret
+# SUPABASE_DB_URL (the project's connection string) and SUPABASE_SECRET_KEY plus SUPABASE_URL for the portraits.
+# Only valid in a PRIVATE repository: the artifact holds players' characters. Not run by the build; nothing here talks to a project until switched on.
+name: Backup
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "17 5 * * 0"   # Sundays, 05:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    if: ${{ vars.BACKUP_ENABLED == 'yes' }}   # a second switch: the repository variable must be set to "yes"
+    steps:
+      - uses: supabase/setup-cli@v1
+      - name: Dump schema and public data
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f out/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only -s public -f out/data.sql
+      - name: Download the portraits (the dump skips the storage schema)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p out/portraits
+          # list <user>/<character>/ folders with the secret key, then fetch each file from the public bucket
+          node -e '
+            const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY, fs = require("fs");
+            const h = { authorization: "Bearer " + key, apikey: key, "content-type": "application/json" };
+            const ls = async (prefix) => (await (await fetch(url + "/storage/v1/object/list/portraits", { method: "POST", headers: h, body: JSON.stringify({ prefix, limit: 1000 }) })).json());
+            (async () => {
+              for (const u of await ls("")) for (const c of await ls(u.name)) for (const f of await ls(u.name + "/" + c.name)) {
+                const p = `${u.name}/${c.name}/${f.name}`;
+                fs.mkdirSync("out/portraits/" + u.name + "/" + c.name, { recursive: true });
+                fs.writeFileSync("out/portraits/" + p, Buffer.from(await (await fetch(url + "/storage/v1/object/public/portraits/" + p)).arrayBuffer()));
+              }
+            })();
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builder-backup
+          path: out
+          retention-days: 90

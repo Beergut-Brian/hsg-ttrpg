@@ -7,9 +7,20 @@ const app = walk("app").filter((f) => /\.(tsx?|css)$/.test(f));
 const SECRET = /SUPABASE_SECRET_KEY|CRON_SECRET|sb_secret|service_role/;
 
 describe("secrets stay on the server", () => {
-  it("no file under app/ or the proxy names a secret key (S1 uses none; later runs read them in route handlers only)", () => {
-    expect(app.filter((f) => SECRET.test(readFileSync(f, "utf8")))).toEqual([]);
+  // the only files that may name a secret key: the secret-key client and the cron route. Both are server code.
+  const SERVER_ONLY = [join("app", "lib", "supabase", "admin.ts"), join("app", "api", "builder", "keepalive", "route.ts")];
+  it("no file under app/ or the proxy names a secret key, except the secret-key client and the keepalive route", () => {
+    expect(app.filter((f) => SECRET.test(readFileSync(f, "utf8")) && !SERVER_ONLY.includes(f))).toEqual([]);
     expect(SECRET.test(readFileSync("proxy.ts", "utf8"))).toBe(false);
+  });
+  it("those server files are imported only from route handlers and server-only libs, never from a client component", () => {
+    const serverLibs = [join("app", "lib", "supabase", "admin"), join("app", "lib", "builder", "accountServer")];
+    for (const f of app) {
+      const t = readFileSync(f, "utf8");
+      if (!/from "[^"]*(supabase\/admin|builder\/accountServer|\.\/accountServer)"/.test(t)) continue;
+      expect(/"use client"/.test(t), f).toBe(false);
+      expect(f.startsWith(join("app", "api")) || serverLibs.some((l) => f.startsWith(l)) || f === join("app", "lib", "builder", "accountServer.ts"), f).toBe(true);
+    }
   });
   it("no client component or shared lib reads a non-public env name", () => {
     const risky = app.filter((f) => /"use client"/.test(readFileSync(f, "utf8")) || f.includes(join("lib", "supabase", "env")) || f.includes(join("lib", "supabase", "client")));

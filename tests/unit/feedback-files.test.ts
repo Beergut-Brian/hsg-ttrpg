@@ -97,7 +97,9 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 describe("no secret in client code", () => {
   it("nothing under app/ reads a secret key name or the service role", () => {
+    const serverOnly = ["app/lib/supabase/admin.ts", "app/api/builder/keepalive/route.ts"]; // the secret-key client and the cron route (accounts-files.test.ts checks who imports them)
     for (const f of walk("app")) {
+      if (serverOnly.includes(f.split("\\").join("/"))) continue;
       const t = readFileSync(f, "utf8");
       expect(t, f).not.toMatch(/SUPABASE_SECRET_KEY|SERVICE_ROLE|service_role|CRON_SECRET/);
     }
