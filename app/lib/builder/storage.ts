@@ -151,7 +151,7 @@ export function importText(text: string): { ok: true; character: Character; port
   let raw: unknown;
   try { raw = JSON.parse(text); } catch { return { ok: false, error: "That file is not valid JSON." }; }
   const up = upgrade(raw);
-  if (!up) return { ok: false, error: "That file is not a Daggerheart builder character (schema 1)." };
+  if (!up) return { ok: false, error: "That file is not a Daggerheart builder character (schema 2)." };
   const c = shapeOf(up);
   if (!c) return { ok: false, error: "That file is missing parts of a character, or they are the wrong kind." };
   const bad = unknownIds(c);

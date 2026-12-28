@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { KeyboardEvent } from "react";
 import Link from "next/link";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, getArmor, TRANSFORMATIONS, adjectiveForRoll, adjectivesOf, getSuggested, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
@@ -7,8 +8,11 @@ import { core, hf } from "../../lib/builder/cite";
 import { BARE_BONES, BARE_BONES_NOTICE, COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, MAX_LABEL, MAX_SAYING, MAX_SHORT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import { planSuggested, type GearSet } from "../../lib/builder/gear";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
-import type { AncestryRec, Character, Derived, Issue, Trait, WeaponRec } from "../../lib/builder/types";
-import { Brew, Cite, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, tabFor, BookTag } from "./ui";
+import type { AncestryRec, Character, Derived, Issue, SubclassRec, Trait, WeaponRec } from "../../lib/builder/types";
+import { Brew, Cite, Chevron, Dom, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, arrowFocus, tabFor, BookTag } from "./ui";
+import { ArtImage, ArtMissing, ZoomBtn, useCardViewer, useTileCols } from "./art";
+import { CardGrid } from "./CardGrid";
+import { cardArt, classArt, rowEnd, subclassCardArt } from "../../lib/builder/art";
 import { Sv } from "./BuilderRoot";
 
 export interface StepProps { c: Character; set: (f: (c: Character) => Character) => void; d: Derived; issues: Issue[] }
@@ -25,7 +29,191 @@ function Field({ label, value, onChange, hint, max, id }: { label: string; value
   );
 }
 
-/* ---------------- Step 1: class and subclass ---------------- */
+/* ---------------- Step 2: class and subclass ---------------- */
+const ZOOM_SIZES = "(min-width:1080px) 240px, 45vw";
+
+/** One class tile: official art with a name plate. The tile is the radio; the cite chip sits beside it, not inside. */
+function ClassTile({ k, checked, tab, eager, onPick }: { k: ReturnType<typeof getClass> & object; checked: boolean; tab: boolean; eager: boolean; onPick: () => void }) {
+  const art = classArt(k.id), hfBook = k.book === "hope-and-fear";
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); onPick(); } else arrowFocus(e);
+  };
+  return (
+    <li className={`v-tile hsg-cut${checked ? " hsg-is-chosen" : ""}`} role="none" data-opt={k.id} data-checked={checked}
+      onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) onPick(); }}>
+      <div className="v-tile__pick" role="radio" aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${k.id}`} onKeyDown={key}>
+        {art ? <ArtImage className="v-tile__img" file={art.tile} alt="" eager={eager} sigil={SIGILS[k.id]} label={k.name} /> : <ArtMissing w={360} h={450} alt="" className="v-tile__img" sigil={SIGILS[k.id]} label={k.name} />}
+        <span className={`hsg-radio${checked ? " hsg-on" : ""}`} aria-hidden="true" />
+        {checked ? <Flag /> : hfBook ? <span className="v-book" aria-hidden="true">H&amp;F</span> : null}
+      </div>
+      <div className="opt-head v-tile__plate">
+        <h3 className="v-tile__name opt-name" id={`o-${k.id}`}>{k.name}{hfBook ? <span className="sr-only"> Hope and Fear</span> : null}<Cite src={k.src} /></h3>
+        <span className="v-tile__doms">{k.domains.map((d) => <Dom key={d} d={d} />)}</span>
+        <span className="v-tile__facts"><b>Evasion {k.evasion}</b> · <b>HP {k.hp}</b></span>
+      </div>
+    </li>
+  );
+}
+
+/** The chosen class's panel, inside the grid right under its row: hero art, Hope feature, features, then the subclasses. */
+function ClassPanel({ k, c, set, setFc, str }: { k: NonNullable<ReturnType<typeof getClass>>; c: Character; set: StepProps["set"]; setFc: (k: string, v: string | string[]) => void; str: (k: string) => string }) {
+  const art = classArt(k.id), subs = subclassesOf(k.id), sub = getSubclass(c.subclassId);
+  const [more, setMore] = useState(false);
+  const rest = k.classFeatures.slice(1);
+  const items = subs.flatMap((sc) => { const a = subclassCardArt(sc.id, "foundation"); return a ? [{ key: sc.id, name: `${sc.name}, Foundation`, kind: "Subclass card · Foundation", art: a, summary: sc.foundation.map((f) => f.name).join(" · "), src: sc.src, action: { label: c.subclassId === sc.id ? "Chosen" : `Choose ${sc.name}`, disabled: c.subclassId === sc.id ? "Already your subclass" : undefined, run: () => set((x) => ({ ...x, subclassId: sc.id })) } }] : []; });
+  const viewer = useCardViewer(items);
+  const subIds = subs.map((s) => s.id), subTab = tabFor(subIds, c.subclassId);
+  return (
+    <li className="v-panel hsg-cut" role="none" data-testid="class-panel"><section aria-label={`${k.name}, chosen class`}>
+      <div className="v-panel__top">
+        <div className="v-panel__hero">{art ? <ArtImage file={art.hero} alt="" eager sigil={SIGILS[k.id]} label={k.name} /> : <ArtMissing w={480} h={270} alt="" sigil={SIGILS[k.id]} label={k.name} />}</div>
+        <div className="v-panel__text">
+          <h2 className="v-panel__title">{k.name} <Flag /><Cite src={k.src} /></h2>
+          <p className="v-panel__facts"><span><b>Evasion {k.evasion}</b> · <b>HP {k.hp}</b></span>{k.domains.map((d) => <Dom key={d} d={d} />)}</p>
+          <Feat k="Hope feature"><FeatRow name={k.hopeFeature.name} text={k.hopeFeature.summary} /></Feat>
+          <Feat k="Class features">{k.classFeatures.slice(0, 1).map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}{more ? rest.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />) : null}</Feat>
+          {more ? <Feat k="Class items (pick one in Equipment)"><FeatRow text={`${cap(k.classItems[0])}, or ${k.classItems[1]}.`} /></Feat> : null}
+          <button type="button" className="v-more" aria-expanded={more} onClick={() => setMore(!more)}><Chevron up={more} />{more ? "Show less" : `${rest.length ? `${rest.length} more class feature${rest.length === 1 ? "" : "s"} and ` : ""}class items`}</button>
+        </div>
+      </div>
+      <div className="v-panel__sub">
+        <h3 className="v-h2">Choose a subclass</h3>
+        <p className="sh-note" style={{ margin: 0 }}>Tap a card to choose it, or its corner button to see it full size. Only the Foundation card applies at level 1.</p>
+        <ul className="v-subcards" role="radiogroup" aria-label={`${k.name} subclass`}>
+          {subs.map((sc) => <SubCard key={sc.id} sc={sc} checked={c.subclassId === sc.id} dim={!!c.subclassId && c.subclassId !== sc.id} tab={subTab(sc.id)} onPick={() => set((x) => ({ ...x, subclassId: sc.id }))} onZoom={() => viewer.open(sc.id)} />)}
+        </ul>
+        {sub && sub.classId === k.id ? <SubDetails sub={sub} c={c} setFc={setFc} str={str} /> : null}
+      </div>
+      {viewer.node}
+    </section></li>
+  );
+}
+
+function SubCard({ sc, checked, dim, tab, onPick, onZoom }: { sc: SubclassRec; checked: boolean; dim: boolean; tab: boolean; onPick: () => void; onZoom: () => void }) {
+  const art = subclassCardArt(sc.id, "foundation");
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); onPick(); } else arrowFocus(e);
+  };
+  return (
+    <li className={`v-subcard${checked ? " hsg-is-chosen" : ""}${dim ? " v-dim" : ""}`} role="none" data-sub={sc.id} data-checked={checked}
+      onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button")) onPick(); }}>
+      {checked ? <Flag /> : null}
+      <div className="v-subcard__img">
+        {art ? <ArtImage className="v-cardimg" file={art.thumb} full={art} sizes={ZOOM_SIZES} alt={art.alt} sigil="star" label={sc.name} /> : <ArtMissing w={360} h={505} alt={`${sc.name} subclass`} className="v-cardimg" label={sc.name} />}
+        {art ? <ZoomBtn vkey={`sub-${sc.id}`} name={`${sc.name} Foundation card`} onOpen={onZoom} /> : null}
+      </div>
+      <div className="v-pickrow opt-head">
+        <div className="v-pickrow__pick" role="radio" aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`s-${sc.id}`} onKeyDown={key}>
+          <span className={`hsg-radio${checked ? " hsg-on" : ""}`} aria-hidden="true" />
+          <div style={{ minWidth: 0 }}>
+            <span className="v-name" id={`s-${sc.id}`}>{sc.name}{sc.book === "hope-and-fear" ? <> <BookTag book={sc.book} /></> : null}</span>
+            <span className="v-meta">{`Spellcast: ${sc.spellcastTrait ? cap(sc.spellcastTrait) : "none"} · ${sc.foundation.map((f) => f.name).join(", ")}`}</span>
+          </div>
+        </div>
+        <Cite src={sc.src} />
+      </div>
+    </li>
+  );
+}
+
+/** Foundation (now) and the two later cards of the chosen subclass; Specialization and Mastery are dimmed, "later levels". */
+function Trio({ sub }: { sub: SubclassRec }) {
+  const tiers = [["foundation", "Foundation · now"], ["specialization", "Specialization · later levels"], ["mastery", "Mastery · later levels"]] as const;
+  return (
+    <div className="v-trio" data-testid="subclass-trio">
+      {tiers.map(([t, cap2]) => {
+        const a = subclassCardArt(sub.id, t);
+        return (
+          <figure key={t} className={t === "foundation" ? undefined : "v-later"}>
+            {a ? <ArtImage className="v-cardimg" file={t === "foundation" ? a.thumb : a.mini} alt={a.alt} sigil="star" label={sub.name} /> : <ArtMissing w={120} h={168} alt={`${sub.name} subclass, ${t} card`} className="v-cardimg" label={sub.name} />}
+            <figcaption>{cap2}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+function SubDetails({ sub, c, setFc, str }: { sub: SubclassRec; c: Character; setFc: (k: string, v: string | string[]) => void; str: (k: string) => string }) {
+  const cls = getClass(c.classId)!;
+  const stances = Array.isArray(c.featureChoices.stances) ? (c.featureChoices.stances as string[]) : [];
+  const hasChoices = sub.id === "elemental-origin" || cls.id === "warlock" || !!sub.stanceChoice || sub.id === "beastbound";
+  const elTab = tabFor([...ELEMENTS], str("element"));
+  const want = sub.stanceChoice?.count ?? 0;
+  return (
+    <div className="v-detail" data-testid="subclass-detail">
+      <h3 className="v-h3">{sub.name}</h3>
+      <Trio sub={sub} />
+      <Feat k={`${sub.name}, foundation`}>{sub.foundation.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} src={f.src} />)}</Feat>
+      {sub.id === "stalwart" ? <Reading id="DHB13" /> : null}
+      {hasChoices ? (
+        <div className="v-choices hsg-cut" data-testid="subclass-choices" role="group" aria-labelledby="choices-h">
+          <div className="v-choices__head">
+            <span className="hsg-lbl hsg-lbl--hope" id="choices-h">Subclass choices</span>
+            {sub.stanceChoice ? <span className="v-counter" role="status" data-testid="stance-counter">Picked <b>{stances.length}</b> of {want}</span> : null}
+          </div>
+          {sub.id === "elemental-origin" ? (
+            <>
+              <h4 className="v-h3">Choose your element <Cite src={ELEMENT_SRC} /></h4>
+              <div className="v-chipset" role="radiogroup" aria-label="Element" style={{ marginTop: 10 }}>
+                {ELEMENTS.map((el) => (
+                  <button key={el} type="button" role="radio" aria-checked={str("element") === el} tabIndex={elTab(el) ? 0 : -1} className={`v-chip${str("element") === el ? " hsg-on" : ""}`} data-sub={`el-${el}`}
+                    onClick={() => setFc("element", el)} onKeyDown={arrowFocus}>{str("element") === el ? <Sv id="i-check" /> : null}{cap(el)}</button>
+                ))}
+              </div>
+            </>
+          ) : null}
+          {cls.id === "warlock" ? (
+            <>
+              <Feat k="Your patron"><FeatRow text={`Name your patron and settle its sphere of influence. You start with ${cls.patron?.startingFavor ?? 3} Favor and a ${cls.patron?.patronDie ?? "d6"} Patron Die.`} src={cls.classFeatures[0].src} /></Feat>
+              <Field id="patron-name" label="Patron's name" value={str("patron-name")} onChange={(v) => setFc("patron-name", v)} max={MAX_LABEL} />
+              <label className="fld" htmlFor="patron-sphere"><span className="feat-k">Sphere of influence</span>
+                <select id="patron-sphere" className="inp" value={(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? str("patron-sphere") : str("patron-sphere") ? "__custom" : ""} onChange={(e) => setFc("patron-sphere", e.target.value === "__custom" ? " " : e.target.value)}>
+                  <option value="">Choose…</option>{(cls.patron?.spheres ?? []).map((s) => <option key={s} value={s}>{s}</option>)}<option value="__custom">Write my own</option></select></label>
+              {str("patron-sphere") && !(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? <Field id="patron-sphere-own" label="Your own sphere" value={str("patron-sphere").trim()} onChange={(v) => setFc("patron-sphere", v || " ")} max={MAX_SHORT} /> : null}
+            </>
+          ) : null}
+          {sub.stanceChoice && sub.stances ? (
+            <fieldset className="v-stanceset"><legend className="v-h3">Choose {want} Tier {sub.stanceChoice.tier} stances</legend>
+              <ul className="v-stances" role="none">{sub.stances.filter((s) => s.tier === sub.stanceChoice!.tier).map((s) => {
+                const on = stances.includes(s.id), full = !on && stances.length >= want;
+                return (
+                  <li key={s.id} className={`v-stance bsub hsg-cut${on ? " hsg-is-chosen" : ""}${full ? " hsg-sub--off" : ""}`} data-stance={s.id}>
+                    <div className="v-pickrow">
+                      <input className="hsg-radio hsg-check" id={`st-${s.id}`} type="checkbox" checked={on} disabled={full} onChange={() => setFc("stances", on ? stances.filter((x) => x !== s.id) : [...stances, s.id])} />
+                      <div style={{ minWidth: 0 }}>
+                        <label htmlFor={`st-${s.id}`} className="v-name">{s.name}{on ? <Flag /> : null}</label>
+                        <p className="v-sum">{s.summary}</p>
+                        {s.id === "favored" && on ? (
+                          <>
+                            <select id="stance-favored-trait" className="inp" aria-label="Favored: which trait?" value={str("stance-favored-trait")} onChange={(e) => setFc("stance-favored-trait", e.target.value)} aria-describedby="stance-favored-trait-h">
+                              <option value="">Choose in play</option>{TRAITS.map((t) => <option key={t} value={t}>{cap(t)}</option>)}</select>
+                            <span className="v-opt" id="stance-favored-trait-h">Optional: the trait can be chosen in play.</span>
+                          </>
+                        ) : null}
+                      </div>
+                      <Cite src={s.src} />
+                    </div>
+                  </li>
+                );
+              })}</ul></fieldset>
+          ) : null}
+          {sub.id === "beastbound" ? (
+            <>
+              <Feat k="Your companion"><FeatRow text="Note your companion's name and kind. The full companion sheet comes with level-up." src={sub.src} /></Feat>
+              <Field id="comp-name" label="Companion's name" value={str("companion-name")} onChange={(v) => setFc("companion-name", v)} max={MAX_LABEL} />
+              <Field id="comp-kind" label="Companion's kind" value={str("companion-kind")} onChange={(v) => setFc("companion-kind", v)} max={MAX_LABEL} />
+              <Reading id="DHB15" />
+            </>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function StepClass({ c, set }: StepProps) {
   const pickClass = (id: string) => set((x) => {
     if (x.classId === id) return x;
@@ -34,95 +222,26 @@ export function StepClass({ c, set }: StepProps) {
   });
   const setFc = (k: string, v: string | string[]) => set((x) => ({ ...x, featureChoices: { ...x.featureChoices, [k]: v } }));
   const fc = c.featureChoices, str = (k: string) => (typeof fc[k] === "string" ? (fc[k] as string) : "");
-  const sub = getSubclass(c.subclassId);
+  const cols = useTileCols();
   const groups = [{ label: "Core Rulebook", list: CLASSES.filter((k) => k.book === "core") }, { label: "Hope & Fear", list: CLASSES.filter((k) => k.book !== "core") }];
   return (
     <>
       <Intro eyebrow="Draw your first card" title="Choose a class">Your class sets your two domains, your starting Evasion and Hit Points, and your class features. Then pick one of its two subclasses. <Cite src={core(13)} /></Intro>
-      {groups.map((g) => {
+      {groups.map((g, gi) => {
         const ids = g.list.map((k) => k.id), tab = tabFor(ids, ids.includes(c.classId ?? "") ? c.classId : null);
+        const at = g.list.findIndex((k) => k.id === c.classId), end = at >= 0 ? rowEnd(at, cols, g.list.length) : -1;
         return (
           <div key={g.label}>
             <GroupLabel>{g.label}</GroupLabel>
-            <Group label={g.label} grid>
-              {g.list.map((k) => {
-                const checked = c.classId === k.id, subs = subclassesOf(k.id);
-                return (
-                  <Opt key={k.id} id={k.id} name={k.name} book={k.book} wide src={k.src} checked={checked} tab={tab(k.id)} onPick={() => pickClass(k.id)} sigil={SIGILS[k.id] ?? "star"} domains={k.domains}
-                    facts={<><b>Evasion {k.evasion}</b> · <b>HP {k.hp}</b></>}>
-                    <div className="hsg-opt__grid">
-                      <div className="hsg-opt__col">
-                        <Feat k="Hope feature"><FeatRow name={k.hopeFeature.name} text={k.hopeFeature.summary} /></Feat>
-                        <Feat k="Class features">{k.classFeatures.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}</Feat>
-                        <Feat k="Class items (pick one in Equipment)"><FeatRow text={`${cap(k.classItems[0])}, or ${k.classItems[1]}.`} /></Feat>
-                      </div>
-                      <div className="hsg-opt__col">
-                        <SubGroup title="Choose a subclass" label={`${k.name} subclass`}>
-                          {subs.map((sc, i) => (
-                            <Sub key={sc.id} testId={sc.id} labelId={`s-${sc.id}`} checked={c.subclassId === sc.id} tab={c.subclassId === sc.id || (!c.subclassId && i === 0)} src={sc.src}
-                              onPick={() => set((x) => ({ ...x, subclassId: sc.id }))}
-                              name={<>{sc.name}{sc.book === "hope-and-fear" ? <> <BookTag book={sc.book} /></> : null}</>}
-                              meta={`Spellcast: ${sc.spellcastTrait ? cap(sc.spellcastTrait) : "none"} · ${sc.foundation.map((f) => f.name).join(", ")}`} />
-                          ))}
-                        </SubGroup>
-                        {sub && sub.classId === k.id ? <SubDetails sub={sub} c={c} setFc={setFc} str={str} /> : null}
-                      </div>
-                    </div>
-                  </Opt>
-                );
-              })}
-            </Group>
+            <ul className="v-tiles" role="radiogroup" aria-label={g.label}>
+              {g.list.flatMap((k, i) => [
+                <ClassTile key={k.id} k={k} checked={c.classId === k.id} tab={tab(k.id)} eager={gi === 0 && i < 4} onPick={() => pickClass(k.id)} />,
+                ...(i === end - 1 ? [<ClassPanel key={`panel-${k.id}`} k={g.list[at]} c={c} set={set} setFc={setFc} str={str} />] : []),
+              ])}
+            </ul>
           </div>
         );
       })}
-    </>
-  );
-}
-
-function SubDetails({ sub, c, setFc, str }: { sub: NonNullable<ReturnType<typeof getSubclass>>; c: Character; setFc: (k: string, v: string | string[]) => void; str: (k: string) => string }) {
-  const cls = getClass(c.classId)!;
-  const stances = Array.isArray(c.featureChoices.stances) ? (c.featureChoices.stances as string[]) : [];
-  return (
-    <>
-      <Feat k={`${sub.name}, foundation`}>{sub.foundation.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} src={f.src} />)}</Feat>
-      {sub.id === "stalwart" ? <Reading id="DHB13" /> : null}
-      {sub.id === "elemental-origin" ? (
-        <SubGroup title="Choose your element" label="Element">
-          {ELEMENTS.map((el) => <Sub key={el} name={cap(el)} checked={str("element") === el} tab src={ELEMENT_SRC} onPick={() => setFc("element", el)} />)}
-        </SubGroup>
-      ) : null}
-      {cls.id === "warlock" ? (
-        <>
-          <Feat k="Your patron"><FeatRow text={`Name your patron and settle its sphere of influence. You start with ${cls.patron?.startingFavor ?? 3} Favor and a ${cls.patron?.patronDie ?? "d6"} Patron Die.`} src={cls.classFeatures[0].src} /></Feat>
-          <Field id="patron-name" label="Patron's name" value={str("patron-name")} onChange={(v) => setFc("patron-name", v)} max={MAX_LABEL} />
-          <label className="fld" htmlFor="patron-sphere"><span className="feat-k">Sphere of influence</span>
-            <select id="patron-sphere" className="inp" value={(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? str("patron-sphere") : str("patron-sphere") ? "__custom" : ""} onChange={(e) => setFc("patron-sphere", e.target.value === "__custom" ? " " : e.target.value)}>
-              <option value="">Choose…</option>{(cls.patron?.spheres ?? []).map((s) => <option key={s} value={s}>{s}</option>)}<option value="__custom">Write my own</option></select></label>
-          {str("patron-sphere") && !(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? <Field id="patron-sphere-own" label="Your own sphere" value={str("patron-sphere").trim()} onChange={(v) => setFc("patron-sphere", v || " ")} max={MAX_SHORT} /> : null}
-        </>
-      ) : null}
-      {sub.stanceChoice && sub.stances ? (
-        <fieldset className="subq hsg-subs"><legend><h3>Choose {sub.stanceChoice.count} Tier 1 stances</h3></legend>
-          <ul role="none">{sub.stances.filter((s) => s.tier === sub.stanceChoice!.tier).map((s) => {
-            const on = stances.includes(s.id), full = !on && stances.length >= sub.stanceChoice!.count;
-            return (<li key={s.id} className={`bsub hsg-sub hsg-cut${on ? " hsg-is-chosen" : ""}${full ? " hsg-sub--off" : ""}`}><div className="hsg-sub__in"><div className="hsg-sub__pick"><input className="hsg-radio hsg-check" id={`st-${s.id}`} type="checkbox" checked={on} disabled={full} onChange={() => setFc("stances", on ? stances.filter((x) => x !== s.id) : [...stances, s.id])} />
-              <label htmlFor={`st-${s.id}`}><b className="hsg-sub__name">{s.name}{on ? <Flag /> : null}</b><span className="s hsg-sub__meta">{s.summary}</span></label></div><Cite src={s.src} /></div></li>);
-          })}</ul></fieldset>
-      ) : null}
-      {sub.stanceChoice && stances.includes("favored") ? (
-        <label className="fld" htmlFor="stance-favored-trait"><span className="feat-k">Favored: which trait?</span>
-          <select id="stance-favored-trait" className="inp" value={str("stance-favored-trait")} onChange={(e) => setFc("stance-favored-trait", e.target.value)} aria-describedby="stance-favored-trait-h">
-            <option value="">Choose in play</option>{TRAITS.map((t) => <option key={t} value={t}>{cap(t)}</option>)}</select>
-          <span className="sh-note" id="stance-favored-trait-h">Optional: the Favored stance adds one trait you choose to damage rolls. It can be chosen in play. <Cite src={sub.src} /></span></label>
-      ) : null}
-      {sub.id === "beastbound" ? (
-        <>
-          <Feat k="Your companion"><FeatRow text="Note your companion's name and kind. The full companion sheet comes with level-up." src={sub.src} /></Feat>
-          <Field id="comp-name" label="Companion's name" value={str("companion-name")} onChange={(v) => setFc("companion-name", v)} max={MAX_LABEL} />
-          <Field id="comp-kind" label="Companion's kind" value={str("companion-kind")} onChange={(v) => setFc("companion-kind", v)} max={MAX_LABEL} />
-          <Reading id="DHB15" />
-        </>
-      ) : null}
     </>
   );
 }
@@ -140,7 +259,6 @@ export function StepHeritage({ c, set }: StepProps) {
   const sayings = Array.isArray(c.featureChoices["orderborne-sayings"]) ? (c.featureChoices["orderborne-sayings"] as string[]) : ["", "", ""];
   const setMode2 = (m: "single" | "mixed") => { setMode(m); set((x) => ({ ...x, ancestry: m === "single" ? null : { kind: "mixed", label: "", first: "", second: "" } })); };
   const groups = (list: AncestryRec[]) => [{ label: "Core Rulebook", list: list.filter((a) => a.book === "core") }, { label: "Hope & Fear", list: list.filter((a) => a.book !== "core") }];
-  const comTab = tabFor(COMMUNITIES.map((k) => k.id), c.communityId);
   return (
     <>
       <Intro eyebrow="Where you come from" title="Heritage">Your heritage is an ancestry and a community. An ancestry gives you two features; a community gives you one. <Cite src={core(16)} /></Intro>
@@ -154,18 +272,28 @@ export function StepHeritage({ c, set }: StepProps) {
 
       {mode === "single" ? groups(ANCESTRIES).map((g) => (
         <div key={g.label}><GroupLabel>{g.label}</GroupLabel>
-          <Group label={`${g.label} ancestries`} grid>
-            {g.list.map((a) => (
-              <Opt key={a.id} id={`a-${a.id}`} name={a.name} book={a.book} wide src={a.src} checked={single === a.id} tab={tabFor(g.list.map((i) => `a-${i.id}`), single && g.list.some((i) => i.id === single) ? `a-${single}` : null)(`a-${a.id}`)}
-                onPick={() => set((x) => ({ ...x, ancestry: { kind: "single", id: a.id } }))} facts={a.features.map((f) => f.name).join(" · ")}>
-                {a.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}
-              </Opt>
-            ))}
-          </Group></div>
+          <CardGrid label={`${g.label} ancestries`} role="radio" eagerRows={g.label === "Core Rulebook" ? 1 : 0}
+            entries={g.list.map((a) => ({
+              id: `a-${a.id}`, name: a.name, book: a.book, art: cardArt("ancestry", a.id), src: a.src, checked: single === a.id, sigil: "star", kind: "Ancestry card", summary: a.features.map((f) => f.name).join(" · "),
+              facts: a.features.map((f) => f.name).join(" · "),
+              onPick: () => set((x) => ({ ...x, ancestry: { kind: "single", id: a.id } })),
+              detail: <>{a.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}</>,
+            }))} /></div>
       )) : (
         <div className="hsg-formcard hsg-cut">
           <Field id="mix-label" label="Your heritage's name" value={mx?.label ?? ""} max={MAX_LABEL} hint="For example a hyphenated pair, or a name of your own."
             onChange={(v) => set((x) => ({ ...x, ancestry: { kind: "mixed", label: v, first: mx?.first ?? "", second: mx?.second ?? "" } }))} />
+          <div className="v-mixed" data-testid="mixed-thumbs">
+            {(["first", "second"] as const).map((slot) => {
+              const rec = getAncestry(mx?.[slot]), art = cardArt("ancestry", rec?.id);
+              return (
+                <figure key={slot} className={rec ? undefined : "v-half"}>
+                  {art ? <ArtImage className="v-cardimg" file={art.thumb} alt={art.alt} sigil="star" label={rec?.name} /> : <ArtMissing w={360} h={505} alt="" className="v-cardimg" label={rec?.name ?? "Pick one below"} />}
+                  <figcaption>{rec ? rec.name : slot === "first" ? "First ancestry" : "Second ancestry"}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
           {(["first", "second"] as const).map((slot, i) => {
             const rec = getAncestry(mx?.[slot]);
             return (
@@ -186,19 +314,22 @@ export function StepHeritage({ c, set }: StepProps) {
       {feats.some((f) => f.id === "purposeful-design") ? <p className="sh-note">Clank: you choose which Experience gets the extra +1 in the Experiences step.</p> : null}
 
       <GroupLabel>Community</GroupLabel>
-      <Group label="Community" grid>
-        {COMMUNITIES.map((k) => (
-          <Opt key={k.id} id={`c-${k.id}`} name={k.name} book={k.book} wide src={k.src} checked={c.communityId === k.id} tab={comTab(k.id) && true} onPick={() => set((x) => (x.communityId === k.id ? x : { ...x, communityId: k.id, adjectives: [] }))} facts={k.feature.name}>
-            <FeatRow name={k.feature.name} text={k.feature.summary} />
-            {k.id === "orderborne" ? (
-              <div className="feat"><span className="feat-k">Your three sayings</span>
-                {[0, 1, 2].map((i) => (
-                  <input key={i} className="inp" aria-label={`Saying ${i + 1}`} type="text" maxLength={MAX_SAYING} value={sayings[i] ?? ""} onChange={(e) => { const n = [...sayings, "", "", ""].slice(0, 3); n[i] = e.target.value; setFc("orderborne-sayings", n); }} />))}</div>
-            ) : null}
-            {k.id === "wanderborne" ? <p className="sh-note">A Nomadic Pack is added to your inventory.</p> : null}
-          </Opt>
-        ))}
-      </Group>
+      <CardGrid label="Community" role="radio" eagerRows={0}
+        entries={COMMUNITIES.map((k) => ({
+          id: `c-${k.id}`, name: k.name, book: k.book, art: cardArt("community", k.id), src: k.src, checked: c.communityId === k.id, sigil: "star", kind: "Community card", summary: k.feature.name, facts: k.feature.name,
+          onPick: () => set((x) => (x.communityId === k.id ? x : { ...x, communityId: k.id, adjectives: [] })),
+          detail: (
+            <>
+              <FeatRow name={k.feature.name} text={k.feature.summary} />
+              {k.id === "orderborne" ? (
+                <div className="feat"><span className="feat-k">Your three sayings</span>
+                  {[0, 1, 2].map((i) => (
+                    <input key={i} className="inp" aria-label={`Saying ${i + 1}`} type="text" maxLength={MAX_SAYING} value={sayings[i] ?? ""} onChange={(e) => { const n = [...sayings, "", "", ""].slice(0, 3); n[i] = e.target.value; setFc("orderborne-sayings", n); }} />))}</div>
+              ) : null}
+              {k.id === "wanderborne" ? <p className="sh-note">A Nomadic Pack is added to your inventory.</p> : null}
+            </>
+          ),
+        }))} />
 
       <Adjectives c={c} set={set} />
       <TransformationPick c={c} set={set} />
@@ -239,21 +370,21 @@ function Adjectives({ c, set }: Pick<StepProps, "c" | "set">) {
 
 /** Optional H&F transformation: one at most, needs the GM's permission, not part of the domain card limit. */
 function TransformationPick({ c, set }: Pick<StepProps, "c" | "set">) {
-  const ids = ["none-t", ...TRANSFORMATIONS.map((t) => t.id)], tab = tabFor(ids, c.transformationId ?? "none-t");
+
   return (
     <>
       <GroupLabel>Transformation (optional)</GroupLabel>
       <p className="sh-note">A transformation brings a benefit and a drawback. It needs your GM&apos;s permission, you can have only one, and it does not count against your domain card limit. <Cite src={hf(34)} /></p>
-      <Group label="Transformation" grid>
-        <Opt id="none-t" name="No transformation" checked={!c.transformationId} tab={tab("none-t")} onPick={() => set((x) => ({ ...x, transformationId: null }))} facts="Most characters take none." />
-        {TRANSFORMATIONS.map((t) => (
-          <Opt key={t.id} id={t.id} name={t.name} book={t.book} wide src={t.src} checked={c.transformationId === t.id} tab={tab(t.id)} onPick={() => set((x) => ({ ...x, transformationId: t.id }))}
-            facts={<><b>Needs GM permission</b> · {t.features.map((f) => f.name).join(" · ")}</>}>
-            <p className="sh-note">{t.blurb}</p>
-            {t.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}
-          </Opt>
-        ))}
-      </Group>
+      <CardGrid label="Transformation" role="radio" eagerRows={0}
+        entries={[
+          { id: "none-t", name: "No transformation", src: hf(34), checked: !c.transformationId, sigil: "duo", kind: "", facts: "Most characters take none.", onPick: () => set((x) => ({ ...x, transformationId: null })) },
+          ...TRANSFORMATIONS.map((t) => ({
+            id: t.id, name: t.name, book: t.book, art: cardArt("transformation", t.id), src: t.src, checked: c.transformationId === t.id, sigil: "star", kind: "Transformation card", summary: t.blurb,
+            facts: <><b>Needs GM permission</b> · {t.features.map((f) => f.name).join(" · ")}</>,
+            onPick: () => set((x) => ({ ...x, transformationId: t.id })),
+            detail: <><p className="sh-note">{t.blurb}</p>{t.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}</>,
+          })),
+        ]} />
     </>
   );
 }

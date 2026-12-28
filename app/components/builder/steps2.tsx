@@ -9,7 +9,9 @@ import { BARE_BONES, BARE_BONES_NOTICE, MAX_ANSWER, MAX_CONN_CHARACTER, MAX_CONN
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
 import { hasWord, lookSentence, toggleWord } from "../../lib/builder/look";
 import { LOOK_KEYS, type ConnectionEntry, type Character, type Issue, type LookKey } from "../../lib/builder/types";
-import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, GuideCite, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
+import { Brew, Cite, Dom, Errors, FeatRow, GroupLabel, GuideCite, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
+import { CardGrid } from "./CardGrid";
+import { cardArt } from "../../lib/builder/art";
 import { STEP_TITLES, type StepProps } from "./steps";
 import { Sv } from "./BuilderRoot";
 
@@ -172,26 +174,26 @@ export function StepCards({ c, set, d }: StepProps) {
       <Intro eyebrow="Your loadout" title="Domain cards">Pick {want} level 1 cards from your class&rsquo;s two domains, in any split. {want === 3 ? "School of Knowledge gets one extra card. " : ""}You have {c.domainCardIds.length} of {want}. <Cite src={core(21)} /></Intro>
       {c.domainCardIds.includes(BARE_BONES.cardId) && getArmor(c.armorId) ? <p className="sh-note" data-testid="bb-info">You hold the Bare Bones card but wear armor, so the card does nothing. It only applies when you wear no armor.</p> : null}
       {c.domainCardIds.length >= want ? <p className="sh-note" role="status">You have all {want} cards. Untick one to pick a different card.</p> : null}
-      {cls.domains.map((dom) => {
-        const list = CARDS.filter((k) => k.domain === dom && k.level === 1);
-        return (
-          <div key={dom}>
-            <GroupLabel>{cap(dom)}</GroupLabel>
-            <ul className="opts hsg-opts hsg-opts--grid" role="group" aria-label={`${cap(dom)} cards`}>
-              {list.map((k) => {
-                const on = c.domainCardIds.includes(k.id);
-                return (
-                  <Check key={k.id} id={k.id} name={k.name} book={k.book} src={k.src} domain={dom} checked={on} onToggle={() => toggle(k.id)}
-                    blocked={!on && c.domainCardIds.length >= want}
-                    facts={<><b>{cap(k.type)}</b> · Level {k.level} · Recall {k.recall}</>}>
-                    <FeatRow text={k.summary} />
-                  </Check>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
+      <div className="v-stickyc"><span className="v-counter" role="status" data-testid="card-counter">Picked <b>{c.domainCardIds.length}</b> of {want}</span></div>
+      <div className="v-doms">
+        {cls.domains.map((dom) => {
+          const list = CARDS.filter((k) => k.domain === dom && k.level === 1);
+          return (
+            <section key={dom} aria-label={`${cap(dom)} cards`}>
+              <h2 className="v-domhead"><Dom d={dom} sm={false} /></h2>
+              <CardGrid label={`${cap(dom)} cards`} role="checkbox" eagerRows={1} pick="Choose" unpick="Remove"
+                entries={list.map((k) => {
+                  const on = c.domainCardIds.includes(k.id);
+                  return {
+                    id: k.id, name: k.name, book: k.book, art: cardArt("domain-card", k.id), src: k.src, checked: on, sigil: "star", kind: `${cap(dom)} · ${cap(k.type)} · Level ${k.level}`, summary: k.summary,
+                    blocked: !on && c.domainCardIds.length >= want ? "Remove one first" : undefined, onPick: () => toggle(k.id),
+                    facts: <><b>{cap(k.type)}</b> · Recall {k.recall}</>, inline: <FeatRow text={k.summary} />,
+                  };
+                })} />
+            </section>
+          );
+        })}
+      </div>
       <p className="sh-note">Your loadout holds up to 5 cards; at level 1 you have fewer. <Cite src={core(21)} /></p>
     </>
   );

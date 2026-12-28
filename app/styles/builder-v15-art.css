@@ -1,0 +1,205 @@
+/* Builder v1.5 (U2): art tiles, class panel, subclass cards, card grids, viewer, portrait on the sheet. From design-v15/css/v15.css; same tokens as hsg-builder.css. */
+/* ---------- 0. Proposed token ---------- */
+.hsg-root{
+  /* Dread (Hope & Fear domain). Today builder.css sets #e08ad0, which reads as Grace pink.
+     Proposed: a cold slate-violet taken from the Dread card banner (#655e8b), lifted for text on night.
+     Contrast on --hsg-surface 7.0:1. Card banner / deep fill: --hsg-dom-dread-deep. */
+  --hsg-dom-dread:#a7a2d6;
+  --hsg-dom-dread-deep:#655e8b;
+  --v-art-ring:0 0 0 1px rgba(242,198,109,.5),0 0 0 3px rgba(242,198,109,.18);
+}
+.hsg-root .hsg-dom--dread{--hsg-d:var(--hsg-dom-dread)}
+
+/* ---------- 1. Shared: art frame, small helpers ---------- */
+.hsg-root .v-art{display:block;width:100%;height:auto;background:#0f0b22;object-fit:cover}
+.hsg-root .v-cardimg{display:block;width:100%;aspect-ratio:720/1008;object-fit:cover;border-radius:10px;background:#0f0b22;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.hsg-root .v-pickrow{display:flex;align-items:flex-start;gap:10px;margin-top:10px;min-height:44px}
+.hsg-root .v-pickrow .hsg-radio,.hsg-root .v-pickrow .v-check{margin-top:2px;flex:none}
+.hsg-root .v-pickrow .v-name{font:400 18px/1.2 var(--hsg-font-display);color:var(--hsg-text);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.hsg-root .v-pickrow .v-meta{display:block;font-size:13px;line-height:1.45;color:var(--hsg-muted);margin-top:3px}
+.hsg-root .v-pickrow .hsg-cite{margin-left:auto;flex:none}
+.hsg-root .v-sum{font-size:13.5px;line-height:1.5;color:var(--hsg-muted);margin:6px 0 0}
+.hsg-root .v-check{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--hsg-line);border-radius:3px;background:#130e2a}
+.hsg-root .v-check.hsg-on{background:var(--hsg-hope);border-color:var(--hsg-hope)}
+.hsg-root .v-check.hsg-on::after{content:"";width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 6.5 2.6 2.6L10 3.5' fill='none' stroke='%231b1205' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.hsg-root .v-counter{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(242,198,109,.45);border-radius:var(--hsg-radius-pill);font:500 13px/1 var(--hsg-font-body);color:var(--hsg-hope-hi);background:rgba(242,198,109,.08)}
+.hsg-root .v-counter b{font:400 18px/1 var(--hsg-font-display)}
+.hsg-root .v-expand{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--hsg-line);border-radius:var(--hsg-radius);background:transparent;color:var(--hsg-muted);font:500 12.5px/1 var(--hsg-font-body)}
+.hsg-root .v-expand svg{width:14px;height:14px}
+.hsg-root .v-hint{font-size:13px;color:var(--hsg-dim);margin:10px 0 0}
+.hsg-root .v-chosen{box-shadow:var(--v-art-ring)}
+
+/* ---------- 2. Class tiles (art) ---------- */
+.hsg-root .v-tiles{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:720px){.hsg-root .v-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1080px){.hsg-root .v-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.hsg-root .v-tile{position:relative;--hsg-cut:var(--hsg-cut-md);--hsg-fill:#130e29;padding:var(--hsg-bw);overflow:hidden;cursor:pointer;min-width:0}
+.hsg-root .v-tile.hsg-is-chosen{--hsg-bw:3px}
+.hsg-root .v-tile.hsg-is-chosen .v-tile__plate{inset:auto 3px 3px 3px}
+.hsg-root .v-tile,.hsg-root .v-subcard,.hsg-root .v-card,.hsg-root .v-panel__title{--x:0}
+.hsg-root .v-tile .hsg-flag,.hsg-root .v-subcard .hsg-flag,.hsg-root .v-card .hsg-flag,.hsg-root .v-panel__title .hsg-flag{display:inline-flex}
+.hsg-root .v-tile__img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:var(--hsg-cut-path)}
+.hsg-root .v-tile__plate{position:absolute;inset:auto 0 0 0;padding:44px 10px 10px;background:linear-gradient(180deg,rgba(13,10,29,0) 0,rgba(13,10,29,.82) 42%,#0d0a1d 100%)}
+.hsg-root .v-tile__name{display:flex;align-items:center;gap:6px;font:400 19px/1.1 var(--hsg-font-display);color:var(--hsg-text)}
+.hsg-root .v-tile__name .hsg-cite{margin-left:auto}
+.hsg-root .v-tile__doms{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hsg-root .v-tile__facts{display:block;font-size:12px;color:var(--hsg-muted);margin-top:5px}
+.hsg-root .v-tile__facts b{color:var(--hsg-text);font-weight:500}
+.hsg-root .v-tile .hsg-radio{position:absolute;top:10px;left:10px;background:rgba(13,10,29,.75)}
+.hsg-root .v-tile .hsg-flag{position:absolute;top:10px;right:8px}
+.hsg-root .v-tile.hsg-is-chosen{--hsg-bw:2px;--hsg-edge:var(--hsg-hope)}
+.hsg-root .v-tile.hsg-is-chosen .v-tile__img{filter:saturate(1.08)}
+.hsg-root .v-tile:not(.hsg-is-chosen).v-dim .v-tile__img{opacity:.55}
+.hsg-root .v-book{position:absolute;top:10px;right:10px;font:500 10px/1 var(--hsg-font-body);letter-spacing:.14em;color:var(--hsg-fear-hi);background:rgba(13,10,29,.75);border:1px solid rgba(184,166,247,.45);padding:4px 6px;border-radius:var(--hsg-radius)}
+
+/* ---------- 3. Class panel: opens right under the chosen tile's row ---------- */
+.hsg-root .v-panel{grid-column:1/-1;--hsg-cut:var(--hsg-cut-lg);--hsg-bw:2px;--hsg-edge:var(--hsg-hope);--hsg-fill:linear-gradient(160deg,#211947,#19133a 60%);padding:0;overflow:hidden;position:relative}
+.hsg-root .v-panel::marker{content:none}
+.hsg-root .v-panel__notch{position:absolute;top:-1px;width:18px;height:10px;background:var(--hsg-hope);clip-path:polygon(0 0,100% 0,50% 100%)}
+.hsg-root .v-panel__hero{position:relative}
+.hsg-root .v-panel__hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hsg-root .v-panel__hero::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(180deg,rgba(26,20,54,0),#1d1640 92%)}
+.hsg-root .v-panel__text{padding:0 16px 18px;margin-top:-34px;position:relative}
+.hsg-root .v-panel__title{display:flex;align-items:center;gap:10px;font:400 30px/1.05 var(--hsg-font-display);margin:0}
+.hsg-root .v-panel__title .hsg-flag{font-size:10px}
+.hsg-root .v-panel__title .hsg-cite{margin-left:auto}
+.hsg-root .v-panel__facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 14px;font-size:13.5px;color:var(--hsg-muted)}
+.hsg-root .v-panel__facts b{color:var(--hsg-text);font-weight:500}
+.hsg-root .v-panel .hsg-feat{margin-top:14px}
+.hsg-root .v-more{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--hsg-fear-hi);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.hsg-root .v-more svg{width:12px;height:12px}
+.hsg-root .v-panel__sub{padding:18px 16px 20px;border-top:1px solid var(--hsg-line-soft);background:rgba(13,10,29,.28)}
+.hsg-root .v-h2{font:400 24px/1.1 var(--hsg-font-display);margin:0 0 4px;color:var(--hsg-text)}
+.hsg-root .v-h3{font:400 19px/1.15 var(--hsg-font-display);margin:0;color:var(--hsg-text)}
+@media (min-width:1080px){
+  .hsg-root .v-panel__top{display:grid;grid-template-columns:40% minmax(0,1fr)}
+  .hsg-root .v-panel__hero img{aspect-ratio:auto;height:100%;min-height:360px}
+  .hsg-root .v-panel__hero::after{inset:0 0 0 55%;background:linear-gradient(90deg,rgba(26,20,54,0),#1f1844)}
+  .hsg-root .v-panel__text{margin-top:0;padding:22px 24px 22px 10px}
+  .hsg-root .v-panel__sub{padding:22px 24px 24px}
+}
+
+/* ---------- 4. Subclasses: big, two columns, official Foundation cards ---------- */
+.hsg-root .v-subcards{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:1080px){.hsg-root .v-subcards{gap:22px;max-width:560px}}
+.hsg-root .v-subcard{min-width:0;position:relative}
+.hsg-root .v-subcard__img{position:relative;display:block;padding:0;border:0;background:none;width:100%;cursor:zoom-in;border-radius:11px}
+.hsg-root .v-subcard__img .v-zoom{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(13,10,29,.78);border:1px solid rgba(255,255,255,.25);color:#fff}
+.hsg-root .v-subcard__img .v-zoom svg{width:14px;height:14px}
+.hsg-root .v-subcard.hsg-is-chosen .v-cardimg{box-shadow:0 0 0 2px var(--hsg-hope),0 0 0 6px rgba(242,198,109,.22),0 14px 30px rgba(0,0,0,.5)}
+.hsg-root .v-subcard .hsg-flag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2}
+.hsg-root .v-subcard:not(.hsg-is-chosen).v-dim .v-cardimg{opacity:.72}
+
+/* the chosen subclass's three cards */
+.hsg-root .v-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px;max-width:560px}
+.hsg-root .v-trio figure{margin:0;min-width:0}
+.hsg-root .v-trio figcaption{font:500 10.5px/1.3 var(--hsg-font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--hsg-hope);margin-top:7px;text-align:center}
+.hsg-root .v-trio .v-later .v-cardimg{opacity:.5;filter:saturate(.6)}
+.hsg-root .v-trio .v-later figcaption{color:var(--hsg-dim)}
+.hsg-root .v-trio .v-cardimg{border-radius:7px}
+.hsg-root .v-detail{margin-top:22px;padding-top:18px;border-top:1px solid var(--hsg-line-soft)}
+
+/* ---------- 5. Subclass choices block ---------- */
+.hsg-root .v-choices{margin-top:22px;--hsg-cut:var(--hsg-cut-md);--hsg-fill:#130e29;--hsg-edge:rgba(184,166,247,.45);padding:16px}
+.hsg-root .v-choices__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.hsg-root .v-choices__head .v-counter{margin-left:auto}
+.hsg-root .v-stances{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hsg-root .v-stance{--hsg-cut:var(--hsg-cut-sm);--hsg-fill:#1a1436;padding:12px;min-width:0}
+.hsg-root .v-stance.hsg-is-chosen{--hsg-bw:2px;--hsg-edge:var(--hsg-hope);--hsg-fill:linear-gradient(160deg,#241b4a,#1a1438)}
+.hsg-root .v-stance .v-pickrow{margin-top:0;min-height:0}
+.hsg-root .v-stance .v-name{font-size:17px}
+.hsg-root .v-stance .v-sum{font-size:13px}
+.hsg-root .v-stance select.inp{min-height:44px;margin-top:8px;font-size:14px}
+.hsg-root .v-stance .v-opt{font-size:11.5px;color:var(--hsg-dim);margin-top:4px;display:block}
+.hsg-root .v-chipset{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- 7. Card grids (heritage, transformations, domain cards) ---------- */
+.hsg-root .v-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+@media (min-width:1080px){.hsg-root .v-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}}
+.hsg-root .v-card{position:relative;min-width:0}
+.hsg-root .v-card .hsg-flag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2}
+.hsg-root .v-card.hsg-is-chosen .v-cardimg{box-shadow:0 0 0 2px var(--hsg-hope),0 0 0 6px rgba(242,198,109,.22),0 14px 30px rgba(0,0,0,.5)}
+.hsg-root .v-card .v-pickrow{margin-top:8px}
+.hsg-root .v-card .v-name{font-size:16.5px}
+.hsg-root .v-card--blocked .v-cardimg{opacity:.38;filter:saturate(.4)}
+.hsg-root .v-card--blocked .v-name{color:var(--hsg-dim)}
+.hsg-root .v-nope{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--hsg-fear);margin-top:4px}
+.hsg-root .v-nope svg{width:14px;height:14px}
+.hsg-root .v-card__btns{display:flex;align-items:center;gap:6px;margin-top:4px}
+/* the chosen card's details drop in under its row */
+.hsg-root .v-rowdetail{grid-column:1/-1;--hsg-cut:var(--hsg-cut-md);--hsg-bw:2px;--hsg-edge:var(--hsg-hope);--hsg-fill:linear-gradient(160deg,#211947,#19133a 60%);padding:16px}
+.hsg-root .v-rowdetail .feat-row + .feat-row{margin-top:8px}
+/* domain groups: stacked on phones, side by side on desktop */
+.hsg-root .v-doms{display:grid;gap:26px}
+.hsg-root .v-doms .v-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1080px){.hsg-root .v-doms{grid-template-columns:1fr 1fr;gap:28px}.hsg-root .v-doms .v-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.hsg-root .v-doms .v-name{font-size:15px}}
+.hsg-root .v-domhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.hsg-root .v-domhead .hsg-dom{font-size:12px;padding:6px 10px}
+.hsg-root .v-domhead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--hsg-line),transparent)}
+.hsg-root .v-stickyc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
+
+/* Mixed ancestry: the two source cards side by side over the selects */
+.hsg-root .v-mixed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px;margin:12px 0 6px}
+.hsg-root .v-mixed figure{margin:0;text-align:center}
+.hsg-root .v-mixed figcaption{font-size:12.5px;color:var(--hsg-muted);margin-top:6px}
+.hsg-root .v-mixed .v-half .v-cardimg{opacity:.5}
+
+/* viewer */
+.hsg-root .v-viewer{width:min(460px,100vw);text-align:left}
+.hsg-root .v-viewer .v-cardimg{max-height:66vh;width:auto;max-width:100%;margin:0 auto;border-radius:14px}
+.hsg-root .v-viewer__meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hsg-root .v-viewer__meta h2{font:400 24px/1.1 var(--hsg-font-display);margin:0}
+.hsg-root .v-swipe{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--hsg-dim)}
+/* import */
+.hsg-root .v-implist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hsg-root .v-implist li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--hsg-line-soft);border-radius:var(--hsg-radius);background:#130e2a}
+.hsg-root .v-implist .v-check{flex:none}
+
+/* ---------- 13. Sheet title with portrait ---------- */
+.hsg-root .v-medal{width:120px;height:120px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--hsg-hope-deep),var(--hsg-hope-hi),var(--hsg-hope-deep),var(--hsg-hope),var(--hsg-hope-deep));box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);flex:none}
+.hsg-root .v-medal img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #1b1205}
+.hsg-root .v-look-line{font-size:14px;line-height:1.5;color:var(--hsg-muted);margin:6px 0 0;font-style:italic}
+.hsg-root .v-sheetcards{display:flex;gap:12px;flex-wrap:wrap}
+.hsg-root .v-sheetcards img{width:120px;border-radius:7px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+
+/* ---------- fixes after the first screenshots ---------- */
+.hsg-root .hsg-flag{white-space:nowrap}
+.hsg-root .v-panel{padding:var(--hsg-bw)}
+.hsg-root .v-panel__hero img{clip-path:var(--hsg-cut-path)}
+@media (max-width:719px){.hsg-root .v-subcard .v-name,.hsg-root .v-card .v-name{font-size:16px}.hsg-root .v-pickrow .v-meta{font-size:12.5px}}
+.hsg-root [class^="v-"] > svg,.hsg-root [class*=" v-"] > svg,.hsg-root .hsg-btn > svg,.hsg-root .v-chip > svg{width:16px;height:16px;flex:none}
+.hsg-root .v-portrait--empty svg{width:32px;height:32px;margin-bottom:6px}
+.hsg-root .v-sent > svg{width:20px;height:20px;color:var(--hsg-hope)}
+@media (min-width:1080px){.hsg-root .v-doms{grid-template-columns:1fr}.hsg-root .v-doms .v-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}.hsg-root .v-doms .v-name{font-size:16.5px}}
+/* the missing-image fallback: same box as the picture, the item's sigil and name */
+.hsg-root .v-missing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:10px;text-align:center;background:linear-gradient(160deg,#241b4a,#130e29);border:1px dashed var(--hsg-line);border-radius:10px;color:var(--hsg-muted);overflow:hidden}
+.hsg-root .v-missing__sigil{width:34px;height:34px;color:var(--hsg-hope);opacity:.8;flex:none}
+.hsg-root .v-missing__name{font:400 15px/1.2 var(--hsg-font-display);color:var(--hsg-text);overflow-wrap:anywhere}
+.hsg-root .v-tile .v-missing,.hsg-root .v-panel__hero .v-missing{border-radius:0;border:0}
+.hsg-root .v-panel__hero .v-missing{aspect-ratio:16/9!important;min-height:140px}
+.hsg-root .v-zoom{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(13,10,29,.78);border:1px solid rgba(255,255,255,.25);color:#fff;padding:0}
+.hsg-root .v-zoom svg{width:16px;height:16px}
+.hsg-root .v-zoom:focus-visible,.hsg-root .v-expand:focus-visible,.hsg-root .v-x:focus-visible,.hsg-root .v-more:focus-visible{outline:2px solid var(--hsg-hope);outline-offset:2px}
+.hsg-root .v-viewer .v-sum{margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.hsg-root .v-dialog{animation:v-pop .16s ease-out}@keyframes v-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+.hsg-root .v-card__img,.hsg-root .v-subcard__img{position:relative}
+.hsg-root .v-subcard__img .v-zoom{width:44px;height:44px}
+.hsg-root .v-pickrow__pick{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;border-radius:var(--hsg-radius)}
+.hsg-root .v-pickrow__pick:focus-visible,.hsg-root .v-tile__pick:focus-visible{outline:2px solid var(--hsg-hope);outline-offset:2px}
+.hsg-root .v-tile{outline-offset:2px}
+.hsg-root .v-tile:has(.v-tile__pick:focus-visible){outline:2px solid var(--hsg-hope)}
+.hsg-root .v-tile__pick{display:block;cursor:pointer}
+.hsg-root .v-tile__name{margin:0}
+.hsg-root .v-pickrow .v-name{margin:0}
+.hsg-root .v-card .v-cardimg.v-none{aspect-ratio:720/1008;display:flex}
+.hsg-root .v-inline{margin-top:8px;font-size:13.5px}
+.hsg-root .v-card--blocked .v-nope{display:flex}
+.hsg-root .v-cards li.v-rowdetail{list-style:none}
+.hsg-root .v-stanceset{border:0;margin:14px 0 0;padding:0;min-width:0}
+.hsg-root .v-stanceset legend{padding:0;margin-bottom:10px}
+.hsg-root .v-stance .hsg-flag{margin-left:8px;vertical-align:middle}
+.hsg-root .v-stance .v-pickrow .hsg-check{margin-top:2px}
+.hsg-root .v-choices .fld{display:block;margin-top:12px}
+.hsg-root .v-choices .v-chipset .v-chip{cursor:pointer}
+@media (max-width:719px){.hsg-root .v-stances{grid-template-columns:1fr 1fr}}
+.hsg-root .v-panel>section{display:contents}

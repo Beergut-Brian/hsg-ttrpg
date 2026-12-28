@@ -41,3 +41,10 @@ export function cardSheetCite(a: CardArt | ClassArt): Cite {
   const c = citeOf({ book: a.cite.book, pdf: a.cite.pdf });
   return { ...c, label: a.kind === "card" ? `Card: ${c.label}` : c.label };
 }
+
+/** `srcset` text for files of the same picture at different widths (thumb and full). */
+export const artSrcSet = (files: ArtFile[]): string => files.map((f) => `${artUrl(f)} ${f.w}w`).join(", ");
+/** Index (exclusive) where a row of a `cols`-column grid ends for the item at `i`: the class panel opens right there. */
+export const rowEnd = (i: number, cols: number, length: number): number => Math.min(length, (Math.floor(i / cols) + 1) * cols);
+/** Tile columns by viewport width, as builder-v15-art.css: 2 on phones, 3 from 720 px, 4 from 1080 px. */
+export const tileCols = (width: number): 2 | 3 | 4 => (width >= 1080 ? 4 : width >= 720 ? 3 : 2);
