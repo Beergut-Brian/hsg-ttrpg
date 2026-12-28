@@ -3,7 +3,7 @@ import { lookSentence } from "../../lib/builder/look";
 import { useState } from "react";
 import type { ReactNode, Ref } from "react";
 import { artUrl, cardArt, classArt } from "../../lib/builder/art";
-import { ArtImage, ZoomBtn, useCardViewer } from "./art";
+import { ArtImage, FullSizeBtn, ZoomBtn, useCardViewer } from "./art";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { getAncestry, getCard, getClass, getCommunity, getTransformation, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
@@ -303,7 +303,7 @@ export default function Sheet({ c, d, h1Ref, portraitUrl }: { c: Character; d: D
         <Panel title={<>Domain cards · Loadout {cards.length} of 5</>} src={core(21)} className="hsg-loadout">
           {cards.some((k) => cardArt("domain-card", k.id)) ? (
             <ul className="v-sheetcards" data-testid="sheet-cards" aria-label="Domain card images">
-              {cards.map((k) => { const a = cardArt("domain-card", k.id); return a ? <li key={k.id}><div className="v-sheetcard"><ArtImage file={a.thumb} alt={a.alt} sigil="star" label={k.name} /><ZoomBtn vkey={`sh-${k.id}`} name={k.name} onOpen={() => viewer.open(k.id)} /></div></li> : null; })}
+              {cards.map((k) => { const a = cardArt("domain-card", k.id); return a ? <li key={k.id}><div className="v-sheetcard"><ArtImage file={a.thumb} alt={a.alt} sigil="star" label={k.name} /><ZoomBtn name={k.name} onOpen={() => viewer.open(k.id)} /></div><FullSizeBtn vkey={`sh-${k.id}`} name={k.name} onOpen={() => viewer.open(k.id)} /></li> : null; })}
             </ul>
           ) : null}
           <ul className="hsg-deck cards">

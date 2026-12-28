@@ -68,7 +68,7 @@ test.describe("U2 art screens", () => {
     expect(Math.abs(a.top - b.top)).toBeLessThan(2); // side by side
     expect(a.width).toBeGreaterThan(150);
     await expect(cards.first().locator("img.v-cardimg")).toHaveAttribute("alt", /subclass, Foundation card/);
-    await cards.first().locator(".v-zoom").click();
+    await cards.first().getByRole("button", { name: /full size/ }).click();
     const dlg = page.getByRole("dialog");
     await expect(dlg).toBeVisible();
     await expect(dlg.locator("img.v-cardimg")).toHaveAttribute("alt", /Foundation/);
@@ -76,7 +76,7 @@ test.describe("U2 art screens", () => {
     await shot(page, "09b-viewer-subclass");
     await page.keyboard.press("Escape");
     await expect(dlg).toHaveCount(0);
-    await expect(cards.first().locator(".v-zoom")).toBeFocused();
+    await expect(cards.first().getByRole("button", { name: /full size/ })).toBeFocused();
     await page.getByRole("radio", { name: new RegExp("^" + (await cards.first().locator(".v-name").innerText()).trim().split("\n")[0]) }).click();
     await expect(page.getByTestId("subclass-trio").locator("figure")).toHaveCount(3);
     await expect(page.getByTestId("subclass-trio").locator("figure.v-later")).toHaveCount(2);
@@ -140,7 +140,7 @@ test.describe("U2 art screens", () => {
     await expect(cards).toHaveCount(6);
     await expect(cards.first().locator("img.v-cardimg")).toHaveAttribute("alt", /card/);
     await shot(page, "09a-domain-empty");
-    await cards.nth(0).locator(".v-zoom").click();
+    await cards.nth(0).getByRole("button", { name: /full size/ }).click();
     await page.getByRole("dialog").getByRole("button", { name: /^Choose/ }).click();
     await expect(page.getByTestId("card-counter")).toHaveText(/Picked 1 of 2/);
     await page.keyboard.press("ArrowRight");

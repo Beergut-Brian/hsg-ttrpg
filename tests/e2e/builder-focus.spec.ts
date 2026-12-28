@@ -17,10 +17,11 @@ test("Tab order on every builder screen: visible, ringed, in reading order, no t
       const s = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement | null;
         if (!el || el === document.body) return null;
-        const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        // the stops of one card (tile, subclass card, card image) are read together: the card's top is where they sit in the reading order
+        const r = el.getBoundingClientRect(), cs = getComputedStyle(el), card = el.closest("li.v-card, li.v-subcard, li.v-tile"), at = (card ?? el).getBoundingClientRect();
         const ring = (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2) || cs.boxShadow !== "none";
         const key = `${el.tagName.toLowerCase()}|${el.getAttribute("role") ?? ""}|${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 30)}|${el.getAttribute("href") ?? el.getAttribute("data-trait") ?? el.getAttribute("data-val") ?? ""}`;
-        return { key, top: r.top + window.scrollY, left: r.left, main: !!el.closest("main, [data-testid=sheet]") && !el.closest("[aria-label='Sheet so far']"), ring, visible: r.width > 0 && r.height > 0 && cs.visibility !== "hidden" };
+        return { key, top: at.top + window.scrollY, left: r.left, main: !!el.closest("main, [data-testid=sheet]") && !el.closest("[aria-label='Sheet so far']"), ring, visible: r.width > 0 && r.height > 0 && cs.visibility !== "hidden" };
       });
       if (!s) { cycled = true; break; } // focus left the page: the end of the cycle
       if (stops.some((x) => x.key === s.key && x.top === s.top && x.left === s.left)) { cycled = true; break; } // back at a stop already seen: Tab went all the way round

@@ -53,7 +53,9 @@ test("no footer and no 'unofficial' text on any builder page", async ({ page }) 
 
 test("nothing leaves the browser: a whole build makes no request to another origin and sends no POST", async ({ page, baseURL }) => {
   const reqs: string[] = [];
-  page.on("request", (r) => { if (!r.url().startsWith(baseURL!) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) reqs.push(`${r.method()} ${r.url()}`); else if (r.method() !== "GET") reqs.push(`${r.method()} ${r.url()}`); });
+  // the official art is the one allowed host (R2, ART_BASE): GET image requests only, never anything else
+  const art = (r: import("@playwright/test").Request) => r.method() === "GET" && r.resourceType() === "image" && r.url().startsWith("https://pdfs.highsodiumgaming.com/art/v1/");
+  page.on("request", (r) => { if (art(r)) return; if (!r.url().startsWith(baseURL!) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) reqs.push(`${r.method()} ${r.url()}`); else if (r.method() !== "GET") reqs.push(`${r.method()} ${r.url()}`); });
   const base = await marlowe(page);
   for (const s of ["heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) { await page.goto(base + s); await page.locator("#step-h").waitFor(); }
   await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, "")); await page.getByTestId("sheet").waitFor();

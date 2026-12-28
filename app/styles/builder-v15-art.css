@@ -225,3 +225,7 @@
 .hsg-root .v-sheetcard img,.hsg-root .v-sheetcard .v-missing{display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .hsg-root .v-sheetcard .v-zoom{right:4px;bottom:4px}
 @media print{.hsg-root .v-sheetcards,.hsg-root .v-medal,.hsg-root .v-scrim{display:none!important}}
+.hsg-root .v-pickrow__pick{min-height:44px}
+.hsg-root .v-tile__plate{padding-right:16px}
+.hsg-root .v-full svg{width:14px;height:14px}
+.hsg-root .v-card__btns{flex-wrap:wrap}
