@@ -247,6 +247,7 @@ export function StepClass({ c, set }: StepProps) {
 }
 
 /* ---------------- Step 2: heritage ---------------- */
+const SLOTS = ["first", "second"] as const;
 export function StepHeritage({ c, set }: StepProps) {
   const mixed = c.ancestry?.kind === "mixed";
   const [mode, setMode] = useState<"single" | "mixed">(mixed ? "mixed" : "single");
@@ -257,7 +258,20 @@ export function StepHeritage({ c, set }: StepProps) {
   const hasBreath = feats.some((f) => f.id === "elemental-breath");
   const mx = c.ancestry?.kind === "mixed" ? c.ancestry : null;
   const sayings = Array.isArray(c.featureChoices["orderborne-sayings"]) ? (c.featureChoices["orderborne-sayings"] as string[]) : ["", "", ""];
-  const setMode2 = (m: "single" | "mixed") => { setMode(m); set((x) => ({ ...x, ancestry: m === "single" ? null : { kind: "mixed", label: "", first: "", second: "" } })); };
+  const setMode2 = (m: "single" | "mixed") => { setMode(m); setTicks([]); set((x) => ({ ...x, ancestry: m === "single" ? null : { kind: "mixed", label: "", first: "", second: "" } })); };
+  // Mixed: the two ticked cards. A tick without a feature is only on screen (the saved shape is first/second); a saved character opens with the ones it has.
+  const [ticks, setTicks] = useState<string[]>([]);
+  const ticked = [...new Set([mx?.first, mx?.second, ...ticks].filter((id): id is string => !!id && !!getAncestry(id)))].slice(0, 2);
+  const slotAnc = (() => { const spare = ticked.filter((id) => id !== mx?.first && id !== mx?.second); return SLOTS.map((slot) => getAncestry(mx?.[slot] || spare.shift())); })();
+  const setSlots = (f: (m: { first: string; second: string }) => { first: string; second: string }) => set((x) => { const m = x.ancestry?.kind === "mixed" ? x.ancestry : null; return { ...x, ancestry: { kind: "mixed", label: m?.label ?? "", ...f({ first: m?.first ?? "", second: m?.second ?? "" }) } }; });
+  const toggleTick = (id: string) => {
+    if (ticked.includes(id)) { setTicks(ticked.filter((t) => t !== id)); setSlots((m) => ({ first: m.first === id ? "" : m.first, second: m.second === id ? "" : m.second })); }
+    else if (ticked.length < 2) setTicks([...ticked, id]);
+  };
+  const pickFeature = (slot: (typeof SLOTS)[number], id: string) => {
+    if (id && !ticked.includes(id) && ticked.length < 2) setTicks([...ticked, id]); else setTicks(ticked); // a pick ticks its card; the old one stays ticked until you untick it
+    setSlots((m) => ({ ...m, [slot]: id }));
+  };
   const groups = (list: AncestryRec[]) => [{ label: "Core Rulebook", list: list.filter((a) => a.book === "core") }, { label: "Hope & Fear", list: list.filter((a) => a.book !== "core") }];
   return (
     <>
@@ -280,35 +294,50 @@ export function StepHeritage({ c, set }: StepProps) {
               detail: <>{a.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}</>,
             }))} /></div>
       )) : (
-        <div className="hsg-formcard hsg-cut">
-          <Field id="mix-label" label="Your heritage's name" value={mx?.label ?? ""} max={MAX_LABEL} hint="For example a hyphenated pair, or a name of your own."
-            onChange={(v) => set((x) => ({ ...x, ancestry: { kind: "mixed", label: v, first: mx?.first ?? "", second: mx?.second ?? "" } }))} />
-          <div className="v-mixed" data-testid="mixed-thumbs">
-            {(["first", "second"] as const).map((slot) => {
-              const rec = getAncestry(mx?.[slot]), art = cardArt("ancestry", rec?.id);
+        <>
+          <div className="hsg-formcard hsg-cut">
+            <Field id="mix-label" label="Your heritage's name" value={mx?.label ?? ""} max={MAX_LABEL} hint="For example a hyphenated pair, or a name of your own."
+              onChange={(v) => set((x) => ({ ...x, ancestry: { kind: "mixed", label: v, first: mx?.first ?? "", second: mx?.second ?? "" } }))} />
+            <div className="v-mixed" data-testid="mixed-thumbs">
+              {SLOTS.map((slot, i) => {
+                const rec = slotAnc[i], art = cardArt("ancestry", rec?.id), got = !!mx?.[slot];
+                return (
+                  <figure key={slot} className={got ? undefined : "v-half"}>
+                    {art ? <ArtImage className="v-cardimg" file={art.thumb} alt={art.alt} sigil="star" label={rec?.name} /> : <ArtMissing w={360} h={505} alt="" className="v-cardimg" label={rec?.name ?? "Tick one below"} />}
+                    <figcaption>{`${i === 0 ? "First" : "Second"} feature${rec ? ` from ${rec.name}` : ""}${got ? "" : " (not picked yet)"}`}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+            {SLOTS.map((slot, i) => {
+              const rec = getAncestry(mx?.[slot]), other = mx?.[SLOTS[1 - i]] ?? "";
               return (
-                <figure key={slot} className={rec ? undefined : "v-half"}>
-                  {art ? <ArtImage className="v-cardimg" file={art.thumb} alt={art.alt} sigil="star" label={rec?.name} /> : <ArtMissing w={360} h={505} alt="" className="v-cardimg" label={rec?.name ?? "Pick one below"} />}
-                  <figcaption>{rec ? rec.name : slot === "first" ? "First ancestry" : "Second ancestry"}</figcaption>
-                </figure>
+                <div key={slot} className="fld">
+                  <label htmlFor={`mix-${slot}`} className="feat-k">{i === 0 ? "First feature (from one ancestry)" : "Second feature (from the other)"}</label>
+                  <select id={`mix-${slot}`} className="inp" value={mx?.[slot] ?? ""} onChange={(e) => pickFeature(slot, e.target.value)}>
+                    <option value="">Choose…</option>
+                    {(ticked.length === 2 ? ticked.map((id) => getAncestry(id)!) : ANCESTRIES).filter((a) => a.id !== other).map((a) => <option key={a.id} value={a.id}>{a.name}: {a.features[i].name}{a.book !== "core" ? " · H&F" : ""}</option>)}
+                  </select>
+                  {rec ? <FeatRow name={rec.features[i].name} text={rec.features[i].summary} src={rec.src} /> : null}
+                </div>
               );
             })}
+            <Reading id="DHB14" />
           </div>
-          {(["first", "second"] as const).map((slot, i) => {
-            const rec = getAncestry(mx?.[slot]);
-            return (
-              <div key={slot} className="fld">
-                <label htmlFor={`mix-${slot}`} className="feat-k">{i === 0 ? "First feature, from" : "Second feature, from"}</label>
-                <select id={`mix-${slot}`} className="inp" value={mx?.[slot] ?? ""} onChange={(e) => set((x) => ({ ...x, ancestry: { kind: "mixed", label: mx?.label ?? "", first: mx?.first ?? "", second: mx?.second ?? "", [slot]: e.target.value } }))}>
-                  <option value="">Choose an ancestry…</option>
-                  {ANCESTRIES.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.features[i].name}){a.book !== "core" ? " · H&F" : ""}</option>)}
-                </select>
-                {rec ? <FeatRow name={rec.features[i].name} text={rec.features[i].summary} src={rec.src} /> : null}
-              </div>
-            );
-          })}
-          <Reading id="DHB14" />
-        </div>
+          <p className="sh-note">Pick the two ancestries on their cards, then a feature from each. The cards stay half-dim until a feature from each is chosen.</p>
+          {groups(ANCESTRIES).map((g) => (
+            <div key={g.label}><GroupLabel>{g.label}</GroupLabel>
+              <CardGrid label={`${g.label} ancestries`} role="checkbox" eagerRows={g.label === "Core Rulebook" ? 1 : 0} pick="Tick" unpick="Untick"
+                entries={g.list.map((a) => ({
+                  id: `a-${a.id}`, name: a.name, book: a.book, art: cardArt("ancestry", a.id), src: a.src, checked: ticked.includes(a.id), sigil: "star", kind: "Ancestry card", summary: a.features.map((f) => f.name).join(" · "),
+                  facts: a.features.map((f) => f.name).join(" · "),
+                  blocked: !ticked.includes(a.id) && ticked.length >= 2 ? "Remove one first" : undefined,
+                  half: ticked.includes(a.id) && mx?.first !== a.id && mx?.second !== a.id,
+                  onPick: () => toggleTick(a.id),
+                  inline: <>{a.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}</>,
+                }))} /></div>
+          ))}
+        </>
       )}
       {hasBreath ? <Field id="drakona-el" label="Elemental Breath: your element" value={str("drakona-element")} onChange={(v) => setFc("drakona-element", v)} max={MAX_SHORT} /> : null}
       {feats.some((f) => f.id === "purposeful-design") ? <p className="sh-note">Clank: you choose which Experience gets the extra +1 in the Experiences step.</p> : null}

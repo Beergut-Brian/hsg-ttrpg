@@ -43,7 +43,7 @@ async function warlock15(page: Page) {
   await page.getByLabel("Patron's name").fill("Vesh"); await page.getByLabel("Sphere of influence").selectOption("Death"); await next(page).click();
   await radio(page, /^Mixed ancestry/).click();
   await page.getByLabel("Your heritage's name").fill("Goblin-Orc");
-  await page.getByLabel("First feature, from").selectOption("goblin"); await page.getByLabel("Second feature, from").selectOption("orc");
+  await page.getByLabel("First feature (from one ancestry)").selectOption("goblin"); await page.getByLabel("Second feature (from the other)").selectOption("orc");
   await radio(page, /^Duneborne/).click(); await next(page).click();
   await assignTraits(page, { presence: "2", agility: "1", finesse: "1", instinct: "0", strength: "0", knowledge: "-1" });
   await next(page).click(); await next(page).click();

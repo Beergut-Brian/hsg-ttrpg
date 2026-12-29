@@ -127,8 +127,8 @@ test.describe("builder", () => {
     await radio(page, /^Mixed ancestry/).click();
     await expect(next(page)).toBeDisabled();
     await page.getByLabel("Your heritage's name").fill("Goblin-Orc");
-    await page.getByLabel("First feature, from").selectOption("goblin");
-    await page.getByLabel("Second feature, from").selectOption("orc");
+    await page.getByLabel("First feature (from one ancestry)").selectOption("goblin");
+    await page.getByLabel("Second feature (from the other)").selectOption("orc");
     await expect(page.getByText("Our reading").first()).toBeVisible();
     await radio(page, /^Duneborne/).click();
     await shot(page, p, "hf-step2");

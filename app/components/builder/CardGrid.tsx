@@ -17,6 +17,8 @@ export interface CardEntry {
   checked: boolean;
   /** Checkbox cards only: why it cannot be picked now. */
   blocked?: string;
+  /** Ticked, but not finished yet: the picture is half-dim. */
+  half?: boolean;
   onPick: () => void;
   /** Dropped in under the grid row of a chosen card (radio grids). */
   detail?: ReactNode;
@@ -64,7 +66,7 @@ function Card({ e, role, tab, eager, onZoom }: { e: CardEntry; role: "radio" | "
     if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); toggle(); } else if (role === "radio") arrowFocus(ev);
   };
   return (
-    <li className={`v-card opt${e.checked ? " hsg-is-chosen" : ""}${off ? " v-card--blocked" : ""}`} role="none" data-opt={e.id} data-checked={e.checked}
+    <li className={`v-card opt${e.checked ? " hsg-is-chosen" : ""}${off ? " v-card--blocked" : ""}${e.half ? " v-card--half" : ""}`} role="none" data-opt={e.id} data-checked={e.checked}
       onClick={(ev) => { if (!(ev.target as HTMLElement).closest("a,button,input,select,textarea")) toggle(); }}>
       {e.checked ? <Flag /> : null}
       <div className="v-card__img">

@@ -122,6 +122,7 @@
 .hsg-root .v-card .v-pickrow{margin-top:8px}
 .hsg-root .v-card .v-name{font-size:16.5px}
 .hsg-root .v-card--blocked .v-cardimg{opacity:.38;filter:saturate(.4)}
+.hsg-root .v-card--half .v-cardimg{opacity:.5}
 .hsg-root .v-card--blocked .v-name{color:var(--hsg-dim)}
 .hsg-root .v-nope{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--hsg-fear);margin-top:4px}
 .hsg-root .v-nope svg{width:14px;height:14px}
