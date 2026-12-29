@@ -24,6 +24,18 @@ async function signIn(page: Page, email: string, next: string) {
   await expect(page).toHaveURL(new RegExp(next.split("?")[0].replace(/\//g, "\\/") + "$"));
 }
 
+test("sign-in page: the intro is about characters from the builder, about ideas from anywhere else", async ({ page }) => {
+  await page.goto("/signin?next=%2Fbuilder");
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  await expect(page.getByText(/characters are on every device you sign in on/)).toBeVisible();
+  await expect(page.getByText(/ideas board/)).toHaveCount(0);
+  await page.goto("/signin?next=%2Fideas");
+  await expect(page.getByText(/Request features, vote and comment on the ideas board/)).toBeVisible();
+  await expect(page.getByText(/characters are on every device/)).toHaveCount(0);
+  await page.goto("/signin");
+  await expect(page.getByText(/Request features, vote and comment/)).toBeVisible();
+});
+
 async function axe(page: Page, name: string) {
   await page.waitForTimeout(400);
   await page.addScriptTag({ content: fs.readFileSync(AXE, "utf8") });

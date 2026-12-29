@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkCode, cleanCode, cooldownLeft, friendlyError, normalizeEmail, requestCode, safeNext, validEmail, type AuthApi } from "../../app/lib/auth/signin";
+import { checkCode, cleanCode, cooldownLeft, friendlyError, normalizeEmail, requestCode, fromBuilder, safeNext, signInIntro, validEmail, type AuthApi } from "../../app/lib/auth/signin";
 
 const mock = (over: Partial<{ otp: unknown; verify: unknown }> = {}) => {
   const signInWithOtp = vi.fn().mockResolvedValue(over.otp ?? { error: null });
@@ -61,5 +61,12 @@ describe("sign-in helpers", () => {
   });
   it("friendlyError never echoes a raw server message", () => {
     expect(friendlyError({ message: "boom: db host 10.0.0.1" })).not.toContain("10.0.0.1");
+  });
+});
+
+describe("sign-in intro", () => {
+  it("talks about keeping characters when opened from the builder, and keeps the ideas board text everywhere else", () => {
+    for (const n of ["/builder", "/builder/edit?c=x&step=you", "/builder#s=1"]) { expect(fromBuilder(n)).toBe(true); expect(signInIntro(n)).toMatch(/characters are on every device/); }
+    for (const n of ["/", "/ideas", "/ideas/abc", "/builders", "/resources?next=/builder"]) { expect(fromBuilder(n)).toBe(false); expect(signInIntro(n)).toBe("Request features, vote and comment on the ideas board. Your email is the only thing we ask for, and it is never shown to anyone."); }
   });
 });

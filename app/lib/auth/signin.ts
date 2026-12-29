@@ -23,6 +23,16 @@ export function safeNext(next: string | null | undefined, fallback = "/builder")
   return next;
 }
 
+/** True when the sign-in page was opened from the builder (its return path is under /builder). */
+export const fromBuilder = (next: string): boolean => /^\/builder([/?#]|$)/.test(next);
+
+/** The line under the Sign in heading: about keeping characters when it was opened from the builder, about the ideas board otherwise. */
+export function signInIntro(next: string): string {
+  return fromBuilder(next)
+    ? "New here? The same form makes your account. We email you a 6-digit code; no password to remember. With an account your characters are on every device you sign in on, and share links get short. Signing in is optional: the builder works without an account, and your characters stay in this browser."
+    : "Request features, vote and comment on the ideas board. Your email is the only thing we ask for, and it is never shown to anyone.";
+}
+
 /** Whole seconds left of the cooldown, 0 when the player may send again. */
 export function cooldownLeft(lastSentAt: number | null, now: number, seconds = RESEND_SECONDS): number {
   if (lastSentAt == null) return 0;
