@@ -110,7 +110,7 @@ describe("size caps", () => {
       expect(Math.abs(a.thumb.h / a.thumb.w - a.h / a.w), key).toBeLessThan(0.01);
       expect(a.mini.bytes, key).toBeLessThan(12 * 1024);
     }
-    for (const [key, a] of classEntries) { expect(a.hero.w, key).toBeLessThanOrEqual(480); expect([a.tile.w, a.tile.h], key).toEqual([360, 450]); }
+    for (const [key, a] of classEntries) { expect(a.hero.w, key).toBeLessThanOrEqual(840); expect(a.tile.w / a.tile.h, key).toBeCloseTo(1.5, 1); expect(a.tile.w, key).toBeLessThanOrEqual(760); expect(a.tile.file, key).toBe(`class-${key.replace('class:', '')}-tile-v2.webp`); }
   });
   it("all files together stay under the total cap", () => {
     const total = entries.reduce((s, [, a]) => s + files(a).reduce((t, f) => t + f.bytes, 0), 0);
@@ -131,7 +131,8 @@ describe.skipIf(!fs.existsSync(artDir))("files in ../art-out/v1 match the manife
     const sharp = (await import("sharp")).default;
     const want = new Map<string, ArtFile>();
     for (const [, a] of entries) for (const f of files(a)) want.set(f.file, f);
-    expect(fs.readdirSync(artDir).sort()).toEqual([...want.keys()].sort());
+    // the first class art (class-<id>.webp, class-<id>-tile.webp) stays beside the v2 files until the site that uses v2 is live
+    expect(fs.readdirSync(artDir).filter((n) => !/^class-[a-z]+(-tile)?\.webp$/.test(n)).sort()).toEqual([...want.keys()].sort());
     for (const [name, f] of want) {
       expect(fs.statSync(path.join(artDir, name)).size, name).toBe(f.bytes);
       const m = await sharp(path.join(artDir, name)).metadata();

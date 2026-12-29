@@ -36,8 +36,8 @@
 .hsg-root .v-tile{position:relative;--hsg-cut:var(--hsg-cut-md);--hsg-fill:#130e29;padding:var(--hsg-bw);overflow:hidden;cursor:pointer;min-width:0}
 .hsg-root .v-tile,.hsg-root .v-subcard,.hsg-root .v-card,.hsg-root .v-panel__title{--x:0}
 .hsg-root .v-tile .hsg-flag,.hsg-root .v-subcard .hsg-flag,.hsg-root .v-card .hsg-flag,.hsg-root .v-panel__title .hsg-flag{display:inline-flex}
-.hsg-root .v-tile__img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:var(--hsg-cut-path)}
-.hsg-root .v-tile__plate{position:absolute;inset:auto var(--hsg-bw) var(--hsg-bw);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--hsg-cut)),calc(100% - var(--hsg-cut)) 100%,var(--hsg-cut) 100%,0 calc(100% - var(--hsg-cut)));padding:44px 10px 10px;background:linear-gradient(180deg,rgba(13,10,29,0) 0,rgba(13,10,29,.82) 42%,#0d0a1d 100%)}
+.hsg-root .v-tile__img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;clip-path:polygon(var(--hsg-cut) 0,calc(100% - var(--hsg-cut)) 0,100% var(--hsg-cut),100% 100%,0 100%,0 var(--hsg-cut))}
+.hsg-root .v-tile__plate{position:relative;padding:10px 12px 12px}
 .hsg-root .v-tile__name{display:flex;align-items:center;gap:6px;font:400 19px/1.1 var(--hsg-font-display);color:var(--hsg-text)}
 .hsg-root .v-tile__name .hsg-cite{margin-left:auto}
 .hsg-root .v-tile__doms{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}

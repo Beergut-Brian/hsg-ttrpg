@@ -1,0 +1,19 @@
+{
+  "_note": "F3: class art is the full painting from one of the class's own subclass Foundation cards. core: the painting image itself, read from the cards PDF (no ribbon, crest, text or card edge in it). hope-and-fear: the card sits flat in the page image, so the painting is cut right of the ribbon and above the title band (box = x, y, w; h = w*2/3). Tile shape 3:2 for all 13. tileW caps the tile's width (no upscaling beyond the source).",
+  "tileRatio": [3, 2],
+  "classes": {
+    "bard": { "book": "core", "card": 4 },
+    "druid": { "book": "core", "card": 10 },
+    "guardian": { "book": "core", "card": 16 },
+    "ranger": { "book": "core", "card": 22 },
+    "rogue": { "book": "core", "card": 25 },
+    "seraph": { "book": "core", "card": 34 },
+    "sorcerer": { "book": "core", "card": 40 },
+    "warrior": { "book": "core", "card": 43 },
+    "wizard": { "book": "core", "card": 52 },
+    "assassin": { "book": "hope-and-fear", "card": 4, "box": [150, 6, 435] },
+    "brawler": { "book": "hope-and-fear", "card": 7, "box": [190, 6, 435] },
+    "warlock": { "book": "hope-and-fear", "card": 16, "box": [150, 6, 435] },
+    "witch": { "book": "hope-and-fear", "card": 19, "box": [150, 6, 435] }
+  }
+}

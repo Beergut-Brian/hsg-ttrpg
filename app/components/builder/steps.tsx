@@ -43,7 +43,7 @@ function ClassTile({ k, checked, tab, eager, onPick }: { k: ReturnType<typeof ge
     <li className={`v-tile hsg-cut${checked ? " hsg-is-chosen" : ""}`} role="none" data-opt={k.id} data-checked={checked}
       onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) onPick(); }}>
       <div className="v-tile__pick" role="radio" aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${k.id}`} onKeyDown={key}>
-        {art ? <ArtImage className="v-tile__img" file={art.tile} alt="" eager={eager} sigil={SIGILS[k.id]} label={k.name} /> : <ArtMissing w={360} h={450} alt="" className="v-tile__img" sigil={SIGILS[k.id]} label={k.name} />}
+        {art ? <ArtImage className="v-tile__img" file={art.tile} alt="" eager={eager} sigil={SIGILS[k.id]} label={k.name} /> : <ArtMissing w={360} h={240} alt="" className="v-tile__img" sigil={SIGILS[k.id]} label={k.name} />}
         <span className={`hsg-radio${checked ? " hsg-on" : ""}`} aria-hidden="true" />
         {checked ? <Flag /> : hfBook ? <span className="v-book" aria-hidden="true">H&amp;F</span> : null}
       </div>
