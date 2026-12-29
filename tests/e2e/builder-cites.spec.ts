@@ -5,6 +5,9 @@ import { desktopOnly } from "./desktop-only";
 
 desktopOnly(); // logic only: not repeated on the phone
 
+/** No GPU path for this spec. With the config's swiftshader GL the page stops producing frames for 5 to 20 s when the machine is busy (the page itself is idle: nothing moves or re-renders), and Playwright's "stable" check, which counts frames, then waits past the 90 s test timeout (Q1 run 7, line 64). Software compositing (--disable-gpu) kept the longest frame gap under 0.3 s in the same load; the sweep needs no GL. */
+test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH || "/ms-playwright/chromium-1248/chrome-linux64/chrome", args: ["--no-sandbox", "--disable-gpu"] } });
+
 /**
  * Cite sweep (release QA). For every data row in both books, the chip on its option card (steps 1, 2, 5, 8) and on the sheet
  * links the row's own book and pdf page, and the reader opens that page. Desktop only: the chips are the same on the phone.
