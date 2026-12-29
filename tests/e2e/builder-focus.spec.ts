@@ -33,7 +33,9 @@ test("Tab order on every builder screen: visible, ringed, in reading order, no t
     const body = stops.filter((s) => s.main);
     // one jump back is the wrap round to the top of the page; any other jump back is out of order
     // (the desktop sheet lays out in columns like the paper sheet, so its order runs down one column, then the next)
-    if (!name.endsWith("sheet")) for (let i = 1; i < body.length; i++) if (body[i].top < body[i - 1].top - 40 && body[i].top > 250) bad.push(`${name}: out of reading order, ${body[i - 1].key} (y ${Math.round(body[i - 1].top)}) then ${body[i].key} (y ${Math.round(body[i].top)})`);
+    // (the Look lines sit in two columns on desktop: from the end of the left card Tab goes to the card beside it, which starts higher, and that is the reading order of a row)
+    const acrossRow = (i: number) => name.endsWith("background") && body[i].left > body[i - 1].left + 100;
+    if (!name.endsWith("sheet")) for (let i = 1; i < body.length; i++) if (body[i].top < body[i - 1].top - 40 && body[i].top > 250 && !acrossRow(i)) bad.push(`${name}: out of reading order, ${body[i - 1].key} (y ${Math.round(body[i - 1].top)}) then ${body[i].key} (y ${Math.round(body[i].top)})`);
   };
   for (const s of ["you", "class", "heritage", "traits", "numbers", "equipment", "background", "experiences", "cards", "connections", "review"]) {
     await page.goto(base + s); await walk(`${info.project.name} ${s}`);
