@@ -66,7 +66,7 @@ describe("sign-in helpers", () => {
 
 describe("sign-in intro", () => {
   it("talks about keeping characters when opened from the builder, and keeps the ideas board text everywhere else", () => {
-    for (const n of ["/builder", "/builder/edit?c=x&step=you", "/builder#s=1"]) { expect(fromBuilder(n)).toBe(true); expect(signInIntro(n)).toMatch(/characters are on every device/); }
+    for (const n of ["/builder", "/builder/edit?c=x&step=you", "/builder#s=1"]) { expect(fromBuilder(n)).toBe(true); expect(signInIntro(n)).toMatch(/characters are on every device/); expect(signInIntro(n)).not.toMatch(/optional/i); } // the form's own note says it is optional
     for (const n of ["/", "/ideas", "/ideas/abc", "/builders", "/resources?next=/builder"]) { expect(fromBuilder(n)).toBe(false); expect(signInIntro(n)).toBe("Request features, vote and comment on the ideas board. Your email is the only thing we ask for, and it is never shown to anyone."); }
   });
 });

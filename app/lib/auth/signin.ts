@@ -29,7 +29,7 @@ export const fromBuilder = (next: string): boolean => /^\/builder([/?#]|$)/.test
 /** The line under the Sign in heading: about keeping characters when it was opened from the builder, about the ideas board otherwise. */
 export function signInIntro(next: string): string {
   return fromBuilder(next)
-    ? "New here? The same form makes your account. We email you a 6-digit code; no password to remember. With an account your characters are on every device you sign in on, and share links get short. Signing in is optional: the builder works without an account, and your characters stay in this browser."
+    ? "New here? The same form makes your account. We email you a 6-digit code; no password to remember. With an account your characters are on every device you sign in on, and share links get short."
     : "Request features, vote and comment on the ideas board. Your email is the only thing we ask for, and it is never shown to anyone.";
 }
 

@@ -41,6 +41,7 @@ test.beforeEach(async ({ page }) => { await page.request.post(`${MOCK}/__reset`)
 
 test("a-d: signed in, Share link is a short link; it opens signed out, follows edits, and dies when turned off (a new Share link is a new slug)", async ({ page, browser }) => {
   const id = await ownSheet(page);
+  await expect(page.getByText("Saved to your account and in this browser.")).toBeVisible(); // signed in: the line names the account
   await expect(page.getByRole("button", { name: "Turn off short link" })).toHaveCount(0); // no link yet
   // (a)
   const link = await shareLink(page);

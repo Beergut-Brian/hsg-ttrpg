@@ -114,6 +114,8 @@ export default function SheetPage({ slug }: { slug?: string } = {}) {
     const tell = (m: string) => { setMsg(m); setManual(null); };
   const give = async (label: string, text: string, extra = "") => { if (await copy(text)) tell(`${label} copied.${extra ? ` ${extra}` : ""}`); else { setMsg(extra); setManual({ label, text }); } };
   const mine = !shared && isStored(c.id) && !!me && standing(c.id, me, readMeta().links) !== "other-account";
+  // linked to this account and the last upload did not fail: the account has it, so the line says so
+  const inAccount = mine && !!me && standing(c.id, me, readMeta().links) === "synced" && !sync.offline && !sync.failed.has(c.id);
   const onShare = async () => {
     const origin = window.location.origin;
     if (slug) return give("Share link", shortUrl(origin, slug)); // the short link page: the link is the address
@@ -151,7 +153,7 @@ export default function SheetPage({ slug }: { slug?: string } = {}) {
   return (
     <>
       <div className="b-intro-sheet hsg-toolbar">
-        <p className="sh-note hsg-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {slug ? "A shared sheet: it shows the character as it is now, and it is not saved here unless you save a copy." : shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : "Saved in this browser."}</p>
+        <p className="sh-note hsg-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {slug ? "A shared sheet: it shows the character as it is now, and it is not saved here unless you save a copy." : shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : inAccount ? "Saved to your account and in this browser." : "Saved in this browser."}</p>
         {c.dataVersion !== DATA_VERSION ? <p className="sh-note hsg-note" role="note">The rules data was updated after you built this character; the numbers below use the new data.</p> : null}
         {issues.some((i) => i.level === "error") ? (
           <div className="hsg-reason err" data-testid="unfinished" role="note">
