@@ -7,6 +7,7 @@
 .hsg-root .v-chip.hsg-on{background:rgba(242,198,109,.14);border-color:var(--hsg-hope);color:var(--hsg-hope-hi)}
 .hsg-root .v-chip--fixed{border-style:dashed;color:var(--hsg-text);background:transparent}
 .hsg-root .v-look{display:grid;gap:12px}
+@media (min-width:1080px){.hsg-root .v-look{grid-template-columns:1fr 1fr}.hsg-root .v-look .v-wide{grid-column:1/-1}}
 .hsg-root .v-look .hsg-formcard{padding:14px 14px 16px}
 .hsg-root .v-look__head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .hsg-root .v-look__head .feat-k{color:var(--hsg-text);font-size:12px}

@@ -351,3 +351,17 @@ test.describe("U2 art screens", () => {
     expect(first("Heritage").bytes).toBeLessThan(600_000);
   });
 });
+
+test("Look: the five lines sit in two columns on desktop and in one on the phone", async ({ page }) => {
+  await routeArt(page);
+  await seed(page, mk("u2look", { classId: "sorcerer", subclassId: sub("sorcerer") })); await open(page, "u2look", "background");
+  const box = (k: string) => page.getByTestId(`look-${k}`).boundingBox();
+  const [a, b, c, e] = await Promise.all(["clothes", "eyes", "body", "attitude"].map(box));
+  if (phone()) { expect(Math.abs(a!.x - b!.x)).toBeLessThan(2); expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1); }
+  else {
+    expect(b!.x).toBeGreaterThan(a!.x + a!.width - 1); expect(Math.abs(a!.y - b!.y)).toBeLessThan(2); // clothes and eyes side by side
+    expect(c!.y).toBeGreaterThan(a!.y + 40); expect(Math.abs(c!.x - a!.x)).toBeLessThan(2); // body starts the next row
+    expect(e!.x).toBeLessThan(a!.x + a!.width); // the odd fifth line starts the left column
+  }
+  expect(await noHScroll(page)).toBe(true);
+});
