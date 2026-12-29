@@ -9,11 +9,31 @@ import { Sv } from "./BuilderRoot";
 export const Ext = () => <Sv id="i-ext" />;
 export const Chevron = ({ up }: { up?: boolean }) => <Sv id="i-chev" className={up ? "hsg-flip" : undefined} />;
 
+const CARD = ".hsg-cut, li, [class*=card], .hsg-formcard, .v-panel";
+const clips = (e: Element) => { const s = getComputedStyle(e); return s.overflowX !== "visible" || s.overflowY !== "visible" || s.clipPath !== "none"; };
+/**
+ * Before a chip opens (hover or focus): the opened pill must lie inside its card and inside whatever clips it. The chip keeps the side its place in the layout gives it
+ * unless the pill would leave, then it opens to the other side (data-dir); with room on neither side, to the one with more.
+ */
+function keepInCard(a: HTMLElement) {
+  a.removeAttribute("data-dir");
+  const pill = a.querySelector<HTMLElement>(".hsg-cite__pill");
+  if (!pill) return;
+  let lo = 0, hi = window.innerWidth;
+  const bound = (e: Element | null) => { if (e) { const r = e.getBoundingClientRect(); lo = Math.max(lo, r.left); hi = Math.min(hi, r.right); } };
+  let clip = a.parentElement; while (clip && !clips(clip)) clip = clip.parentElement;
+  bound(clip); bound(a.closest(CARD));
+  const w = Math.min(160, pill.scrollWidth + 2), r = a.getBoundingClientRect();
+  const room = { right: hi - (r.left + w), left: r.right - w - lo }, now = getComputedStyle(pill).flexDirection === "row-reverse" ? "left" : "right", other = now === "left" ? "right" : "left";
+  if (room[now] < -0.5 && room[other] > room[now]) a.dataset.dir = other;
+}
+const place = { onPointerEnter: (e: { currentTarget: HTMLElement }) => keepInCard(e.currentTarget), onFocus: (e: { currentTarget: HTMLElement }) => keepInCard(e.currentTarget) };
+
 /** Cite chip: at rest a small book icon; on hover or keyboard focus it opens over the text to "Core p.36". Links the reader at the pdf page, in a new tab. Hope & Fear chips are lilac with a dot. */
 export function Cite({ src, ink }: { src: Src; ink?: boolean }) {
   const c = citeOf(src), hf = src.book === "hope-and-fear";
   return (
-    <a className={`cite hsg-cite${hf ? " hsg-cite--hf" : ""}${ink ? " hsg-cite--ink" : ""}`} href={c.href} target="_blank" rel="noopener" aria-label={c.aria} title={c.title} data-cite={c.href}>
+    <a className={`cite hsg-cite${hf ? " hsg-cite--hf" : ""}${ink ? " hsg-cite--ink" : ""}`} href={c.href} target="_blank" rel="noopener" aria-label={c.aria} title={c.title} data-cite={c.href} {...place}>
       <span className="hsg-cite__pill"><Sv id="i-book" />{hf ? <i className="hsg-cite__mark" aria-hidden="true" /> : null}<span className="hsg-cite__t">{c.label}</span></span>
     </a>
   );
@@ -21,7 +41,7 @@ export function Cite({ src, ink }: { src: Src; ink?: boolean }) {
 
 /** "Class guide p.2": the official class guide PDF has no reader page here, so the chip is a label, not a link. */
 export const GuideCite = ({ src }: { src: GuideSrc }) => (
-  <span className="cite hsg-cite hsg-cite--guide" data-cite-guide={src.pdf} title={`${src.guide} page ${src.pdf}`}><span className="hsg-cite__pill"><Sv id="i-book" /><span className="hsg-cite__t">{src.guide} p.{src.pdf}</span></span></span>
+  <span className="cite hsg-cite hsg-cite--guide" data-cite-guide={src.pdf} {...place} title={`${src.guide} page ${src.pdf}`}><span className="hsg-cite__pill"><Sv id="i-book" /><span className="hsg-cite__t">{src.guide} p.{src.pdf}</span></span></span>
 );
 
 export const BookTag = ({ book }: { book?: string }) => (book === "hope-and-fear" ? <span className="book-tag hsg-lbl hsg-lbl--fear">H&amp;F</span> : null);

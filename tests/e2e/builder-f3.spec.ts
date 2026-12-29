@@ -117,3 +117,67 @@ test.describe("Choose a class", () => {
   });
 });
 
+/** Every chip on the screens that carry one, opened by hover and by keyboard focus: the opened pill must lie inside the card (and inside whatever clips it). */
+test.describe("cite chip stays inside its card", () => {
+  test.setTimeout(600_000);
+  const SCREENS: { name: string; url: (id: string) => string; prep?: (page: Page) => Promise<void> }[] = [
+    { name: "you", url: (id) => `/builder/edit?c=${id}&step=you` },
+    { name: "class", url: (id) => `/builder/edit?c=${id}&step=class` },
+    { name: "heritage", url: (id) => `/builder/edit?c=${id}&step=heritage` },
+    { name: "traits", url: (id) => `/builder/edit?c=${id}&step=traits` },
+    { name: "numbers", url: (id) => `/builder/edit?c=${id}&step=numbers` },
+    { name: "equipment", url: (id) => `/builder/edit?c=${id}&step=equipment` },
+    { name: "background", url: (id) => `/builder/edit?c=${id}&step=background` },
+    { name: "experiences", url: (id) => `/builder/edit?c=${id}&step=experiences` },
+    { name: "cards", url: (id) => `/builder/edit?c=${id}&step=cards` },
+    { name: "connections", url: (id) => `/builder/edit?c=${id}&step=connections` },
+    { name: "review", url: (id) => `/builder/edit?c=${id}&step=review` },
+    { name: "sheet", url: (id) => `/builder/sheet?c=${id}` },
+  ];
+  test("hover and focus, four widths", async ({ page }) => {
+    await routeArt(page);
+    await page.goto("/builder");
+    await page.getByRole("button", { name: /Load the book’s example/ }).click();
+    await page.waitForURL(/step=you/);
+    const id = new URL(page.url()).searchParams.get("c")!;
+    const bad: string[] = [];
+    let n = 0;
+    for (const w of WIDTHS) {
+      await page.setViewportSize({ width: w, height: 900 });
+      for (const s of SCREENS) {
+        await page.goto(s.url(id));
+        await page.locator(s === SCREENS[0] ? "#step-h" : "main").first().waitFor();
+        await page.addStyleTag({ content: ".hsg-cite__pill,.hsg-cite__t{transition:none!important}" }); // the open state is what is measured, not the 0.22 s slide
+        await page.waitForTimeout(300);
+        // open everything that can hold a chip (details, panels the class step shows when a class is chosen are already open for the example)
+        await page.evaluate(() => document.querySelectorAll("details:not([open])").forEach((d) => d.setAttribute("open", "")));
+        const count = await page.locator(".hsg-cite:visible").count();
+        for (let i = 0; i < count; i++) {
+          const chip = page.locator(".hsg-cite:visible").nth(i);
+          for (const how of ["hover", "focus"] as const) {
+            await chip.scrollIntoViewIfNeeded();
+            if (how === "hover") await chip.hover({ force: true }); else await chip.focus();
+            await page.waitForTimeout(60);
+            const r = await chip.evaluate((el) => {
+              const pill = el.querySelector(".hsg-cite__pill")!.getBoundingClientRect();
+              const vis = (a: Element) => { const cs = getComputedStyle(a); return cs.overflow !== "visible" || cs.overflowX !== "visible" || cs.clipPath !== "none"; };
+              let clip: Element | null = el.parentElement; while (clip && !vis(clip)) clip = clip.parentElement;
+              const card = el.closest(".hsg-cut,li,[class*=card],.hsg-formcard,.v-panel") as Element | null;
+              const rect = (e: Element | null) => (e ? e.getBoundingClientRect() : null);
+              const inside = (o: DOMRect | null) => !o || (pill.left >= o.left - 0.5 && pill.right <= o.right + 0.5 && pill.top >= o.top - 0.5 && pill.bottom <= o.bottom + 0.5);
+              const desc = (e: Element | null) => (e ? `${e.tagName.toLowerCase()}.${String(e.className).split(" ").slice(0, 2).join(".")}` : "none");
+              return { ok: inside(rect(clip)) && inside(rect(card)) && pill.left >= 0 && pill.right <= innerWidth, clip: desc(clip), card: desc(card), pill: [pill.left, pill.right].map(Math.round), cardBox: card ? [rect(card)!.left, rect(card)!.right].map(Math.round) : null };
+            });
+            n++;
+            if (!r.ok) bad.push(`${w} ${s.name} #${i} ${how}: pill ${r.pill} card ${r.card} ${r.cardBox} clip ${r.clip}`);
+          }
+          await page.mouse.move(0, 0);
+          await chip.evaluate((e) => (e as HTMLElement).blur());
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(200);
+    const uniq = [...new Set(bad.map((b) => b.replace(/^\d+ |#\d+ /g, "")))];
+    expect(bad, `${bad.length} of ${n} opened chips leave their card:\n${uniq.slice(0, 40).join("\n")}`).toEqual([]);
+  });
+});

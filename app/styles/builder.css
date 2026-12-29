@@ -308,6 +308,9 @@
 /* chips at the right edge of a header or card open to the left, so they never leave the card */
 .hsg-root .hsg-opt__head > .hsg-cite .hsg-cite__pill, .hsg-root .hsg-ph .hsg-cite .hsg-cite__pill, .hsg-root .hsg-page__top .hsg-cite .hsg-cite__pill, .hsg-root .hsg-sub__in > .hsg-cite .hsg-cite__pill,
 .hsg-root .hsg-reason > .hsg-cite .hsg-cite__pill, .hsg-root .hsg-dcard__foot .hsg-cite .hsg-cite__pill { left: auto; right: 0; flex-direction: row-reverse; }
+/* the chip's own check (keepInCard in ui.tsx) turns it to the side that has room */
+.hsg-root .hsg-cite[data-dir="left"] .hsg-cite__pill { left: auto; right: 0; flex-direction: row-reverse; }
+.hsg-root .hsg-cite[data-dir="right"] .hsg-cite__pill { left: 0; right: auto; flex-direction: row; }
 .hsg-root .hsg-sum__toggle { width: 44px; height: 44px; }
 .hsg-root .hsg-whybtn { min-height: 44px; min-width: 44px; justify-content: flex-end; }
 .hsg-root .hsg-opt__toggle { min-height: 44px; }
