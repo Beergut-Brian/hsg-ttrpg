@@ -222,7 +222,7 @@ export function StepClass({ c, set }: StepProps) {
   });
   const setFc = (k: string, v: string | string[]) => set((x) => ({ ...x, featureChoices: { ...x.featureChoices, [k]: v } }));
   const fc = c.featureChoices, str = (k: string) => (typeof fc[k] === "string" ? (fc[k] as string) : "");
-  const cols = useTileCols();
+  const cols = Math.min(useTileCols(), 3); // the class grid stays at 3 columns from 1080 px; the card grids use 4
   const groups = [{ label: "Core Rulebook", list: CLASSES.filter((k) => k.book === "core") }, { label: "Hope & Fear", list: CLASSES.filter((k) => k.book !== "core") }];
   return (
     <>

@@ -39,6 +39,35 @@ test.describe("You step", () => {
 
 test.describe("Choose a class", () => {
   test.use({ deviceScaleFactor: 2 });
+  test("3 columns at 768, 1080 and 1440, 2 at 390; the panel opens under the chosen tile's row; arrow keys follow", async ({ page }) => {
+    await routeArt(page);
+    await seed(page, mk("f3b")); await open(page, "f3b", "class");
+    const want: Record<number, number> = { 390: 2, 768: 3, 1080: 3, 1440: 3 };
+    for (const w of WIDTHS) {
+      await page.setViewportSize({ width: w, height: 900 });
+      const cols = await page.evaluate(() => { const lis = [...document.querySelectorAll("ul.v-tiles")[0].querySelectorAll("li.v-tile")]; const top = lis[0].getBoundingClientRect().top; return lis.filter((l) => Math.abs(l.getBoundingClientRect().top - top) < 2).length; });
+      expect(cols, `columns at ${w}`).toBe(want[w]);
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector("ul.v-tiles")!).gridTemplateColumns.split(" ").length), `css columns at ${w}`).toBe(want[w]);
+    }
+    for (const w of WIDTHS) {
+      await page.setViewportSize({ width: w, height: 900 });
+      const order = await page.evaluate(() => [...document.querySelectorAll("ul.v-tiles")[0].querySelectorAll("li.v-tile")].map((l) => l.getAttribute("data-opt")!));
+      for (const idx of [0, 2, 3]) {
+        await page.locator(`li[data-opt="${order[idx]}"] .v-tile__pick`).click();
+        const per = want[w], rowEnd = Math.min(order.length, (Math.floor(idx / per) + 1) * per);
+        const prev = await page.evaluate(() => { const p = document.querySelector("ul.v-tiles .v-panel"); return { opt: p?.previousElementSibling?.getAttribute("data-opt") ?? null, same: p?.parentElement === document.querySelector("ul.v-tiles") }; });
+        expect(prev, `panel after ${order[idx]} at ${w}`).toEqual({ opt: order[rowEnd - 1], same: true });
+      }
+      // arrow keys: the next radio in reading order, across the row end, panel or not
+      const per = want[w];
+      await page.locator(`li[data-opt="${order[per - 1]}"] .v-tile__pick`).focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(page.locator(`li[data-opt="${order[per]}"] .v-tile__pick`), `ArrowRight from the end of row 1 at ${w}`).toBeFocused();
+      await page.keyboard.press("ArrowLeft");
+      await expect(page.locator(`li[data-opt="${order[per - 1]}"] .v-tile__pick`)).toBeFocused();
+    }
+  });
+
   test("a chosen tile's gold frame is whole at all four cut corners, at every width", async ({ page }) => {
     await routeArt(page);
     await seed(page, mk("f3c")); await open(page, "f3c", "class");
@@ -87,4 +116,4 @@ test.describe("Choose a class", () => {
     }
   });
 });
-});
+

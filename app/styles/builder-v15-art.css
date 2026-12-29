@@ -32,7 +32,7 @@
 /* ---------- 2. Class tiles (art) ---------- */
 .hsg-root .v-tiles{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:720px){.hsg-root .v-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1080px){.hsg-root .v-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+@media (min-width:1080px){.hsg-root .v-tiles{gap:14px}}
 .hsg-root .v-tile{position:relative;--hsg-cut:var(--hsg-cut-md);--hsg-fill:#130e29;padding:var(--hsg-bw);overflow:hidden;cursor:pointer;min-width:0}
 .hsg-root .v-tile,.hsg-root .v-subcard,.hsg-root .v-card,.hsg-root .v-panel__title{--x:0}
 .hsg-root .v-tile .hsg-flag,.hsg-root .v-subcard .hsg-flag,.hsg-root .v-card .hsg-flag,.hsg-root .v-panel__title .hsg-flag{display:inline-flex}
