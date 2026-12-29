@@ -34,12 +34,10 @@
 @media (min-width:720px){.hsg-root .v-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1080px){.hsg-root .v-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .hsg-root .v-tile{position:relative;--hsg-cut:var(--hsg-cut-md);--hsg-fill:#130e29;padding:var(--hsg-bw);overflow:hidden;cursor:pointer;min-width:0}
-.hsg-root .v-tile.hsg-is-chosen{--hsg-bw:3px}
-.hsg-root .v-tile.hsg-is-chosen .v-tile__plate{inset:auto 3px 3px 3px}
 .hsg-root .v-tile,.hsg-root .v-subcard,.hsg-root .v-card,.hsg-root .v-panel__title{--x:0}
 .hsg-root .v-tile .hsg-flag,.hsg-root .v-subcard .hsg-flag,.hsg-root .v-card .hsg-flag,.hsg-root .v-panel__title .hsg-flag{display:inline-flex}
 .hsg-root .v-tile__img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:var(--hsg-cut-path)}
-.hsg-root .v-tile__plate{position:absolute;inset:auto 0 0 0;padding:44px 10px 10px;background:linear-gradient(180deg,rgba(13,10,29,0) 0,rgba(13,10,29,.82) 42%,#0d0a1d 100%)}
+.hsg-root .v-tile__plate{position:absolute;inset:auto var(--hsg-bw) var(--hsg-bw);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--hsg-cut)),calc(100% - var(--hsg-cut)) 100%,var(--hsg-cut) 100%,0 calc(100% - var(--hsg-cut)));padding:44px 10px 10px;background:linear-gradient(180deg,rgba(13,10,29,0) 0,rgba(13,10,29,.82) 42%,#0d0a1d 100%)}
 .hsg-root .v-tile__name{display:flex;align-items:center;gap:6px;font:400 19px/1.1 var(--hsg-font-display);color:var(--hsg-text)}
 .hsg-root .v-tile__name .hsg-cite{margin-left:auto}
 .hsg-root .v-tile__doms{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
@@ -166,7 +164,8 @@
 /* ---------- fixes after the first screenshots ---------- */
 .hsg-root .hsg-flag{white-space:nowrap}
 .hsg-root .v-panel{padding:var(--hsg-bw)}
-.hsg-root .v-panel__hero img{clip-path:var(--hsg-cut-path)}
+.hsg-root .v-panel__hero img{clip-path:polygon(var(--hsg-cut) 0,calc(100% - var(--hsg-cut)) 0,100% var(--hsg-cut),100% 100%,0 100%,0 var(--hsg-cut))}
+@media (min-width:1080px){.hsg-root .v-panel__hero img{clip-path:polygon(var(--hsg-cut) 0,100% 0,100% 100%,0 100%,0 var(--hsg-cut))}}
 @media (max-width:719px){.hsg-root .v-subcard .v-name,.hsg-root .v-card .v-name{font-size:16px}.hsg-root .v-pickrow .v-meta{font-size:12.5px}}
 .hsg-root [class^="v-"] > svg,.hsg-root [class*=" v-"] > svg,.hsg-root .hsg-btn > svg,.hsg-root .v-chip > svg{width:16px;height:16px;flex:none}
 .hsg-root .v-portrait--empty svg{width:32px;height:32px;margin-bottom:6px}
