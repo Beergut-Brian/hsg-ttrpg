@@ -87,7 +87,7 @@ export function StepYou({ c, set }: StepProps) {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const sync = useSync(), signedIn = !!sync.userId;
-  const up = useRef<HTMLInputElement>(null), cam = useRef<HTMLInputElement>(null);
+  const up = useRef<HTMLInputElement>(null);
   useEffect(() => () => { if (pending) { URL.revokeObjectURL(pending.src); pending.img.close(); } }, [pending]);
 
   const pick = async (f: File | undefined) => {
@@ -105,8 +105,8 @@ export function StepYou({ c, set }: StepProps) {
     } catch (e) { setErr(e instanceof Error ? e.message : UNREADABLE); setPending(null); } finally { setBusy(false); }
   };
   const remove = async () => { await idbStore.del(c.id); portraitEdited(c.id); set((x) => ({ ...x, portrait: null })); setErr(null); };
-  const fileInput = (ref: React.RefObject<HTMLInputElement | null>, label: string, capture?: "user") => (
-    <input ref={ref} type="file" accept="image/*" capture={capture} hidden aria-label={label} data-testid={capture ? "portrait-camera" : "portrait-file"} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
+  const fileInput = (
+    <input ref={up} type="file" accept="image/*" hidden aria-label="Choose a portrait picture" data-testid="portrait-file" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
   );
 
   return (
@@ -127,20 +127,17 @@ export function StepYou({ c, set }: StepProps) {
                 <button className="hsg-btn hsg-btn--ghost" type="button" onClick={() => void remove()}>Remove</button>
               </>
             ) : (
-              <>
-                <button className="hsg-btn hsg-btn--ghost" type="button" onClick={() => up.current?.click()}>Upload</button>
-                <button className="hsg-btn hsg-btn--ghost" type="button" onClick={() => cam.current?.click()}>Take photo</button>
-              </>
+              <button className="hsg-btn hsg-btn--ghost" type="button" onClick={() => up.current?.click()}>Upload</button>
             )}
           </div>
-          {fileInput(up, "Choose a portrait picture")}{fileInput(cam, "Take a portrait photo", "user")}
+          {fileInput}
         <div className="v-you__fields">
           <div className="hsg-formcard hsg-cut">
             <label className="fld" htmlFor="name"><span className="feat-k hsg-lbl">Name</span>
               <input id="name" className="inp" type="text" value={c.name} maxLength={MAX_NAME} placeholder="What do they call you?" onChange={(e) => set((x) => ({ ...x, name: e.target.value }))} /></label>
             <label className="fld" htmlFor="pronouns"><span className="feat-k hsg-lbl">Pronouns</span>
               <input id="pronouns" className="inp" type="text" value={c.pronouns} maxLength={MAX_PRONOUNS} placeholder="e.g. she/her, they/them" onChange={(e) => set((x) => ({ ...x, pronouns: e.target.value }))} /></label>
-            <p className="sh-note">Portrait: JPG, PNG, WebP or a phone photo. You crop it square; it is saved at {PORTRAIT_SIZE} × {PORTRAIT_SIZE}.</p>
+            <p className="sh-note">Portrait: upload a JPG, PNG or WebP, or a picture saved on your phone. You crop it square; it is saved at {PORTRAIT_SIZE} × {PORTRAIT_SIZE}.</p>
           </div>
           {err ? <div role="alert" className="v-err" data-testid="portrait-error"><b>{err}</b></div> : null}
           {signedIn && sync.portraitFailed.has(c.id) ? (
